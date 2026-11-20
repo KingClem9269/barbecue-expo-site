@@ -6,7 +6,8 @@ import BoutonCookies from "@/components/consentement/BoutonCookies";
  * Politique de confidentialité et cookies. Texte en français et en anglais
  * (anglais pour les autres langues). La liste des cookies doit suivre ce que
  * le site dépose réellement : components/consentement/Consentement.tsx,
- * vidéos YouTube, stockage local (localStorage).
+ * balises de GTM, vidéos YouTube, stockage local et de session. La mesure de
+ * la billetterie suit dossiers/tracking-billetterie/demande-pierre.md.
  */
 
 type Bloc = { titre: string; paragraphes?: string[]; liste?: string[] };
@@ -48,13 +49,22 @@ const FR: Contenu = {
         "Formulaire de contact : nom, prénom, e-mail, téléphone, société et message (base légale : notre intérêt légitime à répondre à votre demande).",
         "Demande de devis exposant : identité, coordonnées, adresse, société, SIRET et numéro de TVA (base légale : mesures précontractuelles prises à votre demande).",
         "Présentation exposant : l'adresse e-mail demandée pour afficher les tarifs et composer votre stand (base légale : votre consentement).",
-        "Billetterie : l'achat de billets se fait sur le module Weezevent, qui applique sa propre politique de confidentialité.",
+        "Billetterie : l'achat de billets se fait dans le module de vente Bunny Hunter (expo.jpc-events.com), intégré à la page Billetterie. Vos coordonnées, vos billets et votre paiement (traité par Stripe) y sont enregistrés pour exécuter votre commande (base légale : le contrat). Les billetteries encore ouvertes sur Weezevent appliquent la politique de confidentialité de Weezevent.",
+      ],
+    },
+    {
+      titre: "Billetterie : provenance et mesure des achats",
+      paragraphes: [
+        "Le site transmet au module de vente la provenance de votre visite : paramètres de suivi (UTM) du lien ou de la publicité qui vous a amené, page d'arrivée et site d'origine. Ils sont enregistrés avec votre commande, même sans accord cookies, pour savoir quelles campagnes font vendre des billets (base légale : notre intérêt légitime). Le site lui transmet aussi vos choix cookies et, seulement avec votre accord, les identifiants correspondants : ceux de Google Analytics (accord « mesure d'audience »), ceux des clics sur nos publicités Google Ads et Meta (accord « publicité »).",
+        "Avec votre accord « mesure d'audience », les étapes de l'achat sont mesurées dans Google Analytics, et l'achat payé (numéro de commande, billets, montant) lui est envoyé par notre serveur de billetterie, de même qu'un éventuel remboursement. Google Analytics ne reçoit jamais votre e-mail, votre nom ni votre téléphone.",
+        "Avec votre accord « publicité », les étapes de l'achat et l'achat payé sont transmis à Google Ads et à Meta avec votre adresse e-mail hachée (transformée en une empreinte illisible, jamais en clair), pour savoir quelle publicité a mené à l'achat : depuis votre navigateur et, pour l'achat, aussi par notre serveur de billetterie vers Meta, avec votre adresse IP et les informations de votre navigateur.",
+        "Sans votre accord, rien n'est envoyé à Google ni à Meta : la commande garde seulement la provenance de la visite.",
       ],
     },
     {
       titre: "Qui y a accès",
       paragraphes: [
-        "Les équipes de JPC EVENTS et, uniquement pour les besoins du service : Brevo (envoi des e-mails), Google Analytics (mesure d'audience, seulement avec votre accord), Google Ads, Meta et LinkedIn (mesure de nos publicités, seulement avec votre accord) et YouTube (vidéos). Google, YouTube, Meta et LinkedIn peuvent traiter des données hors de l'Union européenne, avec les garanties prévues par le RGPD (clauses contractuelles types ou cadre de protection des données UE–États-Unis). Vos données ne sont jamais vendues.",
+        "Les équipes de JPC EVENTS et, uniquement pour les besoins du service : Brevo (envoi des e-mails), Bunny Hunter (vente des billets) et Stripe (paiement), Google Analytics (mesure d'audience, seulement avec votre accord), Google Ads, Meta et LinkedIn (mesure de nos publicités, seulement avec votre accord) et YouTube (vidéos). Google, YouTube, Meta, LinkedIn et Stripe peuvent traiter des données hors de l'Union européenne, avec les garanties prévues par le RGPD (clauses contractuelles types ou cadre de protection des données UE–États-Unis). Vos données ne sont jamais vendues.",
       ],
     },
     {
@@ -66,12 +76,12 @@ const FR: Contenu = {
   ],
   cookiesTitre: "Les cookies",
   cookiesIntro:
-    "Les cookies de mesure d'audience et les cookies publicitaires ne sont déposés qu'avec votre accord, donné séparément pour chacune de ces deux finalités dans le bandeau. Sans accord, Google Tag Manager reçoit un signal de refus et les balises publicitaires ne déposent aucun cookie. Les vidéos du site sont diffusées par YouTube en mode « confidentialité renforcée » et se lancent automatiquement : YouTube dépose alors ses propres cookies. Le site garde aussi quelques réglages dans votre navigateur, nécessaires à son fonctionnement.",
+    "Les cookies de mesure d'audience et les cookies publicitaires ne sont déposés qu'avec votre accord, donné séparément pour chacune de ces deux finalités dans le bandeau. Sans accord, Google Tag Manager reçoit un signal de refus et ses balises (Google Analytics, Google Ads, Meta, LinkedIn) ne déposent aucun cookie. Le module de vente intégré à la page Billetterie ne contient aucune balise de mesure ni de publicité : il reçoit vos choix du site et les respecte. Les vidéos du site sont diffusées par YouTube en mode « confidentialité renforcée » et se lancent automatiquement : YouTube dépose alors ses propres cookies. Le site garde aussi quelques réglages dans votre navigateur, nécessaires à son fonctionnement.",
   entetes: ["Nom", "Déposé par", "À quoi il sert", "Durée", "Accord"],
   cookies: [
     { nom: "_ga, _ga_*", qui: "Google Analytics", but: "Mesurer l'audience du site (pages vues, sources de visite)", duree: "13 mois", accord: "Oui (mesure)" },
-    { nom: "_fbp, _fbc", qui: "Meta (Facebook, Instagram)", but: "Savoir quelles publicités nous ont permis de vous faire connaître le salon", duree: "3 mois", accord: "Oui (publicité)" },
-    { nom: "_gcl_au, _gcl_aw, IDE…", qui: "Google Ads", but: "Savoir quelles annonces vous ont fait connaître le salon", duree: "90 jours à 13 mois", accord: "Oui (publicité)" },
+    { nom: "_gcl_au, _gcl_aw, IDE…", qui: "Google Ads", but: "Savoir quelles annonces vous ont fait connaître le salon et mesurer les achats de billets qui en viennent", duree: "90 jours à 13 mois", accord: "Oui (publicité)" },
+    { nom: "_fbp, _fbc", qui: "Meta (Facebook, Instagram)", but: "Savoir quelles publicités vous ont fait connaître le salon et mesurer les achats de billets qui en viennent", duree: "3 mois", accord: "Oui (publicité)" },
     { nom: "li_gc, li_fat_id, lidc, bcookie…", qui: "LinkedIn", but: "Savoir quelles publicités nous ont permis de vous faire connaître le salon", duree: "1 jour à 1 an", accord: "Oui (publicité)" },
     { nom: "YSC, VISITOR_INFO1_LIVE, VISITOR_PRIVACY_METADATA…", qui: "YouTube (Google)", but: "Lire les vidéos intégrées (lecture automatique)", duree: "Session à 6 mois", accord: "Non" },
     { nom: "bbq-expo:cookies", qui: "barbecue-expo.fr (stockage local)", but: "Retenir votre choix sur les cookies", duree: "6 mois", accord: "Non (nécessaire)" },
@@ -79,6 +89,7 @@ const FR: Contenu = {
     { nom: "bbq-expo-audience", qui: "barbecue-expo.fr (stockage local)", but: "Retenir le parcours choisi (grand public ou pro)", duree: "Jusqu'à effacement", accord: "Non (nécessaire)" },
     { nom: "bbq-expo:presentation-exposants:email", qui: "barbecue-expo.fr (stockage local)", but: "Ne pas redemander votre e-mail sur la présentation exposant", duree: "Jusqu'à effacement", accord: "Non (nécessaire)" },
     { nom: "bbq-estimator-v1, bbq-stand-v1", qui: "barbecue-expo.fr (stockage local)", but: "Garder votre estimation de stand en cours", duree: "Jusqu'à effacement", accord: "Non (nécessaire)" },
+    { nom: "bbq-expo:provenance", qui: "barbecue-expo.fr (stockage de session, et stockage local avec l'accord publicité)", but: "Retenir la provenance de votre visite (lien suivi, publicité), jointe à une demande de devis ou à une commande de billets", duree: "La visite ; 90 jours avec l'accord publicité", accord: "Non pour la visite ; oui (publicité) au-delà" },
   ],
   gerer: "Vous pouvez changer d'avis à tout moment :",
   droitsTitre: "Vos droits",
@@ -108,13 +119,22 @@ const EN: Contenu = {
         "Contact form: first and last name, email, phone, company and message (legal basis: our legitimate interest in answering your request).",
         "Exhibitor quote request: identity, contact details, address, company, company registration and VAT numbers (legal basis: pre-contractual steps taken at your request).",
         "Exhibitor presentation: the email address requested to show the prices and build your booth (legal basis: your consent).",
-        "Ticketing: tickets are bought through the Weezevent module, which applies its own privacy policy.",
+        "Ticketing: tickets are bought in the Bunny Hunter sales module (expo.jpc-events.com), embedded in the Tickets page. Your contact details, tickets and payment (processed by Stripe) are recorded there to fulfil your order (legal basis: the contract). Ticket offices still running on Weezevent apply Weezevent's privacy policy.",
+      ],
+    },
+    {
+      titre: "Ticketing: traffic source and purchase measurement",
+      paragraphes: [
+        "The site passes the source of your visit to the sales module: the tracking parameters of the link or ad you followed (UTM), landing page and referring site. They are recorded with your order, even without cookie consent, so we know which campaigns sell tickets (legal basis: our legitimate interest). The site also passes your cookie choices and, only with your consent, the matching identifiers: Google Analytics ones (\"audience measurement\" consent) and those of clicks on our Google Ads and Meta ads (\"advertising\" consent).",
+        "With your \"audience measurement\" consent, the purchase steps are measured in Google Analytics, and the paid purchase (order number, tickets, amount) is sent to it by our ticketing server, as is any refund. Google Analytics never receives your email, name or phone number.",
+        "With your \"advertising\" consent, the purchase steps and the paid purchase are passed to Google Ads and Meta with your hashed email address (turned into an unreadable fingerprint, never in plain text), to know which ad led to the purchase: from your browser and, for the purchase, also by our ticketing server to Meta, with your IP address and browser information.",
+        "Without your consent, nothing is sent to Google or Meta: the order only keeps the source of the visit.",
       ],
     },
     {
       titre: "Who has access",
       paragraphes: [
-        "JPC EVENTS staff and, only as needed for the service: Brevo (email sending), Google Analytics (audience measurement, only with your consent), Google Ads, Meta and LinkedIn (measuring our ads, only with your consent) and YouTube (videos). Google, YouTube, Meta and LinkedIn may process data outside the European Union, under the safeguards set by the GDPR (standard contractual clauses or the EU–US Data Privacy Framework). Your data is never sold.",
+        "JPC EVENTS staff and, only as needed for the service: Brevo (email sending), Bunny Hunter (ticket sales) and Stripe (payment), Google Analytics (audience measurement, only with your consent), Google Ads, Meta and LinkedIn (measuring our ads, only with your consent) and YouTube (videos). Google, YouTube, Meta, LinkedIn and Stripe may process data outside the European Union, under the safeguards set by the GDPR (standard contractual clauses or the EU–US Data Privacy Framework). Your data is never sold.",
       ],
     },
     {
@@ -126,12 +146,12 @@ const EN: Contenu = {
   ],
   cookiesTitre: "Cookies",
   cookiesIntro:
-    "Audience measurement and advertising cookies are only set with your consent, given separately for each of these two purposes in the banner. Without consent, Google Tag Manager receives a refusal signal and advertising tags set no cookies. The site's videos are served by YouTube in privacy-enhanced mode and start automatically: YouTube then sets its own cookies. The site also keeps a few settings in your browser that it needs to work.",
+    "Audience measurement and advertising cookies are only set with your consent, given separately for each of these two purposes in the banner. Without consent, Google Tag Manager receives a refusal signal and its tags (Google Analytics, Google Ads, Meta, LinkedIn) set no cookies. The sales module embedded in the Tickets page contains no measurement or advertising tag: it receives your choices from the site and follows them. The site's videos are served by YouTube in privacy-enhanced mode and start automatically: YouTube then sets its own cookies. The site also keeps a few settings in your browser that it needs to work.",
   entetes: ["Name", "Set by", "Purpose", "Duration", "Consent"],
   cookies: [
     { nom: "_ga, _ga_*", qui: "Google Analytics", but: "Measure site audience (page views, traffic sources)", duree: "13 months", accord: "Yes (measurement)" },
-    { nom: "_fbp, _fbc", qui: "Meta (Facebook, Instagram)", but: "See which ads helped you discover the show", duree: "3 months", accord: "Yes (advertising)" },
-    { nom: "_gcl_au, _gcl_aw, IDE…", qui: "Google Ads", but: "See which ads helped you discover the show", duree: "90 days to 13 months", accord: "Yes (advertising)" },
+    { nom: "_gcl_au, _gcl_aw, IDE…", qui: "Google Ads", but: "See which ads helped you discover the show and measure the ticket purchases they lead to", duree: "90 days to 13 months", accord: "Yes (advertising)" },
+    { nom: "_fbp, _fbc", qui: "Meta (Facebook, Instagram)", but: "See which ads helped you discover the show and measure the ticket purchases they lead to", duree: "3 months", accord: "Yes (advertising)" },
     { nom: "li_gc, li_fat_id, lidc, bcookie…", qui: "LinkedIn", but: "See which ads helped you discover the show", duree: "1 day to 1 year", accord: "Yes (advertising)" },
     { nom: "YSC, VISITOR_INFO1_LIVE, VISITOR_PRIVACY_METADATA…", qui: "YouTube (Google)", but: "Play embedded videos (autoplay)", duree: "Session to 6 months", accord: "No" },
     { nom: "bbq-expo:cookies", qui: "barbecue-expo.fr (local storage)", but: "Remember your cookie choice", duree: "6 months", accord: "No (necessary)" },
@@ -139,6 +159,7 @@ const EN: Contenu = {
     { nom: "bbq-expo-audience", qui: "barbecue-expo.fr (local storage)", but: "Remember the chosen journey (public or trade)", duree: "Until cleared", accord: "No (necessary)" },
     { nom: "bbq-expo:presentation-exposants:email", qui: "barbecue-expo.fr (local storage)", but: "Avoid asking for your email again on the exhibitor presentation", duree: "Until cleared", accord: "No (necessary)" },
     { nom: "bbq-estimator-v1, bbq-stand-v1", qui: "barbecue-expo.fr (local storage)", but: "Keep your current booth estimate", duree: "Until cleared", accord: "No (necessary)" },
+    { nom: "bbq-expo:provenance", qui: "barbecue-expo.fr (session storage, and local storage with advertising consent)", but: "Remember the source of your visit (tracked link, ad), attached to a quote request or a ticket order", duree: "The visit; 90 days with advertising consent", accord: "No for the visit; yes (advertising) beyond" },
   ],
   gerer: "You can change your mind at any time:",
   droitsTitre: "Your rights",

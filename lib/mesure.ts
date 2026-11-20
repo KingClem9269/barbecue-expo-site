@@ -1,8 +1,10 @@
 /**
- * Événements de mesure poussés dans le dataLayer et lus par GTM
- * (GTM-5NCHQMXR). Sert à la page des campagnes /presentation-exposants :
- * voir ConfigurateurStand.tsx, PageCampagnes.tsx et Estimator.tsx, et la liste
- * des événements dans dossiers/refonte-page-exposants/evenements-pierre.md.
+ * Événements de mesure du site, poussés dans le dataLayer et lus par GTM
+ * (GTM-5NCHQMXR), qui charge aussi GA4 : le site n'envoie plus rien à GA4 en
+ * direct. Contrat des événements : dossiers/tracking-billetterie/demande-pierre.md
+ * (section 3) pour la billetterie, dossiers/refonte-page-exposants/
+ * evenements-pierre.md pour la page des campagnes /presentation-exposants. Le
+ * consentement est appliqué par GTM (Consent Mode v2).
  */
 
 export function pousser(evenement: Record<string, unknown>) {

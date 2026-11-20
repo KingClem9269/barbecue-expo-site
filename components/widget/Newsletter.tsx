@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { sendGAEvent } from "@next/third-parties/google";
 import { inscrireNewsletter } from "@/lib/newsletter";
+import { identifiantUnique, pousser } from "@/lib/mesure";
 
 /**
  * Newsletter du pied de page (envoi : lib/newsletter.ts).
- * L'inscription a lieu sur la page → l'événement GA4 `newsletter_signup` est émis.
+ * L'inscription a lieu sur la page → l'événement `newsletter_signup` part au
+ * dataLayer (GTM le transmet à GA4).
  */
 export default function Newsletter() {
   const t = useTranslations("newsletter");
@@ -35,8 +36,8 @@ export default function Newsletter() {
 
       setStatus("success");
       setMessage(res.message || t("success"));
-      // Conversion GA4 : inscription newsletter réussie
-      sendGAEvent("event", "newsletter_signup", { method: "footer" });
+      // Conversion : inscription newsletter réussie (GTM → GA4)
+      pousser({ event: "newsletter_signup", event_id: identifiantUnique(), method: "footer" });
       setEmail("");
     } catch {
       setStatus("error");

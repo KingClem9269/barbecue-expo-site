@@ -4,13 +4,15 @@ import EcosystemLinks from "@/components/ecosystem/EcosystemLinks";
 import Saisie from "@/components/geste/Saisie";
 import Bouton from "@/components/marque/Bouton";
 import Etiquette from "@/components/marque/Etiquette";
-import { Link } from "@/i18n/navigation";
 import { ORDRE_PASS, PALIERS, PASS, palierCourant, prix, prixMini, type IdPass } from "@/lib/billets";
 import { CHIFFRES, nombre } from "@/lib/chiffres";
 import { PHOTOS_GALERIE } from "@/lib/galerie";
+import { MODULE_BILLETTERIE } from "@/lib/module-billetterie";
 import { SALON, edition, libelleBilletterie, mois } from "@/lib/salon";
-import BarreMobile from "./BarreMobile";
+import BarresBillets from "./BarresBillets";
+import LienBilletteriePro from "./LienBilletteriePro";
 import ModuleBillets from "./ModuleBillets";
+import ModuleBunnyHunter from "./ModuleBunnyHunter";
 import MosaiqueBilletterie from "./MosaiqueBilletterie";
 import VideoOfficielle from "./VideoOfficielle";
 import { contenu } from "./contenu";
@@ -18,13 +20,19 @@ import { ORDRE_PROGRAMME, PHOTOS_MOSAIQUE, PHOTOS_PROGRAMME, salon } from "./sal
 
 /** Vente 2027 ouverte, ou aperçu interne du module (variable d'environnement). */
 const VENTE = SALON.billetterieOuverte || process.env.NEXT_PUBLIC_APERCU_BILLETTERIE === "1";
+/**
+ * Le module de vente Bunny Hunter (iframe), dès que son adresse est connue
+ * (SALON.billetterieSlug ou NEXT_PUBLIC_BH_TICKET_URL) ; sinon le module factice.
+ */
+const MODULE = VENTE ? MODULE_BILLETTERIE : null;
 
 /**
  * La billetterie grand public, commune à /billetterie et /billetterie/<pass>,
  * construite comme une page d'événement : la mosaïque de photos en tête, puis
  * la présentation du salon (titre, accroche, chiffres, description, programme,
  * film, questions) à gauche et le module de vente collant à droite. Sur mobile, le module vient
- * juste après la description et un bouton collé en bas de l'écran y mène.
+ * juste après la description et un bouton collé en bas de l'écran y mène (puis
+ * la barre panier du module, dès le premier billet).
  */
 export default function PageBilletterie({ locale, initial }: { locale: string; initial: IdPass }) {
   const t = contenu(locale);
@@ -121,9 +129,13 @@ export default function PageBilletterie({ locale, initial }: { locale: string; i
 
         {/* Module de vente : colonne collante sur ordinateur, après la description sur mobile */}
         <aside id="billets" className="scroll-mt-24 lg:col-start-2 lg:row-start-1 lg:row-span-2">
-          <div className="lg:sticky lg:top-[100px]">
-            <ModuleBillets initial={initial} palier={palier} />
-          </div>
+          {MODULE ? (
+            <ModuleBunnyHunter config={MODULE} titre={t.ui.module} />
+          ) : (
+            <div className="lg:sticky lg:top-[100px]">
+              <ModuleBillets initial={initial} palier={palier} />
+            </div>
+          )}
         </aside>
 
         {/* Programme, film, questions */}
@@ -176,16 +188,17 @@ export default function PageBilletterie({ locale, initial }: { locale: string; i
 
           <p className="text-sm text-fumee">
             {t.ui.proQuestion}{" "}
-            <Link href="/billetterie/pro-b2b" className="lien-marque font-semibold text-charbon">
-              {t.ui.proLien}
-            </Link>
+            <LienBilletteriePro className="lien-marque font-semibold text-charbon">{t.ui.proLien}</LienBilletteriePro>
           </p>
         </div>
       </div>
 
-      <BarreMobile
+      <BarresBillets
         libelle={VENTE ? t.ui.prendre : t.ui.ouvertureProchaine}
         detail={mini !== null ? `${t.ui.des} ${prix(mini, locale)}` : undefined}
+        venteOuverte={VENTE}
+        libellePanier={t.ui.module}
+        continuer={t.ui.continuer}
       />
 
       <section className="pb-14 md:pb-20">

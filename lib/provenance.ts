@@ -3,10 +3,16 @@
  * LinkedIn, Google, lien suivi d'un e-mailing, réseau social, moteur de
  * recherche, site référent, accès direct).
  *
- * Relevée à l'arrivée (<Provenance /> dans le layout) puis jointe à la demande
- * de devis (QuoteModal → /api/quote → Fred), qui la classe et la range dans la
- * liste « Demandes de devis ». Rien n'est envoyé tant que le visiteur ne
- * demande pas de devis.
+ * Relevée dès l'arrivée, sur toutes les pages (<Provenance /> dans le layout),
+ * puis :
+ *  - jointe à la demande de devis (QuoteModal → /api/quote → Fred), qui la
+ *    classe et la range dans la liste « Demandes de devis » ;
+ *  - transmise au module de billetterie Bunny Hunter intégré à /billetterie
+ *    (dernierContact() → lib/module-billetterie.ts), qui l'enregistre sur la
+ *    commande : UTM, page d'arrivée et site d'origine toujours, identifiants de
+ *    clic (gclid, fbclid) seulement avec l'accord publicitaire.
+ * Rien n'est envoyé tant que le visiteur ne demande pas de devis ou n'ouvre pas
+ * le module de billetterie.
  *
  * Stockage : sessionStorage (la visite en cours) ; localStorage 90 jours en
  * plus seulement si le visiteur a accepté les cookies publicitaires, pour
@@ -16,8 +22,9 @@
  * accès direct n'efface pas la publicité qui l'a fait venir.
  */
 
+import { choixEnregistre } from "./consentement";
+
 const CLE = "bbq-expo:provenance";
-const CLE_COOKIES = "bbq-expo:cookies";
 const DUREE = 1000 * 60 * 60 * 24 * 90;
 
 const PARAMS = [
@@ -34,12 +41,7 @@ export type Contact = Partial<Record<(typeof PARAMS)[number], string>> & {
 type Memoire = { premiere?: Contact; derniere?: Contact; date: number };
 
 function pubAcceptee(): boolean {
-  try {
-    const c = JSON.parse(window.localStorage.getItem(CLE_COOKIES) || "null");
-    return c?.pub === true || c?.choix === "accepte";
-  } catch {
-    return false;
-  }
+  return choixEnregistre()?.pub === true;
 }
 
 function lire(stockage: Storage): Memoire | null {
@@ -92,6 +94,19 @@ export function releverProvenance() {
 function cookie(nom: string): string | undefined {
   const v = document.cookie.split("; ").find((c) => c.startsWith(`${nom}=`));
   return v ? decodeURIComponent(v.slice(nom.length + 1)).slice(0, 300) : undefined;
+}
+
+/**
+ * Le dernier contact « non direct » de la visite (sinon le premier) : la
+ * provenance transmise au module de billetterie.
+ */
+export function dernierContact(): Contact | null {
+  try {
+    const m = lire(window.sessionStorage) ?? lire(window.localStorage);
+    return m?.derniere ?? m?.premiere ?? null;
+  } catch {
+    return null;
+  }
 }
 
 /** Ce qui accompagne la demande de devis. */

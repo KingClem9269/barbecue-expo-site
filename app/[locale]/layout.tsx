@@ -103,8 +103,7 @@ export default async function RootLayout({
             </main>
             <Newsletter />
             <Footer data={siteSettings?.content} locale={locale} />
-            {/* Bandeau cookies (mesure / publicité) ; GA4 direct seulement
-                avec l'accord « mesure ». */}
+            {/* Bandeau cookies (mesure / publicité) ; GA4 passe par GTM. */}
             <Consentement />
             {/* Provenance du visiteur, jointe à une demande de devis. */}
             <Provenance />

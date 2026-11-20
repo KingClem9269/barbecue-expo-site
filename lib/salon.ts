@@ -13,10 +13,19 @@ export const SALON = {
   /**
    * Vente des billets grand public 2027. Tant que false, /billetterie annonce
    * l'ouverture prochaine et propose l'alerte (inscription à la newsletter).
-   * Passer à true le jour de l'ouverture : le module Weezevent s'affiche et
-   * les boutons reprennent « Réserver ma place ».
+   * Passer à true le jour de l'ouverture : le module de vente Bunny Hunter
+   * s'affiche (billetterieSlug ci-dessous requis) et les boutons reprennent
+   * « Prendre mes billets ».
    */
   billetterieOuverte: false,
+  /**
+   * Billetterie Bunny Hunter de l'édition : <slug> de
+   * https://expo.jpc-events.com/ticket/<slug>. PAS ENCORE CONNU : à renseigner
+   * avant de passer billetterieOuverte à true (sinon /billetterie garde le
+   * module factice). NEXT_PUBLIC_BH_TICKET_URL (adresse complète du module) a
+   * la priorité : aperçu, tests avant fusion. Voir lib/module-billetterie.ts.
+   */
+  billetterieSlug: "billetterie-grand-public" as string | null,
 } as const;
 
 type ParLangue = Record<string, string>;

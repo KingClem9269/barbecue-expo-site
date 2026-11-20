@@ -9,7 +9,8 @@
     "lint": "eslint",
     "generate:types": "tsx scripts/generate-storyblok-types.ts",
     "exposants": "tsx scripts/import-exposants-drive.ts",
-    "social": "tsx social/build.ts"
+    "social": "tsx social/build.ts",
+    "test:mesure": "tsx --test scripts/test-mesure/mesure.test.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

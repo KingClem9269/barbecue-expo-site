@@ -1,0 +1,123 @@
+<!doctype html>
+<!--
+  Faux module Bunny Hunter, pour tester l'intégration de /billetterie en local
+  (hauteur automatique, remontée, barres, messages jpc-ticketing:*), sans
+  Bunny Hunter ni paiement. Rien n'est envoyé ailleurs qu'à la page hôte.
+
+  1. Servir ce dossier sur une AUTRE origine que le site :
+       python3 -m http.server 4711 --bind 127.0.0.1 --directory scripts/test-mesure
+  2. Lancer le site avec l'aperçu et l'adresse du faux module (GTM désactivé
+     pour ne rien envoyer au vrai conteneur) :
+       NEXT_PUBLIC_APERCU_BILLETTERIE=1 \
+       NEXT_PUBLIC_BH_TICKET_URL=http://127.0.0.1:4711/module-factice.html \
+       NEXT_PUBLIC_GTM_ID=GTM-TEST \
+       npx next dev -p 3917
+  3. Ouvrir http://localhost:3917/billetterie?utm_source=test&utm_medium=email&utm_campaign=essai&gclid=G-TEST&fbclid=F-TEST
+     puis suivre window.dataLayer (console) et le journal du faux module.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Module factice</title>
+<style>
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: #fff; color: #141414; }
+  main { padding: 16px; display: grid; gap: 12px; }
+  button { font: inherit; padding: 8px 12px; border: 2px solid #141414; background: #fff; cursor: pointer; }
+  #cta { background: #f4ad3c; border-color: #f4ad3c; font-weight: 700; width: 100%; padding: 14px; }
+  #bourrage { height: 0; background: repeating-linear-gradient(#eee 0 20px, #fff 20px 40px); }
+  pre { white-space: pre-wrap; word-break: break-all; font-size: 11px; background: #f6f6f6; padding: 8px; max-height: 260px; overflow: auto; margin: 0; }
+</style>
+</head>
+<body>
+<main id="racine">
+  <strong>Module factice — étape <span id="etape">tiers</span></strong>
+  <div>Billets : <b id="nombre">0</b> · <span id="total">0,00 €</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button id="plus">+ billet</button>
+    <button id="moins">− billet</button>
+    <button id="email">Étape e-mail (ticket_email)</button>
+    <button id="achat">Achat payé (purchase)</button>
+    <button id="grandir">Allonger le module</button>
+  </div>
+  <div id="bourrage"></div>
+  <button id="cta">Continuer</button>
+  <div>Messages reçus du site :</div>
+  <pre id="journal"></pre>
+</main>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var hote = params.get("origin");
+  var ticketing = "bbq-test";
+  var prix = 18, n = 0, etape = "tiers", hauteurBourrage = 0, compteur = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  function envoyer(m) { if (hote && parent !== window) parent.postMessage(m, hote); }
+  function journal(t) { $("journal").textContent = t + "\n" + $("journal").textContent; }
+  function id() { return "evt-" + Date.now() + "-" + (++compteur); }
+  function euros(x) { return x.toFixed(2).replace(".", ",") + " €"; }
+  function ecommerce() {
+    return { currency: "EUR", value: n * prix, tax: Math.round(n * prix / 6 * 100) / 100,
+      items: [{ item_id: "journee", item_name: "Journée", item_category: "Grand public", item_variant: "early-bird", price: prix, quantity: n }] };
+  }
+  function suivi(event, extra) {
+    envoyer(Object.assign({ type: "jpc-ticketing:track", event: event, event_id: id(), ticketing: ticketing }, extra || {}));
+  }
+  function panier() {
+    var r = $("cta").getBoundingClientRect();
+    var etat = etape === "tiers" && n > 0
+      ? { count: n, total: euros(n * prix), summary: n + " billet" + (n > 1 ? "s" : ""), label: "Continuer", disabled: false, color: "#f4ad3c", colorText: "#0c0b0a", dark: false }
+      : { count: 0 };
+    envoyer(Object.assign({ type: "jpc-ticketing:cart", ctaTop: r.top + scrollY, ctaBottom: r.bottom + scrollY }, etat));
+  }
+  var derniere = 0;
+  function mesurer() {
+    var h = Math.ceil($("racine").getBoundingClientRect().height);
+    if (h !== derniere) { derniere = h; envoyer({ type: "jpc-ticketing:resize", height: h }); }
+  }
+  function maj() {
+    $("nombre").textContent = n; $("total").textContent = euros(n * prix); $("etape").textContent = etape;
+    $("bourrage").style.height = hauteurBourrage + "px";
+    mesurer();
+    panier();
+  }
+  function continuer() {
+    if (etape !== "tiers" || n === 0) return;
+    etape = "account";
+    suivi("begin_checkout", { ecommerce: ecommerce() });
+    envoyer({ type: "jpc-ticketing:scroll-top" });
+    maj();
+  }
+  $("plus").onclick = function () { n++; suivi("add_to_cart", { ecommerce: Object.assign(ecommerce(), { value: prix, items: [Object.assign(ecommerce().items[0], { quantity: 1 })] }) }); maj(); };
+  $("moins").onclick = function () { if (!n) return; n--; suivi("remove_from_cart", { ecommerce: Object.assign(ecommerce(), { value: prix }) }); maj(); };
+  $("cta").onclick = continuer;
+  $("grandir").onclick = function () { hauteurBourrage = hauteurBourrage ? 0 : 1400; maj(); };
+  $("email").onclick = async function () {
+    // Adresse de test fictive, hachée comme dans le module (minuscules, sans espaces, SHA-256).
+    var octets = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("test@example.com"));
+    var hache = Array.from(new Uint8Array(octets)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    suivi("ticket_email", { user_data: { sha256_email_address: hache }, params: { email_brut_a_ecarter: "test@example.com", langue: "fr" } });
+  };
+  $("achat").onclick = function () {
+    var e = ecommerce(); e.transaction_id = "TEST-" + Date.now();
+    envoyer({ type: "jpc-ticketing:track", event: "purchase", event_id: "purchase-" + e.transaction_id, ticketing: ticketing, ecommerce: e });
+  };
+  addEventListener("message", function (e) {
+    if (e.source !== parent || e.origin !== hote) { journal("IGNORÉ (source/origine) " + e.origin); return; }
+    // Pilotage depuis la console de la page hôte (onglet caché, tests automatisés) :
+    // iframe.contentWindow.postMessage({ type: "module-factice:commande", bouton: "plus" }, "http://127.0.0.1:4711")
+    if (e.data && e.data.type === "module-factice:commande") { var b = $(e.data.bouton); if (b) b.click(); return; }
+    if (e.data && e.data.type === "jpc-ticketing:action") { journal("action"); envoyer({ type: "module-factice:recu", recu: e.data }); continuer(); return; }
+    journal(JSON.stringify(e.data));
+    // Écho pour les tests (ignoré par le site : ce n'est pas un message jpc-ticketing:*).
+    envoyer({ type: "module-factice:recu", recu: e.data });
+    mesurer();
+  });
+  // Le journal fait varier la hauteur ; ResizeObserver ne tourne pas dans un onglet caché.
+  new ResizeObserver(function () { mesurer(); panier(); }).observe(document.body);
+  addEventListener("load", function () { mesurer(); panier(); });
+  suivi("view_item_list", { ecommerce: { currency: "EUR", value: prix, items: [{ item_id: "journee", item_name: "Journée", item_category: "Grand public", item_variant: "early-bird", price: prix, quantity: 1 }] } });
+  maj();
+})();
+</script>
+</body>
+</html>

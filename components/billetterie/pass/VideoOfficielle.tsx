@@ -4,11 +4,13 @@ import { useState } from "react";
 import Image from "next/image";
 import { Play } from "lucide-react";
 import { VIDEO_ID } from "@/components/YouTubeEmbed";
+import { identifiantUnique, pousser } from "@/lib/mesure";
 
 /**
  * Le film officiel du salon, lancé au clic : une photo et un bouton lecture,
  * puis le lecteur YouTube (sans cookies) avec le son et les commandes. Rien
- * n'est chargé depuis YouTube avant le clic.
+ * n'est chargé depuis YouTube avant le clic. Le clic pousse `video_start` au
+ * dataLayer (GTM → GA4).
  */
 export default function VideoOfficielle({ poster, titre, lancer }: { poster: string; titre: string; lancer: string }) {
   const [lancee, setLancee] = useState(false);
@@ -26,7 +28,16 @@ export default function VideoOfficielle({ poster, titre, lancer }: { poster: str
       ) : (
         <button
           type="button"
-          onClick={() => setLancee(true)}
+          onClick={() => {
+            setLancee(true);
+            pousser({
+              event: "video_start",
+              event_id: identifiantUnique(),
+              video_provider: "youtube",
+              video_title: titre,
+              video_url: `https://www.youtube.com/watch?v=${VIDEO_ID}`,
+            });
+          }}
           aria-label={`${lancer} — ${titre}`}
           className="group absolute inset-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-jaune"
         >

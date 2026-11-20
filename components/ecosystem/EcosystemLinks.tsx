@@ -3,10 +3,11 @@
 /**
  * Bloc « Les autres rendez-vous du feu » — maillage contextuel vers les sites
  * frères de l'écosystème. Les sites désactivés (lib/ecosystem.ts) sont omis.
- * Chaque clic émet l'événement GA4 `outbound_ecosystem` (mesure du maillage).
+ * Chaque clic pousse l'événement `outbound_ecosystem` au dataLayer (GTM → GA4,
+ * mesure du maillage).
  */
 
-import { sendGAEvent } from "@next/third-parties/google";
+import { identifiantUnique, pousser } from "@/lib/mesure";
 import {
   ecoSites,
   ecoText,
@@ -61,12 +62,11 @@ export default function EcosystemLinks({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() =>
-                sendGAEvent("event", "outbound_ecosystem", {
+                pousser({
+                  event: "outbound_ecosystem",
+                  event_id: identifiantUnique(),
                   site: s.key,
-                  location:
-                    typeof window !== "undefined"
-                      ? window.location.pathname
-                      : "",
+                  location: window.location.pathname,
                 })
               }
               className={`group flex flex-col rounded-sm border px-4 py-3 transition-colors ${row}`}

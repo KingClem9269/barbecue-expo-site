@@ -2,9 +2,9 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { sendGAEvent } from "@next/third-parties/google";
 import Tampon from "@/components/geste/Tampon";
 import Bouton from "@/components/marque/Bouton";
+import { identifiantUnique, pousser } from "@/lib/mesure";
 import { inscrireNewsletter } from "@/lib/newsletter";
 
 /**
@@ -103,8 +103,8 @@ export default function AlerteOuverture() {
         return;
       }
       setEtat("inscrit");
-      // Conversion GA4 : même événement que le pied de page, autre origine
-      sendGAEvent("event", "newsletter_signup", { method: "billetterie" });
+      // Conversion : même événement que le pied de page, autre origine (GTM → GA4)
+      pousser({ event: "newsletter_signup", event_id: identifiantUnique(), method: "billetterie" });
     } catch {
       setEtat("erreur");
       setErreur(t("error_unexpected"));

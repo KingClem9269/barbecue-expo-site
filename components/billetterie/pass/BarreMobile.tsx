@@ -2,14 +2,28 @@
 
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
+import { identifiantUnique, pousser } from "@/lib/mesure";
 import { cn } from "@/lib/utils";
 
 /**
  * Sur mobile et tablette, un seul bouton « Prendre mes billets », collé en bas
  * de l'écran, mène au module de vente. Il s'efface quand le module est à
- * l'écran, et sa flèche remonte une fois le module dépassé.
+ * l'écran, et sa flèche remonte une fois le module dépassé. Le clic pousse
+ * `cta_billets_click` au dataLayer (GTM → GA4).
+ *
+ * Quand le module de vente Bunny Hunter a un panier, sa barre panier prend la
+ * place de celle-ci (BarresBillets.tsx).
  */
-export default function BarreMobile({ libelle, detail }: { libelle: string; detail?: string }) {
+export default function BarreMobile({
+  libelle,
+  detail,
+  venteOuverte,
+}: {
+  libelle: string;
+  detail?: string;
+  /** vrai si le bouton mène au module de vente, faux s'il mène à l'alerte d'ouverture */
+  venteOuverte: boolean;
+}) {
   const [visible, setVisible] = useState(true);
   const [auDessus, setAuDessus] = useState(false);
 
@@ -38,6 +52,7 @@ export default function BarreMobile({ libelle, detail }: { libelle: string; deta
     >
       <a
         href="#billets"
+        onClick={() => pousser({ event: "cta_billets_click", event_id: identifiantUnique(), vente_ouverte: venteOuverte })}
         className="flex items-center justify-between gap-3 bg-jaune text-charbon px-5 pt-3.5 pb-3 font-affiche uppercase text-2xl leading-none"
       >
         <span>{libelle}</span>
