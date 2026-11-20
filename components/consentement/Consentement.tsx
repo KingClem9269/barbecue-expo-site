@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale } from "next-intl";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { Link } from "@/i18n/navigation";
 import {
   CLE_COOKIES as CLE,
@@ -22,10 +21,8 @@ import {
  *  - au clic, gtag('consent', 'update', …) + événement dataLayer
  *    « cookie_consent_update » (déclencheur possible dans GTM).
  * GTM (GTM-5NCHQMXR) est chargé sur toutes les pages : ses balises lisent ces
- * signaux. GA4 (G-YBVVEXBHWM) reste chargé en direct avec l'accord « mesure »,
- * à la demande de Pierre (19/11), jusqu'au jour où GTM le reprend : retirer
- * alors <GoogleAnalytics> le jour de la publication. Le cookie _ga qu'il pose
- * donne le client_id transmis au module de billetterie (achat GA4 serveur). Premier écran : « Accepter » (jaune) et « Personnaliser », avec le lien « Continuer sans accepter » en haut à droite : refuser reste aussi simple qu'accepter (CNIL, forme qu'elle admet). Panneau « Personnaliser » : cookies essentiels (toujours actifs), choix décochés par défaut, « Accepter » et « Valider mes choix » (sans rien cocher : tout refusé).
+ * signaux. Tout passe par GTM, GA4 compris (G-YBVVEXBHWM) : le site ne le
+ * charge plus en direct depuis la bascule du 30 novembre 2026. Premier écran : « Accepter » (jaune) et « Personnaliser », avec le lien « Continuer sans accepter » en haut à droite : refuser reste aussi simple qu'accepter (CNIL, forme qu'elle admet). Panneau « Personnaliser » : cookies essentiels (toujours actifs), choix décochés par défaut, « Accepter » et « Valider mes choix » (sans rien cocher : tout refusé).
  * Choix gardé 6 mois (lib/consentement.ts). Pour revoir son choix :
  * <BoutonCookies /> (pied de page).
  * Balises dans GTM : GA4 (mesure), Google Ads, Meta et LinkedIn (publicité).
@@ -37,7 +34,6 @@ import {
  */
 
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-5NCHQMXR";
-const GA_ID = "G-YBVVEXBHWM";
 
 export type { Choix };
 
@@ -245,7 +241,6 @@ export default function Consentement() {
 
   return (
     <>
-      {mesure && <GoogleAnalytics gaId={GA_ID} />}
       {visible && (
         <div
           ref={bandeauRef}
