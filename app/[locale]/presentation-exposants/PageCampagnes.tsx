@@ -117,7 +117,7 @@ export default function PageCampagnes({ logos }: { logos: LogoExposant[] }) {
       </section>
 
       {/* ───────────── La présentation du salon, en lecture libre ───────────── */}
-      <PresentationSalon />
+      <PresentationSalon videoAuClicSurTelephone />
 
       {/* ───────────── Contact ───────────── */}
       <section id="contact" className="scroll-mt-16 bg-black text-cream-50">

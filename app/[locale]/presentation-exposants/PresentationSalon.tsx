@@ -13,6 +13,7 @@ import dynamic from "next/dynamic";
 import { CHIFFRES, nombre } from "@/lib/chiffres";
 import { Globe, MapPin, Play, Instagram, ExternalLink, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
+import VideoOfficielle from "@/components/billetterie/pass/VideoOfficielle";
 import BrandLogoMarquee from "@/components/BrandLogoMarquee";
 import PhotoMarquee from "@/components/PhotoMarquee";
 import ExperienceZones from "@/components/visitor/ExperienceZones";
@@ -387,7 +388,15 @@ function VenueMapButton() {
   );
 }
 
-export default function PresentationSalon() {
+/**
+ * `videoAuClicSurTelephone` : sur téléphone, la vidéo ne démarre qu'au clic
+ * (photo et bouton lecture, puis le film avec le son). Sans clic, rien n'est
+ * chargé depuis YouTube, soit environ 4,6 Mo d'économisés sur le forfait du
+ * visiteur. Sur ordinateur et tablette, la boucle muette démarre seule, comme
+ * avant. Activé sur la page des campagnes ; la page des commerciaux garde la
+ * boucle partout.
+ */
+export default function PresentationSalon({ videoAuClicSurTelephone = false }: { videoAuClicSurTelephone?: boolean }) {
   const { t, lang } = useT();
   return (
     <>
@@ -417,8 +426,15 @@ export default function PresentationSalon() {
             </div>
           </div>
 
-          {/* Vidéo (même que le hero du site, en boucle, muette) */}
-          <div className="relative aspect-video w-full rounded-sm overflow-hidden bg-ink-950 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.5)]">
+          {/* Vidéo (même que le hero du site, en boucle, muette). Sur téléphone,
+              page des campagnes : au clic seulement. Le bloc masqué n'est jamais
+              à l'écran, donc AuVoisinage ne charge pas le lecteur YouTube. */}
+          {videoAuClicSurTelephone && (
+            <div className="md:hidden shadow-[0_20px_60px_-30px_rgba(0,0,0,0.5)]">
+              <VideoOfficielle poster="/photos-2026/zone-grill-arena.jpg" titre={t("Le film du Barbecue Expo")} lancer={t("Lancer la vidéo")} />
+            </div>
+          )}
+          <div className={`relative aspect-video w-full rounded-sm overflow-hidden bg-ink-950 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.5)] ${videoAuClicSurTelephone ? "hidden md:block" : ""}`}>
             <AuVoisinage className="absolute inset-0">
               <YouTubeEmbed />
             </AuVoisinage>
