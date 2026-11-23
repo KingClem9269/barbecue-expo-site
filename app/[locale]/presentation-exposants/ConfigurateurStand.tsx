@@ -20,13 +20,13 @@
  * Événements poussés dans le dataLayer (lus par GTM) : email_gate_shown,
  * email_gate_submitted, simulateur_utilise (Estimator.tsx), zone_selected,
  * gamme_selected, devis_form_opened, devis_submitted. Liste et paramètres :
- * dossiers/refonte-page-exposants/evenements-pierre.md. Le devis créé part
- * aussi à GA4 en direct (generate_lead), comme sur l'ancienne page.
+ * dossiers/refonte-page-exposants/evenements-pierre.md. GA4 passe par GTM
+ * (balise sur devis_submitted) : plus d'envoi direct, et generate_lead est
+ * réservé aux invitations pro de la billetterie.
  */
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { sendGAEvent } from "@next/third-parties/google";
 import { ArrowRight, Check, ExternalLink, Loader2, MailCheck, Minus, Plus } from "lucide-react";
 import { useAudience } from "@/components/nav/AudienceContext";
 import { Link } from "@/i18n/navigation";
@@ -279,10 +279,6 @@ export default function ConfigurateurStand() {
           ...mesure(),
           pays: c.countryIso.toUpperCase(),
         });
-        // Conversion GA4 : devis exposant créé dans le CRM. GA4 est encore chargé
-        // en direct par le site (Consentement.tsx) ; cet envoi disparaîtra quand
-        // GA4 passera par GTM (bascule de la mesure du 30 novembre 2026).
-        sendGAEvent("event", "generate_lead", { value: total, currency: "EUR", has_quote: false });
       }
     } catch (err) {
       setDevis("formulaire");
