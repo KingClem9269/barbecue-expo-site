@@ -17,7 +17,7 @@ export const SALON = {
    * s'affiche (billetterieSlug ci-dessous requis) et les boutons reprennent
    * « Prendre mes billets ».
    */
-  billetterieOuverte: false,
+  billetterieOuverte: true,
   /**
    * Billetterie Bunny Hunter de l'édition : <slug> de
    * https://expo.jpc-events.com/ticket/<slug>. PAS ENCORE CONNU : à renseigner

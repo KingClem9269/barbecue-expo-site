@@ -118,11 +118,11 @@ function fr(): TextesSalon {
       },
       {
         q: "Le salon est-il ouvert à tous, même le vendredi ?",
-        r: "Oui, les trois jours sont ouverts à tous, débutants comme passionnés. Le billet Vendredi Pro & Passionnés est au même tarif pour les professionnels et les particuliers.",
+        r: "Oui, les trois jours sont ouverts à tous, débutants comme passionnés. Le Pass 1 jour vaut pour le jour de votre choix, vendredi compris, au même prix pour les professionnels et les particuliers.",
       },
       {
         q: "Mes enfants paient-ils ?",
-        r: "Les moins de 12 ans entrent gratuitement avec un adulte payant (4 enfants maximum par adulte), le samedi ou le dimanche : ajoutez leur billet gratuit à votre commande. De 12 à 17 ans, le billet Jeune est à 10 €.",
+        r: "Les moins de 12 ans entrent gratuitement avec un adulte payant (4 enfants maximum par adulte), les trois jours : leur billet se prend à l'entrée du salon, il ne se réserve pas en ligne. De 12 à 17 ans, le Pass 1 jour 12-17 ans est à 10 €.",
       },
       {
         q: "Peut-on manger sur place ?",
@@ -203,11 +203,11 @@ function en(): TextesSalon {
       },
       {
         q: "Is the show open to everyone, even on Friday?",
-        r: "Yes, all three days are open to everyone, beginners and enthusiasts alike. The Friday Pro & Enthusiasts ticket is the same price for professionals and the public.",
+        r: "Yes, all three days are open to everyone, beginners and enthusiasts alike. The 1-day pass is valid on the day of your choice, Friday included, at the same price for professionals and the public.",
       },
       {
         q: "Do my children need to pay?",
-        r: "Children under 12 get in free with a paying adult (up to 4 children per adult) on Saturday or Sunday: just add their free ticket to your order. Ages 12 to 17 need a Youth ticket, at €10.",
+        r: "Children under 12 get in free with a paying adult (up to 4 children per adult), on all three days: their ticket is collected at the entrance and can't be booked online. Ages 12 to 17 need a 1-day pass for ages 12-17, at €10.",
       },
       {
         q: "Can I eat on site?",
@@ -288,11 +288,11 @@ function es(): TextesSalon {
       },
       {
         q: "¿El salón está abierto a todos, incluso el viernes?",
-        r: "Sí, los tres días están abiertos a todos, principiantes y apasionados. La entrada Viernes Pro & Apasionados tiene el mismo precio para profesionales y particulares.",
+        r: "Sí, los tres días están abiertos a todos, principiantes y apasionados. El Pase 1 día vale para el día que elija, viernes incluido, al mismo precio para profesionales y particulares.",
       },
       {
         q: "¿Pagan mis hijos?",
-        r: "Los menores de 12 años entran gratis con un adulto que pague entrada (máximo 4 niños por adulto), el sábado o el domingo: añada su entrada gratuita a su pedido. De 12 a 17 años, la entrada Joven cuesta 10 €.",
+        r: "Los menores de 12 años entran gratis con un adulto que pague entrada (máximo 4 niños por adulto), los tres días: su entrada se recoge en la entrada del salón y no se reserva en línea. De 12 a 17 años, el Pase 1 día 12-17 años cuesta 10 €.",
       },
       {
         q: "¿Se puede comer en el salón?",
@@ -373,11 +373,11 @@ function de(): TextesSalon {
       },
       {
         q: "Ist die Messe für alle offen, auch am Freitag?",
-        r: "Ja, alle drei Tage sind für alle offen, für Einsteiger wie für Fans. Das Ticket Freitag Pro & Fans kostet für Fachbesucher und Privatpersonen gleich viel.",
+        r: "Ja, alle drei Tage sind für alle offen, für Einsteiger wie für Fans. Der 1-Tages-Pass gilt für einen Tag Ihrer Wahl, auch am Freitag, und kostet für Fachbesucher und Privatpersonen gleich viel.",
       },
       {
         q: "Zahlen meine Kinder Eintritt?",
-        r: "Kinder unter 12 Jahren haben am Samstag oder Sonntag in Begleitung eines zahlenden Erwachsenen freien Eintritt (maximal 4 Kinder pro Erwachsenem): Fügen Sie ihr kostenloses Ticket Ihrer Bestellung hinzu. Für 12- bis 17-Jährige kostet das Jugendticket 10 €.",
+        r: "Kinder unter 12 Jahren haben an allen drei Tagen in Begleitung eines zahlenden Erwachsenen freien Eintritt (maximal 4 Kinder pro Erwachsenem): Ihr Ticket gibt es am Eingang der Messe, es kann nicht online reserviert werden. Für 12- bis 17-Jährige kostet der 1-Tages-Pass 12–17 Jahre 10 €.",
       },
       {
         q: "Kann man vor Ort essen?",
@@ -458,11 +458,11 @@ function nl(): TextesSalon {
       },
       {
         q: "Is de beurs voor iedereen open, ook op vrijdag?",
-        r: "Ja, alle drie de dagen zijn voor iedereen open, voor beginners en liefhebbers. Het ticket Vrijdag Pro & Liefhebbers kost voor professionals en particulieren hetzelfde.",
+        r: "Ja, alle drie de dagen zijn voor iedereen open, voor beginners en liefhebbers. De 1-dagpas geldt voor de dag van uw keuze, vrijdag inbegrepen, en kost voor professionals en particulieren hetzelfde.",
       },
       {
         q: "Betalen mijn kinderen?",
-        r: "Kinderen onder 12 jaar mogen op zaterdag of zondag gratis naar binnen met een betalende volwassene (maximaal 4 kinderen per volwassene): voeg hun gratis ticket toe aan uw bestelling. Van 12 tot 17 jaar kost het Jongerenticket € 10.",
+        r: "Kinderen onder 12 jaar mogen alle drie de dagen gratis naar binnen met een betalende volwassene (maximaal 4 kinderen per volwassene): hun ticket haalt u bij de ingang van de beurs, het is niet online te reserveren. Van 12 tot 17 jaar kost de 1-dagpas 12-17 jaar € 10.",
       },
       {
         q: "Kan ik ter plaatse eten?",
@@ -543,11 +543,11 @@ function pt(): TextesSalon {
       },
       {
         q: "O salão está aberto a todos, mesmo na sexta-feira?",
-        r: "Sim, os três dias estão abertos a todos, principiantes e apaixonados. O bilhete Sexta Pro & Apaixonados tem o mesmo preço para profissionais e particulares.",
+        r: "Sim, os três dias estão abertos a todos, principiantes e apaixonados. O Passe 1 dia vale para o dia à sua escolha, sexta-feira incluída, ao mesmo preço para profissionais e particulares.",
       },
       {
         q: "Os meus filhos pagam?",
-        r: "Os menores de 12 anos entram gratuitamente com um adulto pagante (máximo 4 crianças por adulto), no sábado ou no domingo: adicione o bilhete gratuito deles à sua encomenda. Dos 12 aos 17 anos, o bilhete Jovem custa 10 €.",
+        r: "Os menores de 12 anos entram gratuitamente com um adulto pagante (máximo 4 crianças por adulto), nos três dias: o bilhete deles é levantado à entrada do salão e não se reserva online. Dos 12 aos 17 anos, o Passe 1 dia 12-17 anos custa 10 €.",
       },
       {
         q: "Pode-se comer no local?",
@@ -628,11 +628,11 @@ function it(): TextesSalon {
       },
       {
         q: "Il salone è aperto a tutti, anche il venerdì?",
-        r: "Sì, tutti e tre i giorni sono aperti a tutti, principianti e appassionati. Il biglietto Venerdì Pro & Appassionati ha lo stesso prezzo per professionisti e privati.",
+        r: "Sì, tutti e tre i giorni sono aperti a tutti, principianti e appassionati. Il Pass 1 giorno vale per il giorno che preferisci, venerdì compreso, allo stesso prezzo per professionisti e privati.",
       },
       {
         q: "I miei figli pagano?",
-        r: "I bambini sotto i 12 anni entrano gratis con un adulto pagante (massimo 4 bambini per adulto), il sabato o la domenica: aggiungi il loro biglietto gratuito all'ordine. Dai 12 ai 17 anni, il biglietto Giovani costa 10 €.",
+        r: "I bambini sotto i 12 anni entrano gratis con un adulto pagante (massimo 4 bambini per adulto), in tutti e tre i giorni: il loro biglietto si ritira all'ingresso del salone e non si prenota online. Dai 12 ai 17 anni, il Pass 1 giorno 12-17 anni costa 10 €.",
       },
       {
         q: "Si può mangiare sul posto?",

@@ -29,7 +29,7 @@ const VENTE = SALON.billetterieOuverte || APERCU;
 /** billets minimum par commande, par tarif */
 const MINIMUM: Partial<Record<IdTarif, number>> = { groupe: 20 };
 /** adultes payants que représente un billet, pour les moins de 12 ans */
-const ADULTES: Partial<Record<IdTarif, number>> = { journee: 1, weekend: 1, famille: 2, groupe: 1 };
+const ADULTES: Partial<Record<IdTarif, number>> = { jour: 1, deuxJours: 1, troisJours: 1, famille: 2, groupe: 1 };
 const ENFANTS_PAR_ADULTE = 4;
 
 export default function ModuleBillets({ initial, palier }: { initial: IdPass; palier: number }) {

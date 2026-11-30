@@ -11,7 +11,7 @@ export type TextesPass = {
   nom: string;
   /** pour qui, en une ligne */
   pourQui: string;
-  /** les billets du pass, listés dans le module tant que la vente n'est pas ouverte */
+  /** les billets du pass, listés dans le module tant que la vente n'est pas ouverte (noms de Bunny Hunter) */
   liste: string[];
   /** accroche, pour la description du lien direct /billetterie/<pass> */
   accroche: string;
@@ -48,7 +48,7 @@ const FR: Textes = {
     individuel: {
       nom: "Pass Individuel",
       pourQui: "Seul, à deux, entre amis : un billet par personne.",
-      liste: ["Vendredi Pro & Passionnés", "Samedi ou dimanche", "Week-end", "Jeune 12-17 ans", "Moins de 12 ans"],
+      liste: ["Pass 1 jour", "Pass 2 jours", "Pass 3 jours", "Pass 1 jour 12-17 ans", "Moins de 12 ans"],
       accroche: "Trois jours au cœur du feu, au Parc Floral de Paris.",
     },
     groupes: {
@@ -65,27 +65,15 @@ const FR: Textes = {
     },
   },
   tarifs: {
-    vendredi: {
-      nom: "Vendredi Pro & Passionnés",
-      detail: "Vendredi 12 mars : conférences, masterclasses et sessions pro Grill Arena. Tarif unique, pro comme particulier.",
-    },
-    journee: { nom: "Samedi ou dimanche — Adulte", detail: "Une journée au choix, samedi 13 ou dimanche 14 mars." },
-    weekend: { nom: "Pass Week-end", detail: "Accès samedi 13 et dimanche 14 mars." },
-    jeune: { nom: "Jeune 12 à 17 ans", detail: "Samedi ou dimanche, prix unique." },
-    moins12: {
-      nom: "Enfant moins de 12 ans",
-      detail: "Gratuit, avec un adulte payant (4 enfants maximum par adulte). Samedi ou dimanche.",
-    },
-    famille: {
-      nom: "Pass Famille — 2 adultes + 2 jeunes",
-      detail: "Jeunes de 12 à 17 ans. Une journée au choix, samedi ou dimanche. En vente jusqu'à J-7, jamais sur place.",
-    },
-    groupe: {
-      nom: "Groupe & CSE",
-      detail: "Dès 20 places. Une journée au choix, samedi 13 ou dimanche 14 mars. Nom et prénom de chaque participant.",
-    },
+    jour: { nom: "Pass 1 jour", detail: "Une journée au choix : vendredi 12, samedi 13 ou dimanche 14 mars." },
+    deuxJours: { nom: "Pass 2 jours", detail: "Deux jours au choix parmi vendredi 12, samedi 13 et dimanche 14 mars." },
+    troisJours: { nom: "Pass 3 jours", detail: "Accès vendredi 12, samedi 13 et dimanche 14 mars." },
+    jeune: { nom: "Pass 1 jour 12-17 ans", detail: "Une journée au choix : vendredi 12, samedi 13 ou dimanche 14 mars. Prix unique." },
+    moins12: { nom: "Enfant moins de 12 ans", detail: "Gratuit, avec un adulte payant (4 enfants maximum par adulte). Billet à prendre à l'entrée du salon." },
+    famille: { nom: "Pass Famille — 2 adultes + 2 jeunes (12-17 ans)", detail: "Une journée au choix : vendredi 12, samedi 13 ou dimanche 14 mars. En vente jusqu'à J-7, jamais sur place." },
+    groupe: { nom: "Groupe & CSE", detail: "CSE, associations, entreprises, clubs : dès 20 billets, une journée au choix, vendredi 12, samedi 13 ou dimanche 14 mars. Nom et prénom de chaque participant." },
   },
-  paliers: { earlyBird: "Early bird", prevente: "Prévente", dernierAppel: "Dernier appel" },
+  paliers: { earlyBird: "Early bird", normal: "Tarif normal" },
   ui: {
     jusquau: (date) => `jusqu'au ${date}`,
     des: "dès",
@@ -102,7 +90,7 @@ const FR: Textes = {
     questions: "Bon à savoir",
     proQuestion: "Exposant, acheteur, presse ?",
     proLien: "Billetterie pro",
-    prixFinal: "Dernier appel",
+    prixFinal: "Tarif normal",
     ajouter: "Ajouter un billet",
     retirer: "Retirer un billet",
   },
@@ -113,7 +101,7 @@ const EN: Textes = {
     individuel: {
       nom: "Individual Pass",
       pourQui: "Solo, as a couple or with friends: one ticket per person.",
-      liste: ["Friday Pro & Enthusiasts", "Saturday or Sunday", "Weekend", "Youth 12-17", "Under 12"],
+      liste: ["1-day pass", "2-day pass", "3-day pass", "1-day pass, ages 12-17", "Under 12"],
       accroche: "Three days by the fire, at the Parc Floral de Paris.",
     },
     groupes: {
@@ -130,27 +118,15 @@ const EN: Textes = {
     },
   },
   tarifs: {
-    vendredi: {
-      nom: "Friday Pro & Enthusiasts",
-      detail: "Friday 12 March: talks, masterclasses and Grill Arena pro sessions. One price for trade and public alike.",
-    },
-    journee: { nom: "Saturday or Sunday — Adult", detail: "One day of your choice, Saturday 13 or Sunday 14 March." },
-    weekend: { nom: "Weekend Pass", detail: "Entry on Saturday 13 and Sunday 14 March." },
-    jeune: { nom: "Youth 12 to 17", detail: "Saturday or Sunday, single price." },
-    moins12: {
-      nom: "Child under 12",
-      detail: "Free with a paying adult (up to 4 children per adult). Saturday or Sunday.",
-    },
-    famille: {
-      nom: "Family Pass — 2 adults + 2 youths",
-      detail: "Youths aged 12 to 17. One day of your choice, Saturday or Sunday. On sale until 7 days before, never on site.",
-    },
-    groupe: {
-      nom: "Group & Corporate",
-      detail: "From 20 tickets. One day of your choice, Saturday 13 or Sunday 14 March. First and last name of each attendee required.",
-    },
+    jour: { nom: "1-day pass", detail: "One day of your choice: Friday 12, Saturday 13 or Sunday 14 March." },
+    deuxJours: { nom: "2-day pass", detail: "Two days of your choice from Friday 12, Saturday 13 and Sunday 14 March." },
+    troisJours: { nom: "3-day pass", detail: "Entry on Friday 12, Saturday 13 and Sunday 14 March." },
+    jeune: { nom: "1-day pass, ages 12-17", detail: "One day of your choice: Friday 12, Saturday 13 or Sunday 14 March. Single price." },
+    moins12: { nom: "Child under 12", detail: "Free with a paying adult (up to 4 children per adult). Ticket collected at the entrance." },
+    famille: { nom: "Family pass — 2 adults + 2 youths (12-17)", detail: "One day of your choice: Friday 12, Saturday 13 or Sunday 14 March. On sale until 7 days before, never at the door." },
+    groupe: { nom: "Groups & works councils", detail: "Companies, associations, works councils, clubs: from 20 tickets, one day of your choice, Friday 12, Saturday 13 or Sunday 14 March. First and last name of each participant." },
   },
-  paliers: { earlyBird: "Early bird", prevente: "Pre-sale", dernierAppel: "Last call" },
+  paliers: { earlyBird: "Early bird", normal: "Standard price" },
   ui: {
     jusquau: (date) => `until ${date}`,
     des: "from",
@@ -167,7 +143,7 @@ const EN: Textes = {
     questions: "Good to know",
     proQuestion: "Exhibitor, buyer, press?",
     proLien: "Pro tickets",
-    prixFinal: "Last call",
+    prixFinal: "Standard price",
     ajouter: "Add a ticket",
     retirer: "Remove a ticket",
   },
@@ -178,7 +154,7 @@ const ES: Textes = {
     individuel: {
       nom: "Pase Individual",
       pourQui: "Solo, en pareja o con amigos: una entrada por persona.",
-      liste: ["Viernes Pro & Apasionados", "Sábado o domingo", "Fin de semana", "Joven 12-17 años", "Menores de 12 años"],
+      liste: ["Pase 1 día", "Pase 2 días", "Pase 3 días", "Pase 1 día 12-17 años", "Menores de 12 años"],
       accroche: "Tres días junto al fuego, en el Parc Floral de París.",
     },
     groupes: {
@@ -195,27 +171,15 @@ const ES: Textes = {
     },
   },
   tarifs: {
-    vendredi: {
-      nom: "Viernes Pro & Apasionados",
-      detail: "Viernes 12 de marzo: conferencias, masterclasses y sesiones pro de la Grill Arena. Tarifa única, para profesionales y particulares.",
-    },
-    journee: { nom: "Sábado o domingo — Adulto", detail: "Un día a elegir, sábado 13 o domingo 14 de marzo." },
-    weekend: { nom: "Pase Fin de semana", detail: "Acceso el sábado 13 y el domingo 14 de marzo." },
-    jeune: { nom: "Joven de 12 a 17 años", detail: "Sábado o domingo, precio único." },
-    moins12: {
-      nom: "Niño menor de 12 años",
-      detail: "Gratis, con un adulto que pague entrada (máximo 4 niños por adulto). Sábado o domingo.",
-    },
-    famille: {
-      nom: "Pase Familia — 2 adultos + 2 jóvenes",
-      detail: "Jóvenes de 12 a 17 años. Un día a elegir, sábado o domingo. A la venta hasta 7 días antes, nunca en taquilla.",
-    },
-    groupe: {
-      nom: "Grupo y empresa",
-      detail: "Desde 20 entradas. Un día a elegir, sábado 13 o domingo 14 de marzo. Nombre y apellido de cada participante.",
-    },
+    jour: { nom: "Pase 1 día", detail: "Un día a elegir: viernes 12, sábado 13 o domingo 14 de marzo." },
+    deuxJours: { nom: "Pase 2 días", detail: "Dos días a elegir entre el viernes 12, el sábado 13 y el domingo 14 de marzo." },
+    troisJours: { nom: "Pase 3 días", detail: "Acceso el viernes 12, el sábado 13 y el domingo 14 de marzo." },
+    jeune: { nom: "Pase 1 día 12-17 años", detail: "Un día a elegir: viernes 12, sábado 13 o domingo 14 de marzo. Precio único." },
+    moins12: { nom: "Menores de 12 años", detail: "Gratis con un adulto que pague entrada (máximo 4 niños por adulto). Entrada a recoger en la entrada del salón." },
+    famille: { nom: "Pase Familia — 2 adultos + 2 jóvenes (12-17 años)", detail: "Un día a elegir: viernes 12, sábado 13 o domingo 14 de marzo. A la venta hasta 7 días antes, nunca en taquilla." },
+    groupe: { nom: "Grupo y empresa", detail: "Empresas, asociaciones, comités de empresa, clubes: desde 20 entradas, un día a elegir, viernes 12, sábado 13 o domingo 14 de marzo. Nombre y apellido de cada participante." },
   },
-  paliers: { earlyBird: "Early bird", prevente: "Preventa", dernierAppel: "Última llamada" },
+  paliers: { earlyBird: "Early bird", normal: "Tarifa normal" },
   ui: {
     jusquau: (date) => `hasta el ${date}`,
     des: "desde",
@@ -232,7 +196,7 @@ const ES: Textes = {
     questions: "Conviene saber",
     proQuestion: "¿Expositor, comprador, prensa?",
     proLien: "Entradas Pro",
-    prixFinal: "Última llamada",
+    prixFinal: "Tarifa normal",
     ajouter: "Añadir una entrada",
     retirer: "Quitar una entrada",
   },
@@ -243,7 +207,7 @@ const DE: Textes = {
     individuel: {
       nom: "Einzelpass",
       pourQui: "Allein, zu zweit oder mit Freunden: ein Ticket pro Person.",
-      liste: ["Freitag Pro & Fans", "Samstag oder Sonntag", "Wochenende", "Jugend 12–17 Jahre", "Unter 12 Jahren"],
+      liste: ["1-Tages-Pass", "2-Tages-Pass", "3-Tages-Pass", "1-Tages-Pass 12–17 Jahre", "Unter 12 Jahren"],
       accroche: "Drei Tage mitten im Feuer, im Parc Floral de Paris.",
     },
     groupes: {
@@ -260,27 +224,15 @@ const DE: Textes = {
     },
   },
   tarifs: {
-    vendredi: {
-      nom: "Freitag Pro & Fans",
-      detail: "Freitag, 12. März: Vorträge, Masterclasses und Pro-Sessions in der Grill Arena. Einheitspreis für Profis und Privatbesucher.",
-    },
-    journee: { nom: "Samstag oder Sonntag — Erwachsene", detail: "Ein Tag nach Wahl, Samstag, 13., oder Sonntag, 14. März." },
-    weekend: { nom: "Wochenendpass", detail: "Eintritt am Samstag, 13., und Sonntag, 14. März." },
-    jeune: { nom: "Jugend 12 bis 17 Jahre", detail: "Samstag oder Sonntag, Einheitspreis." },
-    moins12: {
-      nom: "Kind unter 12 Jahren",
-      detail: "Kostenlos, mit einem zahlenden Erwachsenen (maximal 4 Kinder pro Erwachsenem). Samstag oder Sonntag.",
-    },
-    famille: {
-      nom: "Familienpass — 2 Erwachsene + 2 Jugendliche",
-      detail: "Jugendliche von 12 bis 17 Jahren. Ein Tag nach Wahl, Samstag oder Sonntag. Erhältlich bis 7 Tage vorher, nie vor Ort.",
-    },
-    groupe: {
-      nom: "Gruppen & Firmen",
-      detail: "Ab 20 Tickets. Ein Tag nach Wahl, Samstag, 13., oder Sonntag, 14. März. Vor- und Nachname jedes Teilnehmers.",
-    },
+    jour: { nom: "1-Tages-Pass", detail: "Ein Tag nach Wahl: Freitag, 12., Samstag, 13., oder Sonntag, 14. März." },
+    deuxJours: { nom: "2-Tages-Pass", detail: "Zwei Tage nach Wahl aus Freitag, 12., Samstag, 13., und Sonntag, 14. März." },
+    troisJours: { nom: "3-Tages-Pass", detail: "Eintritt am Freitag, 12., Samstag, 13., und Sonntag, 14. März." },
+    jeune: { nom: "1-Tages-Pass 12–17 Jahre", detail: "Ein Tag nach Wahl: Freitag, 12., Samstag, 13., oder Sonntag, 14. März. Einheitspreis." },
+    moins12: { nom: "Kinder unter 12 Jahren", detail: "Kostenlos in Begleitung eines zahlenden Erwachsenen (maximal 4 Kinder pro Erwachsenem). Ticket am Eingang der Messe." },
+    famille: { nom: "Familienpass — 2 Erwachsene + 2 Jugendliche (12–17 Jahre)", detail: "Ein Tag nach Wahl: Freitag, 12., Samstag, 13., oder Sonntag, 14. März. Erhältlich bis 7 Tage vorher, nie vor Ort." },
+    groupe: { nom: "Gruppen & Firmen", detail: "Firmen, Vereine, Betriebsräte, Clubs: ab 20 Tickets, ein Tag nach Wahl, Freitag, 12., Samstag, 13., oder Sonntag, 14. März. Vor- und Nachname jedes Teilnehmers." },
   },
-  paliers: { earlyBird: "Early Bird", prevente: "Vorverkauf", dernierAppel: "Letzte Chance" },
+  paliers: { earlyBird: "Early Bird", normal: "Normalpreis" },
   ui: {
     jusquau: (date) => `bis ${date}`,
     des: "ab",
@@ -297,7 +249,7 @@ const DE: Textes = {
     questions: "Gut zu wissen",
     proQuestion: "Aussteller, Einkäufer, Presse?",
     proLien: "Pro-Tickets",
-    prixFinal: "Letzte Chance",
+    prixFinal: "Normalpreis",
     ajouter: "Ticket hinzufügen",
     retirer: "Ticket entfernen",
   },
@@ -308,7 +260,7 @@ const NL: Textes = {
     individuel: {
       nom: "Individuele Pass",
       pourQui: "Alleen, met z'n tweeën of met vrienden: één ticket per persoon.",
-      liste: ["Vrijdag Pro & Liefhebbers", "Zaterdag of zondag", "Weekend", "Jongeren 12-17 jaar", "Onder 12 jaar"],
+      liste: ["1-dagpas", "2-dagenpas", "3-dagenpas", "1-dagpas 12-17 jaar", "Onder 12 jaar"],
       accroche: "Drie dagen in het hart van het vuur, in het Parc Floral de Paris.",
     },
     groupes: {
@@ -325,27 +277,15 @@ const NL: Textes = {
     },
   },
   tarifs: {
-    vendredi: {
-      nom: "Vrijdag Pro & Liefhebbers",
-      detail: "Vrijdag 12 maart: lezingen, masterclasses en pro-sessies in de Grill Arena. Eén tarief, voor professionals en particulieren.",
-    },
-    journee: { nom: "Zaterdag of zondag — Volwassene", detail: "Eén dag naar keuze, zaterdag 13 of zondag 14 maart." },
-    weekend: { nom: "Weekendpass", detail: "Toegang op zaterdag 13 en zondag 14 maart." },
-    jeune: { nom: "Jongeren 12 tot 17 jaar", detail: "Zaterdag of zondag, vaste prijs." },
-    moins12: {
-      nom: "Kind onder 12 jaar",
-      detail: "Gratis, met een betalende volwassene (maximaal 4 kinderen per volwassene). Zaterdag of zondag.",
-    },
-    famille: {
-      nom: "Gezinspass — 2 volwassenen + 2 jongeren",
-      detail: "Jongeren van 12 tot 17 jaar. Eén dag naar keuze, zaterdag of zondag. Te koop tot 7 dagen vooraf, nooit ter plaatse.",
-    },
-    groupe: {
-      nom: "Groep & bedrijf",
-      detail: "Vanaf 20 plaatsen. Eén dag naar keuze, zaterdag 13 of zondag 14 maart. Voor- en achternaam van elke deelnemer.",
-    },
+    jour: { nom: "1-dagpas", detail: "Eén dag naar keuze: vrijdag 12, zaterdag 13 of zondag 14 maart." },
+    deuxJours: { nom: "2-dagenpas", detail: "Twee dagen naar keuze uit vrijdag 12, zaterdag 13 en zondag 14 maart." },
+    troisJours: { nom: "3-dagenpas", detail: "Toegang op vrijdag 12, zaterdag 13 en zondag 14 maart." },
+    jeune: { nom: "1-dagpas 12-17 jaar", detail: "Eén dag naar keuze: vrijdag 12, zaterdag 13 of zondag 14 maart. Vaste prijs." },
+    moins12: { nom: "Kinderen onder 12 jaar", detail: "Gratis met een betalende volwassene (maximaal 4 kinderen per volwassene). Ticket bij de ingang van de beurs." },
+    famille: { nom: "Gezinspass — 2 volwassenen + 2 jongeren (12-17 jaar)", detail: "Eén dag naar keuze: vrijdag 12, zaterdag 13 of zondag 14 maart. Te koop tot 7 dagen vooraf, nooit ter plaatse." },
+    groupe: { nom: "Groep & bedrijf", detail: "Bedrijven, verenigingen, ondernemingsraden, clubs: vanaf 20 tickets, één dag naar keuze, vrijdag 12, zaterdag 13 of zondag 14 maart. Voor- en achternaam van elke deelnemer." },
   },
-  paliers: { earlyBird: "Early bird", prevente: "Voorverkoop", dernierAppel: "Laatste kans" },
+  paliers: { earlyBird: "Early bird", normal: "Normaal tarief" },
   ui: {
     jusquau: (date) => `t/m ${date}`,
     des: "vanaf",
@@ -362,7 +302,7 @@ const NL: Textes = {
     questions: "Goed om te weten",
     proQuestion: "Exposant, inkoper, pers?",
     proLien: "Pro-tickets",
-    prixFinal: "Laatste kans",
+    prixFinal: "Normaal tarief",
     ajouter: "Ticket toevoegen",
     retirer: "Ticket verwijderen",
   },
@@ -373,7 +313,7 @@ const PT: Textes = {
     individuel: {
       nom: "Passe Individual",
       pourQui: "Sozinho, a dois ou entre amigos: um bilhete por pessoa.",
-      liste: ["Sexta Pro & Apaixonados", "Sábado ou domingo", "Fim de semana", "Jovem 12-17 anos", "Menores de 12 anos"],
+      liste: ["Passe 1 dia", "Passe 2 dias", "Passe 3 dias", "Passe 1 dia 12-17 anos", "Menores de 12 anos"],
       accroche: "Três dias no coração do fogo, no Parc Floral de Paris.",
     },
     groupes: {
@@ -390,27 +330,15 @@ const PT: Textes = {
     },
   },
   tarifs: {
-    vendredi: {
-      nom: "Sexta Pro & Apaixonados",
-      detail: "Sexta-feira, 12 de março: conferências, masterclasses e sessões pro da Grill Arena. Tarifa única, para profissionais e particulares.",
-    },
-    journee: { nom: "Sábado ou domingo — Adulto", detail: "Um dia à escolha, sábado 13 ou domingo 14 de março." },
-    weekend: { nom: "Passe Fim de semana", detail: "Acesso no sábado 13 e no domingo 14 de março." },
-    jeune: { nom: "Jovem dos 12 aos 17 anos", detail: "Sábado ou domingo, preço único." },
-    moins12: {
-      nom: "Criança com menos de 12 anos",
-      detail: "Gratuito, com um adulto pagante (máximo 4 crianças por adulto). Sábado ou domingo.",
-    },
-    famille: {
-      nom: "Passe Família — 2 adultos + 2 jovens",
-      detail: "Jovens dos 12 aos 17 anos. Um dia à escolha, sábado ou domingo. À venda até 7 dias antes, nunca no local.",
-    },
-    groupe: {
-      nom: "Grupo e empresa",
-      detail: "A partir de 20 lugares. Um dia à escolha, sábado 13 ou domingo 14 de março. Nome e apelido de cada participante.",
-    },
+    jour: { nom: "Passe 1 dia", detail: "Um dia à escolha: sexta-feira 12, sábado 13 ou domingo 14 de março." },
+    deuxJours: { nom: "Passe 2 dias", detail: "Dois dias à escolha entre sexta-feira 12, sábado 13 e domingo 14 de março." },
+    troisJours: { nom: "Passe 3 dias", detail: "Entrada na sexta-feira 12, no sábado 13 e no domingo 14 de março." },
+    jeune: { nom: "Passe 1 dia 12-17 anos", detail: "Um dia à escolha: sexta-feira 12, sábado 13 ou domingo 14 de março. Preço único." },
+    moins12: { nom: "Menores de 12 anos", detail: "Gratuito com um adulto pagante (máximo 4 crianças por adulto). Bilhete a levantar à entrada do salão." },
+    famille: { nom: "Passe Família — 2 adultos + 2 jovens (12-17 anos)", detail: "Um dia à escolha: sexta-feira 12, sábado 13 ou domingo 14 de março. À venda até 7 dias antes, nunca no local." },
+    groupe: { nom: "Grupo e empresa", detail: "Empresas, associações, comissões de trabalhadores, clubes: a partir de 20 bilhetes, um dia à escolha, sexta-feira 12, sábado 13 ou domingo 14 de março. Nome e apelido de cada participante." },
   },
-  paliers: { earlyBird: "Early bird", prevente: "Pré-venda", dernierAppel: "Última chamada" },
+  paliers: { earlyBird: "Early bird", normal: "Tarifa normal" },
   ui: {
     jusquau: (date) => `até ${date}`,
     des: "desde",
@@ -427,7 +355,7 @@ const PT: Textes = {
     questions: "Bom saber",
     proQuestion: "Expositor, comprador, imprensa?",
     proLien: "Bilhetes Pro",
-    prixFinal: "Última chamada",
+    prixFinal: "Tarifa normal",
     ajouter: "Adicionar um bilhete",
     retirer: "Retirar um bilhete",
   },
@@ -438,7 +366,7 @@ const IT: Textes = {
     individuel: {
       nom: "Pass Individuale",
       pourQui: "Da solo, in coppia o con gli amici: un biglietto a persona.",
-      liste: ["Venerdì Pro & Appassionati", "Sabato o domenica", "Weekend", "Giovani 12-17 anni", "Under 12"],
+      liste: ["Pass 1 giorno", "Pass 2 giorni", "Pass 3 giorni", "Pass 1 giorno 12-17 anni", "Under 12"],
       accroche: "Tre giorni nel cuore del fuoco, al Parc Floral de Paris.",
     },
     groupes: {
@@ -455,27 +383,15 @@ const IT: Textes = {
     },
   },
   tarifs: {
-    vendredi: {
-      nom: "Venerdì Pro & Appassionati",
-      detail: "Venerdì 12 marzo: conferenze, masterclass e sessioni pro della Grill Arena. Tariffa unica, per professionisti e privati.",
-    },
-    journee: { nom: "Sabato o domenica — Adulto", detail: "Un giorno a scelta, sabato 13 o domenica 14 marzo." },
-    weekend: { nom: "Pass Weekend", detail: "Ingresso sabato 13 e domenica 14 marzo." },
-    jeune: { nom: "Giovani dai 12 ai 17 anni", detail: "Sabato o domenica, prezzo unico." },
-    moins12: {
-      nom: "Bambino sotto i 12 anni",
-      detail: "Gratuito, con un adulto pagante (massimo 4 bambini per adulto). Sabato o domenica.",
-    },
-    famille: {
-      nom: "Pass Famiglia — 2 adulti + 2 ragazzi",
-      detail: "Ragazzi dai 12 ai 17 anni. Un giorno a scelta, sabato o domenica. In vendita fino a 7 giorni prima, mai in loco.",
-    },
-    groupe: {
-      nom: "Gruppi & CRAL",
-      detail: "Da 20 posti. Un giorno a scelta, sabato 13 o domenica 14 marzo. Nome e cognome di ogni partecipante.",
-    },
+    jour: { nom: "Pass 1 giorno", detail: "Un giorno a scelta: venerdì 12, sabato 13 o domenica 14 marzo." },
+    deuxJours: { nom: "Pass 2 giorni", detail: "Due giorni a scelta tra venerdì 12, sabato 13 e domenica 14 marzo." },
+    troisJours: { nom: "Pass 3 giorni", detail: "Ingresso venerdì 12, sabato 13 e domenica 14 marzo." },
+    jeune: { nom: "Pass 1 giorno 12-17 anni", detail: "Un giorno a scelta: venerdì 12, sabato 13 o domenica 14 marzo. Prezzo unico." },
+    moins12: { nom: "Bambini sotto i 12 anni", detail: "Gratis con un adulto pagante (massimo 4 bambini per adulto). Biglietto da ritirare all'ingresso del salone." },
+    famille: { nom: "Pass Famiglia — 2 adulti + 2 ragazzi (12-17 anni)", detail: "Un giorno a scelta: venerdì 12, sabato 13 o domenica 14 marzo. In vendita fino a 7 giorni prima, mai sul posto." },
+    groupe: { nom: "Gruppi & CRAL", detail: "Aziende, associazioni, CRAL, club: da 20 biglietti, un giorno a scelta, venerdì 12, sabato 13 o domenica 14 marzo. Nome e cognome di ogni partecipante." },
   },
-  paliers: { earlyBird: "Early bird", prevente: "Prevendita", dernierAppel: "Ultima chiamata" },
+  paliers: { earlyBird: "Early bird", normal: "Tariffa normale" },
   ui: {
     jusquau: (date) => `fino al ${date}`,
     des: "da",
@@ -492,7 +408,7 @@ const IT: Textes = {
     questions: "Buono a sapersi",
     proQuestion: "Espositore, buyer, stampa?",
     proLien: "Biglietti Pro",
-    prixFinal: "Ultima chiamata",
+    prixFinal: "Tariffa normale",
     ajouter: "Aggiungi un biglietto",
     retirer: "Rimuovi un biglietto",
   },
