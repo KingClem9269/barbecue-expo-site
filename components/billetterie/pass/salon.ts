@@ -74,9 +74,6 @@ function fr(): TextesSalon {
     accroche: "Trois jours de feu, de fumée et de saveurs venues du monde entier, au cœur du Parc Floral de Paris.",
     texte: [
       `Du 12 au 14 mars 2027, le plus grand salon européen du barbecue s'installe au Parc Floral de Paris : ${c.interieur} m² en intérieur, ${c.exterieur} m² en extérieur, ${c.marques} marques venues du monde entier et des pitmasters de renom. Vous n'avez jamais allumé un barbecue ? Vous fumez votre brisket depuis des années ? Dans les deux cas, vous êtes au bon endroit.`,
-      "Ici, tout se goûte. La restauration du salon fait le tour du monde des braises : BBQ fumé texan, barbecue coréen, asado argentin, churrasco brésilien… Les exposants vous font déguster leurs sauces, leurs épices et leurs viandes, et au BBQ libre-service, c'est vous qui tenez la pince.",
-      "Ici, tout s'apprend. En masterclass, des pros vous transmettent leurs gestes, de l'allumage à la cuisson longue. Sur les stands, on touche, on compare et on pose toutes ses questions avant de choisir son prochain barbecue.",
-      "Et quand l'ambiance monte, cap sur la Grill Arena, où des pitmasters du monde entier s'affrontent en battle sous vos yeux. En famille, entre amis ou entre collègues, venez le ventre vide : vous repartirez des saveurs plein la tête… et un peu de fumée dans les cheveux.",
     ],
     chiffres: {
       interieur: "en intérieur",
@@ -162,9 +159,6 @@ function en(): TextesSalon {
     accroche: "Three days of fire, smoke and flavours from all over the world, in the heart of the Parc Floral de Paris.",
     texte: [
       `From 12 to 14 March 2027, Europe's biggest barbecue show comes to the Parc Floral de Paris: ${c.interieur} m² indoors, ${c.exterieur} m² outdoors, ${c.marques} brands from all over the world and renowned pitmasters. Never lit a barbecue? Been smoking your own brisket for years? Either way, you're in the right place.`,
-      "Here, everything is there to be tasted. The show's food takes you on a world tour of the grill: Texas smoked BBQ, Korean barbecue, Argentine asado, Brazilian churrasco… Exhibitors invite you to taste their sauces, spices and meats, and at the self-service BBQ, you're the one holding the tongs.",
-      "Here, everything is there to be learned. In the masterclasses, pros share their techniques, from lighting the fire to low-and-slow cooking. On the stands, you can get hands-on, compare and ask all your questions before choosing your next barbecue.",
-      "And when the excitement builds, head to the Grill Arena, where pitmasters from around the world go head to head in live battles. With family, friends or colleagues, come hungry: you'll leave with your head full of flavours… and a little smoke in your hair.",
     ],
     chiffres: {
       interieur: "indoors",
@@ -250,9 +244,6 @@ function es(): TextesSalon {
     accroche: "Tres días de fuego, humo y sabores de todo el mundo, en pleno Parc Floral de París.",
     texte: [
       `Del 12 al 14 de marzo de 2027, el mayor salón europeo de la barbacoa se instala en el Parc Floral de París: ${c.interieur} m² de interior, ${c.exterieur} m² de exterior, ${c.marques} marcas llegadas de todo el mundo y pitmasters de renombre. ¿Nunca ha encendido una barbacoa? ¿Lleva años ahumando su propio brisket? En ambos casos, está en el lugar adecuado.`,
-      "Aquí todo se prueba. La restauración del salón da la vuelta al mundo de las brasas: BBQ ahumado texano, barbacoa coreana, asado argentino, churrasco brasileño… Los expositores le dan a probar sus salsas, especias y carnes, y en la barbacoa self-service es usted quien maneja las pinzas.",
-      "Aquí todo se aprende. En las masterclasses, profesionales le transmiten sus técnicas, del encendido a la cocción lenta. En los stands puede tocar, comparar y hacer todas sus preguntas antes de elegir su próxima barbacoa.",
-      "Y cuando sube la temperatura, rumbo a la Grill Arena, donde pitmasters de todo el mundo se enfrentan en batallas en directo. En familia, con amigos o con compañeros de trabajo, venga con hambre: se irá con la cabeza llena de sabores… y un poco de humo en el pelo.",
     ],
     chiffres: {
       interieur: "de interior",
@@ -338,9 +329,6 @@ function de(): TextesSalon {
     accroche: "Drei Tage Feuer, Rauch und Aromen aus aller Welt, mitten im Parc Floral de Paris.",
     texte: [
       `Vom 12. bis 14. März 2027 kommt Europas größte Grillmesse in den Parc Floral de Paris: ${c.interieur} m² drinnen, ${c.exterieur} m² draußen, ${c.marques} Marken aus aller Welt und renommierte Pitmaster. Noch nie einen Grill angezündet? Oder räuchern Sie Ihr Brisket schon seit Jahren selbst? So oder so: Hier sind Sie richtig.`,
-      "Hier wird alles probiert. Die Gastronomie der Messe ist eine Weltreise der Glut: Texas Smoked BBQ, koreanisches Barbecue, argentinisches Asado, brasilianisches Churrasco … Die Aussteller lassen Sie ihre Saucen, Gewürze und Fleischsorten kosten, und beim Self-Service-BBQ halten Sie selbst die Grillzange.",
-      "Hier wird alles gelernt. In den Masterclasses geben Profis ihre Handgriffe weiter, vom Anzünden bis zum langen Garen. An den Ständen können Sie anfassen, vergleichen und alle Fragen stellen, bevor Sie Ihren nächsten Grill aussuchen.",
-      "Und wenn die Stimmung steigt, geht es in die Grill Arena, wo Pitmaster aus aller Welt live gegeneinander antreten. Mit der Familie, mit Freunden oder Kollegen: Kommen Sie hungrig – Sie fahren mit einem Kopf voller Aromen nach Hause … und ein wenig Rauch im Haar.",
     ],
     chiffres: {
       interieur: "drinnen",
@@ -426,9 +414,6 @@ function nl(): TextesSalon {
     accroche: "Drie dagen vuur, rook en smaken uit de hele wereld, midden in het Parc Floral de Paris.",
     texte: [
       `Van 12 tot 14 maart 2027 strijkt de grootste barbecuebeurs van Europa neer in het Parc Floral de Paris: ${c.interieur} m² binnen, ${c.exterieur} m² buiten, ${c.marques} merken uit de hele wereld en gerenommeerde pitmasters. Nog nooit een barbecue aangestoken? Rookt u al jaren uw eigen brisket? Hoe dan ook: u bent hier aan het juiste adres.`,
-      "Hier wordt alles geproefd. De horeca van de beurs neemt u mee op wereldreis langs de gloeiende kolen: Texaanse smoked BBQ, Koreaanse barbecue, Argentijnse asado, Braziliaanse churrasco… De exposanten laten u hun sauzen, kruiden en vlees proeven, en bij de selfservice-BBQ hebt u zelf de grilltang in handen.",
-      "Hier wordt alles geleerd. In de masterclasses delen professionals hun technieken, van het aansteken tot lang en langzaam garen. Op de stands kunt u alles vastpakken, vergelijken en al uw vragen stellen voordat u uw volgende barbecue kiest.",
-      "En als de spanning stijgt, gaat u naar de Grill Arena, waar pitmasters uit de hele wereld het live tegen elkaar opnemen. Met het gezin, met vrienden of met collega's: kom met een lege maag. U gaat naar huis met een hoofd vol smaken… en een beetje rook in uw haar.",
     ],
     chiffres: {
       interieur: "binnen",
@@ -514,9 +499,6 @@ function pt(): TextesSalon {
     accroche: "Três dias de fogo, fumo e sabores de todo o mundo, no coração do Parc Floral de Paris.",
     texte: [
       `De 12 a 14 de março de 2027, o maior salão europeu do barbecue instala-se no Parc Floral de Paris: ${c.interieur} m² no interior, ${c.exterieur} m² no exterior, ${c.marques} marcas de todo o mundo e pitmasters de renome. Nunca acendeu um barbecue? Já fuma o seu próprio brisket há anos? Em qualquer dos casos, está no sítio certo.`,
-      "Aqui, tudo se prova. A restauração do salão dá a volta ao mundo das brasas: BBQ fumado texano, barbecue coreano, asado argentino, churrasco brasileiro… Os expositores dão-lhe a provar os seus molhos, especiarias e carnes, e no BBQ self-service a pinça fica nas suas mãos.",
-      "Aqui, tudo se aprende. Nas masterclasses, profissionais transmitem-lhe as suas técnicas, do acender do lume à cozedura lenta. Nos stands pode tocar, comparar e fazer todas as perguntas antes de escolher o seu próximo barbecue.",
-      "E quando o ambiente aquece, rumo à Grill Arena, onde pitmasters de todo o mundo se enfrentam em batalhas ao vivo. Em família, com amigos ou com colegas, venha de estômago vazio: vai sair com a cabeça cheia de sabores… e um pouco de fumo no cabelo.",
     ],
     chiffres: {
       interieur: "no interior",
@@ -602,9 +584,6 @@ function it(): TextesSalon {
     accroche: "Tre giorni di fuoco, fumo e sapori da tutto il mondo, nel cuore del Parc Floral de Paris.",
     texte: [
       `Dal 12 al 14 marzo 2027 il più grande salone europeo del barbecue arriva al Parc Floral de Paris: ${c.interieur} m² al coperto, ${c.exterieur} m² all'aperto, ${c.marques} marchi da tutto il mondo e pitmaster di fama. Non hai mai acceso un barbecue? Affumichi il tuo brisket da anni? In entrambi i casi, sei nel posto giusto.`,
-      "Qui si assaggia tutto. La ristorazione del salone fa il giro del mondo delle braci: BBQ affumicato texano, barbecue coreano, asado argentino, churrasco brasiliano… Gli espositori ti fanno assaggiare salse, spezie e carni, e al BBQ self-service sei tu a tenere la pinza.",
-      "Qui si impara tutto. Nelle masterclass i professionisti ti trasmettono i loro gesti, dall'accensione alla cottura lenta. Sugli stand puoi toccare, confrontare e fare tutte le domande prima di scegliere il tuo prossimo barbecue.",
-      "E quando l'atmosfera si scalda, tutti alla Grill Arena, dove pitmaster da tutto il mondo si sfidano in battle dal vivo. In famiglia, con gli amici o con i colleghi, vieni a stomaco vuoto: tornerai a casa con la testa piena di sapori… e un po' di fumo tra i capelli.",
     ],
     chiffres: {
       interieur: "al coperto",
