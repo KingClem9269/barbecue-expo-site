@@ -79,7 +79,7 @@ export default function PageBilletterie({ locale, initial }: { locale: string; i
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-8 md:pt-12 pb-16 md:pb-24 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_25rem] gap-x-14 gap-y-12">
-        {/* Présentation : titre, accroche, chiffres, description */}
+        {/* Présentation : titre, accroche, chiffres (programme sur mobile), description */}
         <div className="flex flex-col gap-8 min-w-0 lg:col-start-1">
           <header className="flex flex-col gap-4">
             <p className="text-xs md:text-sm uppercase tracking-[0.08em] text-fumee">
@@ -88,7 +88,7 @@ export default function PageBilletterie({ locale, initial }: { locale: string; i
             <Saisie
               as="h1"
               mode="chargement"
-              className="font-affiche font-normal uppercase leading-[0.82] text-[clamp(3rem,7vw,5.5rem)]"
+              className="font-affiche font-normal uppercase leading-[0.82] text-[clamp(3rem,7vw,5.5rem)] pb-[0.12em] -mb-[0.12em]"
             >
               Barbecue Expo {SALON.annee}
             </Saisie>
@@ -109,7 +109,25 @@ export default function PageBilletterie({ locale, initial }: { locale: string; i
 
           <p className="max-w-2xl text-xl md:text-2xl leading-snug">{s.accroche}</p>
 
-          <ul className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-charbon/15 border border-charbon/15">
+          {/* Mobile et tablette : le programme en cartes (2 par ligne) à la place des chiffres, visible tout de suite */}
+          <section className="lg:hidden flex flex-col gap-4" aria-labelledby="programme-mobile">
+            <h2 id="programme-mobile" className="font-affiche font-normal uppercase text-3xl leading-[0.9]">
+              {s.ui.programme}
+            </h2>
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-5">
+              {ORDRE_PROGRAMME.map((id) => (
+                <li key={id} className="flex flex-col gap-2 min-w-0">
+                  <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-charbon">
+                    <Image src={PHOTOS_PROGRAMME[id]} alt="" fill sizes="50vw" className="object-cover" />
+                  </div>
+                  <h3 className="font-affiche font-normal uppercase text-xl leading-none">{s.programme[id].titre}</h3>
+                  <p className="text-[13px] leading-snug text-charbon/80">{s.programme[id].texte}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <ul className="hidden lg:grid grid-cols-4 gap-px bg-charbon/15 border border-charbon/15">
             {chiffres.map(([valeur, libelle]) => (
               <li key={libelle} className="bg-papier px-3 py-4 flex flex-col gap-1">
                 <span className="font-affiche text-4xl leading-none whitespace-nowrap">{valeur}</span>
@@ -140,7 +158,8 @@ export default function PageBilletterie({ locale, initial }: { locale: string; i
 
         {/* Programme, film, questions */}
         <div className="flex flex-col gap-14 md:gap-16 min-w-0 lg:col-start-1 lg:pt-2">
-          <section className="flex flex-col gap-6">
+          {/* Ordinateur seulement : sur mobile, le programme est en haut de page (cartes à la place des chiffres) */}
+          <section className="hidden lg:flex flex-col gap-6">
             <h2 className="font-affiche font-normal uppercase text-4xl md:text-5xl leading-[0.9]">{s.ui.programme}</h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-9">
               {ORDRE_PROGRAMME.map((id) => (

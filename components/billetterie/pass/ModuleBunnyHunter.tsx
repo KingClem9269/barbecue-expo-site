@@ -14,7 +14,6 @@ import {
   type ConfigModule,
 } from "@/lib/module-billetterie";
 import { dernierContact } from "@/lib/provenance";
-import { cn } from "@/lib/utils";
 import { enregistrerModule, majPanier, signalerMiseEnPage } from "./panierModule";
 
 /**
@@ -29,6 +28,8 @@ import { enregistrerModule, majPanier, signalerMiseEnPage } from "./panierModule
  *  - paiement (resize avec fit: "viewport") : l'iframe est limitée à l'écran et
  *    le module défile dedans, pour que les fenêtres de Stripe (3-D Secure, Link)
  *    tiennent dans la partie visible ;
+ *  - ordinateur : colonne toujours collante sous la navigation, limitée à la
+ *    hauteur de l'écran ; si le module est plus haut, il défile dans la colonne ;
  *  - panier (jpc-ticketing:cart) transmis à la barre collée en bas de l'écran
  *    mobile (BarresBillets.tsx), qui renvoie jpc-ticketing:action ;
  *  - mesure : chaque jpc-ticketing:track est poussé dans le dataLayer (GTM) ;
@@ -50,17 +51,12 @@ const DELAI_REMONTEE = 1500;
 const HAUTEUR_MIN_PAIEMENT = 420;
 
 const sansAbonnement = () => () => {};
-function abonnerFenetre(f: () => void) {
-  window.addEventListener("resize", f);
-  return () => window.removeEventListener("resize", f);
-}
 
 export default function ModuleBunnyHunter({ config, titre }: { config: ConfigModule; titre: string }) {
   const locale = useLocale();
   // L'origine du site (production, préversion, local) n'est connue que dans le
   // navigateur : l'iframe est posée après l'hydratation.
   const origineSite = useSyncExternalStore(sansAbonnement, () => window.location.origin, () => null);
-  const hauteurEcran = useSyncExternalStore(abonnerFenetre, () => window.innerHeight, () => 0);
   const [hauteur, setHauteur] = useState(HAUTEUR_INITIALE);
   const ref = useRef<HTMLIFrameElement>(null);
   const surChargement = useRef<() => void>(() => {});
@@ -169,12 +165,10 @@ export default function ModuleBunnyHunter({ config, titre }: { config: ConfigMod
     };
   }, [src, config.origine]);
 
-  // Colonne collante sur ordinateur seulement si le module tient dans l'écran :
-  // sinon son bas resterait hors d'atteinte.
-  const colle = hauteurEcran > 0 && hauteur + HAUT + 24 <= hauteurEcran;
-
+  // Ordinateur : colonne collante (top-[100px] = navigation fixe), jamais plus haute
+  // que l'écran ; un module plus haut défile dans la colonne, son bas reste atteignable.
   return (
-    <div className={cn(colle && "lg:sticky lg:top-[100px]")}>
+    <div className="lg:sticky lg:top-[100px] lg:max-h-[calc(100vh-108px)] lg:overflow-y-auto">
       {src ? (
         <iframe
           ref={ref}
