@@ -95,7 +95,29 @@ export default function ModuleBunnyHunter({
   }, []);
   const surChargement = useRef<() => void>(() => {});
 
-  const src = origineSite ? adresseModule(config, { origineSite, locale, couleur: COULEUR, theme: "light" }) : null;
+  // Le module (~800 Ko avec Bunny Hunter) ne se charge qu'à l'approche du cadre : sur
+  // mobile, il est sous la présentation, la page s'affiche sans l'attendre (sur
+  // ordinateur, il est à l'écran et se charge tout de suite).
+  const [proche, setProche] = useState(false);
+  useEffect(() => {
+    const el = cadre.current;
+    if (!el || proche) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setProche(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entrees) => {
+        if (entrees.some((e) => e.isIntersecting)) setProche(true);
+      },
+      { rootMargin: "300px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [proche]);
+
+  const src =
+    origineSite && proche ? adresseModule(config, { origineSite, locale, couleur: COULEUR, theme: "light" }) : null;
 
   // useLayoutEffect : l'écoute est posée dans le même rendu que l'iframe, avant
   // tout message du module (sa première hauteur n'est envoyée qu'une fois).
