@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Play } from "lucide-react";
-import EcosystemLinks from "@/components/ecosystem/EcosystemLinks";
 import Saisie from "@/components/geste/Saisie";
 import Bouton from "@/components/marque/Bouton";
 import Etiquette from "@/components/marque/Etiquette";
@@ -9,6 +8,7 @@ import { CHIFFRES, nombre } from "@/lib/chiffres";
 import { PHOTOS_GALERIE } from "@/lib/galerie";
 import { MODULE_BILLETTERIE } from "@/lib/module-billetterie";
 import { SALON, edition, libelleBilletterie, mois } from "@/lib/salon";
+import AutresDates from "./AutresDates";
 import BarresBillets from "./BarresBillets";
 import LienBilletteriePro from "./LienBilletteriePro";
 import ModuleBillets from "./ModuleBillets";
@@ -220,11 +220,10 @@ export default function PageBilletterie({ locale, initial }: { locale: string; i
         continuer={t.ui.continuer}
       />
 
-      <section className="pb-14 md:pb-20">
-        <div className="max-w-3xl mx-auto px-6 md:px-12">
-          <EcosystemLinks locale={locale} items={["fest", "piment"]} />
-        </div>
-      </section>
+      {/* Nos autres dates : Barbecue Fest Normandie et Paris, Coupe de France, Piment d'Or */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pb-16 md:pb-24">
+        <AutresDates locale={locale} />
+      </div>
     </div>
   );
 }
