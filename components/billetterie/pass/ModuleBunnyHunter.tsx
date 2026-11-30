@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale } from "next-intl";
 import { Lock } from "lucide-react";
 import { EVENEMENT_COOKIES, choixActuel } from "@/lib/consentement";
@@ -30,9 +30,10 @@ import { enregistrerModule, majPanier, signalerMiseEnPage } from "./panierModule
  *    le module défile dedans, pour que les fenêtres de Stripe (3-D Secure, Link)
  *    tiennent dans la partie visible ;
  *  - cadre jaune et bandeau « Vos billets · Paiement sécurisé » pour attirer
- *    l'œil ; sur ordinateur, le cadre reste collé sous la navigation, limité à
- *    la hauteur de l'écran ; si le module est plus haut, il défile sous le
- *    bandeau ;
+ *    l'œil ; sur ordinateur, le cadre reste collé sous la navigation s'il tient
+ *    dans l'écran ; plus haut que l'écran, il défile avec la page jusqu'à ce que
+ *    son bas soit visible, puis reste collé en bas (jamais de défilement dans
+ *    le cadre) ;
  *  - panier (jpc-ticketing:cart) transmis à la barre collée en bas de l'écran
  *    mobile (BarresBillets.tsx), qui renvoie jpc-ticketing:action ;
  *  - mesure : chaque jpc-ticketing:track est poussé dans le dataLayer (GTM) ;
@@ -47,6 +48,9 @@ import { enregistrerModule, majPanier, signalerMiseEnPage } from "./panierModule
 const COULEUR = "#F4AD3C";
 /** Navigation fixe + marge (scroll-mt-24) : au-dessus, le haut du module est caché. */
 const HAUT = 96;
+/** Haut du cadre collant sous la navigation fixe (px), et marge sous le cadre. */
+const HAUT_COLLANT = 100;
+const MARGE_BAS = 8;
 const HAUTEUR_INITIALE = 640;
 /** Après une remontée, les changements de hauteur de ce délai la refont. */
 const DELAI_REMONTEE = 1500;
@@ -71,6 +75,24 @@ export default function ModuleBunnyHunter({
   const [hauteur, setHauteur] = useState(HAUTEUR_INITIALE);
   const ref = useRef<HTMLIFrameElement>(null);
   const bandeau = useRef<HTMLDivElement>(null);
+  const cadre = useRef<HTMLDivElement>(null);
+  // Position collante : sous la navigation si le cadre tient dans l'écran, sinon
+  // négative (le bas du cadre reste à l'écran et tout le module s'atteint en
+  // faisant défiler la page, sans défilement intérieur).
+  const [haut, setHaut] = useState(HAUT_COLLANT);
+  useEffect(() => {
+    const el = cadre.current;
+    if (!el) return;
+    const calculer = () => setHaut(Math.min(HAUT_COLLANT, window.innerHeight - el.offsetHeight - MARGE_BAS));
+    calculer();
+    const observateur = new ResizeObserver(calculer);
+    observateur.observe(el);
+    window.addEventListener("resize", calculer);
+    return () => {
+      observateur.disconnect();
+      window.removeEventListener("resize", calculer);
+    };
+  }, []);
   const surChargement = useRef<() => void>(() => {});
 
   const src = origineSite ? adresseModule(config, { origineSite, locale, couleur: COULEUR, theme: "light" }) : null;
@@ -180,11 +202,13 @@ export default function ModuleBunnyHunter({
   }, [src, config.origine]);
 
   // Cadre jaune et bandeau pour attirer l'œil (téléphone : d'un bord à l'autre de
-  // l'écran, pour garder la largeur du module). Ordinateur : cadre collant
-  // (top-[100px] = navigation fixe), jamais plus haut que l'écran ; un module plus
-  // haut défile sous le bandeau, son bas reste atteignable.
+  // l'écran, pour garder la largeur du module). Ordinateur : cadre collant, voir
+  // `haut` (top n'a pas d'effet tant que le cadre n'est pas collant, sur mobile).
   return (
-    <div className="lg:sticky lg:top-[100px] lg:max-h-[calc(100vh-108px)] -mx-4 sm:mx-0 flex flex-col border-y-4 sm:border-x-4 border-jaune bg-[#fffdf8] shadow-[0_2px_8px_rgba(12,11,10,0.16),0_18px_48px_rgba(12,11,10,0.3),0_40px_90px_-20px_rgba(12,11,10,0.45)]">
+    <div
+      ref={cadre}
+      style={{ top: haut }}
+      className="lg:sticky -mx-4 sm:mx-0 flex flex-col border-y-4 sm:border-x-4 border-jaune bg-[#fffdf8] shadow-[0_2px_8px_rgba(12,11,10,0.16),0_18px_48px_rgba(12,11,10,0.3),0_40px_90px_-20px_rgba(12,11,10,0.45)]">
       <div ref={bandeau} className="shrink-0 bg-jaune text-charbon px-4 pt-3 pb-2 flex items-center justify-between gap-3">
         <p className="font-affiche uppercase text-3xl leading-none pt-1 whitespace-nowrap">{titre}</p>
         <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-right">
@@ -192,7 +216,7 @@ export default function ModuleBunnyHunter({
           {securise}
         </p>
       </div>
-      <div className="min-h-0 lg:overflow-y-auto">
+      <div>
         {src ? (
           <iframe
             ref={ref}

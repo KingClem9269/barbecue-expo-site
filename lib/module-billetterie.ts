@@ -59,7 +59,7 @@ export function configModule(adresse: string | undefined, slug: string | null): 
 export const MODULE_BILLETTERIE = configModule(process.env.NEXT_PUBLIC_BH_TICKET_URL, SALON.billetterieSlug);
 
 /**
- * Adresse de l'iframe : ?embed=1&origin=…&locale=fr-FR|en&color=RRGGBB&theme=light|dark.
+ * Adresse de l'iframe : ?embed=1&origin=…&locale=fr-FR|en&color=RRGGBB&theme=light|dark&title=0.
  * Le module n'existe qu'en français et en anglais : anglais pour les autres langues du site.
  */
 export function adresseModule(
@@ -72,6 +72,8 @@ export function adresseModule(
   u.searchParams.set("locale", o.locale === "fr" ? "fr-FR" : "en");
   u.searchParams.set("color", o.couleur.replace("#", ""));
   u.searchParams.set("theme", o.theme);
+  // Sans le titre de la billetterie : le bandeau « Vos billets » du site le remplace.
+  u.searchParams.set("title", "0");
   return u.toString();
 }
 

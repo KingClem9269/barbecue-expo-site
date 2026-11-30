@@ -62,6 +62,7 @@ describe("adresse du module", () => {
     assert.equal(u.searchParams.get("locale"), "fr-FR");
     assert.equal(u.searchParams.get("color"), "F4AD3C");
     assert.equal(u.searchParams.get("theme"), "light");
+    assert.equal(u.searchParams.get("title"), "0");
     for (const l of ["en", "de", "es", "it", "nl", "pt"]) {
       const v = new URL(adresseModule(config, { origineSite: "https://x.fr", locale: l, couleur: "F4AD3C", theme: "dark" }));
       assert.equal(v.searchParams.get("locale"), "en");
