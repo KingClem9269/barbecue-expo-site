@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { identifiantUnique, pousser } from "@/lib/mesure";
 import { cn } from "@/lib/utils";
+import { alignerCadreModule } from "./panierModule";
 
 /**
  * Sur mobile et tablette, un seul bouton « Prendre mes billets », collé en bas
@@ -52,7 +53,12 @@ export default function BarreMobile({
     >
       <a
         href="#billets"
-        onClick={() => pousser({ event: "cta_billets_click", event_id: identifiantUnique(), vente_ouverte: venteOuverte })}
+        onClick={(e) => {
+          pousser({ event: "cta_billets_click", event_id: identifiantUnique(), vente_ouverte: venteOuverte });
+          // Bandeau du cadre juste sous la navigation (comme aux changements d'étape).
+          e.preventDefault();
+          alignerCadreModule(true);
+        }}
         className="flex items-center justify-between gap-3 bg-jaune text-charbon px-5 pt-3.5 pb-3 font-affiche uppercase text-2xl leading-none"
       >
         <span>{libelle}</span>

@@ -15,17 +15,18 @@ import {
   type ConfigModule,
 } from "@/lib/module-billetterie";
 import { dernierContact } from "@/lib/provenance";
-import { enregistrerModule, majPanier, signalerMiseEnPage } from "./panierModule";
+import { alignerCadreModule, enregistrerModule, majPanier, signalerMiseEnPage } from "./panierModule";
 
 /**
  * Le module de vente Bunny Hunter, en iframe dans la colonne de vente de
  * /billetterie (à la place du module factice), quand la vente est ouverte ou
  * en aperçu. Refait en React ce que fait le script d'intégration du module
  * (buildEmbedSnippet) :
- *  - hauteur automatique (jpc-ticketing:resize) et remontée en haut du module
- *    à chaque étape (jpc-ticketing:scroll-top), refaite après le changement de
- *    hauteur qui suit l'étape (sinon la page, raccourcie, laisse le visiteur en
- *    bas) ;
+ *  - hauteur automatique (jpc-ticketing:resize) et, sur mobile, bandeau du cadre
+ *    ramené juste sous la navigation à chaque changement d'étape
+ *    (jpc-ticketing:scroll-top), quelle que soit la position de départ, et refait
+ *    après le changement de hauteur qui suit l'étape ; jamais au premier
+ *    affichage du module (la page ne saute pas quand il se charge) ;
  *  - paiement (resize avec fit: "viewport") : l'iframe est limitée à l'écran et
  *    le module défile dedans, pour que les fenêtres de Stripe (3-D Secure, Link)
  *    tiennent dans la partie visible ;
@@ -129,14 +130,9 @@ export default function ModuleBunnyHunter({
     let dernier = "";
     let attendPremierMessage = true;
     let remonteeA = 0;
-
-    // Haut du module sous la navigation fixe, s'il est caché au-dessus ou trop bas.
-    const aligner = (doux: boolean) => {
-      const haut = iframe.getBoundingClientRect().top;
-      if (haut >= HAUT - 1 && haut <= window.innerHeight * 0.4) return;
-      const lisse = doux && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      iframe.scrollIntoView({ behavior: lisse ? "smooth" : "auto", block: "start" });
-    };
+    // Le module envoie scroll-top à son premier affichage (étape « billets ») :
+    // ignoré, la page ne doit pas sauter quand il se charge à l'approche.
+    let premiereRemontee = true;
     let minuterie: number | undefined;
 
     const envoyerContexte = (forcer: boolean) => {
@@ -192,13 +188,17 @@ export default function ModuleBunnyHunter({
             iframe.style.height = `${h}px`;
             setHauteur(h);
             signalerMiseEnPage();
-            if (Date.now() - remonteeA < DELAI_REMONTEE) aligner(false);
+            if (Date.now() - remonteeA < DELAI_REMONTEE) alignerCadreModule(false);
           }
           break;
         }
         case MESSAGE.scrollTop:
+          if (premiereRemontee) {
+            premiereRemontee = false;
+            break;
+          }
           remonteeA = Date.now();
-          aligner(true);
+          alignerCadreModule(true);
           break;
         case MESSAGE.cart:
           majPanier(lirePanier(d));

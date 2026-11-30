@@ -9,7 +9,15 @@ import {
 } from "@/lib/module-billetterie";
 import { cn } from "@/lib/utils";
 import BarreMobile from "./BarreMobile";
-import { abonnerModule, actionModule, iframeModule, panierModule, useBilletDejaAjoute, usePanierModule } from "./panierModule";
+import {
+  abonnerModule,
+  actionModule,
+  alignerCadreModule,
+  iframeModule,
+  panierModule,
+  useBilletDejaAjoute,
+  usePanierModule,
+} from "./panierModule";
 
 /**
  * La barre collée en bas de l'écran mobile de /billetterie, une seule à la
@@ -69,12 +77,10 @@ function BarrePanier({ panier, libelle, continuer }: { panier: EtatPanier; libel
 
   const agir = () => {
     actionModule();
-    // Module hors de l'écran : on y va, pour voir l'étape suivante.
+    // Module hors de l'écran : on y va (bandeau sous la navigation), pour voir
+    // l'étape suivante ; le changement d'étape réaligne ensuite au même endroit.
     const iframe = iframeModule();
-    if (iframe && moduleHorsEcran(iframe.getBoundingClientRect(), window.innerHeight)) {
-      const doux = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      iframe.scrollIntoView({ behavior: doux ? "smooth" : "auto", block: "start" });
-    }
+    if (iframe && moduleHorsEcran(iframe.getBoundingClientRect(), window.innerHeight)) alignerCadreModule(true);
   };
 
   return (

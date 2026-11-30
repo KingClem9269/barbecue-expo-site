@@ -45,6 +45,30 @@ export function signalerMiseEnPage() {
   prevenir();
 }
 
+/** Bas de la navigation fixe du site, en px depuis le haut de l'écran (0 sans navigation fixe). */
+function basNavigation() {
+  for (const nav of document.querySelectorAll("nav")) {
+    if (getComputedStyle(nav).position === "fixed") return Math.max(0, nav.getBoundingClientRect().bottom);
+  }
+  return 0;
+}
+
+/**
+ * Mobile et tablette : amène le haut du cadre de vente (#billets, bandeau « Vos
+ * billets · Paiement sécurisé ») juste sous la navigation fixe, quelle que soit
+ * la position de départ (bouton « Prendre mes billets », changement d'étape du
+ * module). Ordinateur : rien, le cadre est collant et toujours à l'écran.
+ */
+export function alignerCadreModule(doux: boolean) {
+  if (window.matchMedia("(min-width: 1024px)").matches) return;
+  const cadreVente = document.getElementById("billets");
+  if (!cadreVente) return;
+  const cible = Math.max(0, Math.round(cadreVente.getBoundingClientRect().top + window.scrollY - basNavigation()));
+  if (Math.abs(window.scrollY - cible) < 2) return;
+  const lisse = doux && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: cible, behavior: lisse ? "smooth" : "auto" });
+}
+
 export function iframeModule() {
   return cadre?.iframe ?? null;
 }
