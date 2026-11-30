@@ -184,7 +184,7 @@ export default function ModuleBunnyHunter({
   // (top-[100px] = navigation fixe), jamais plus haut que l'écran ; un module plus
   // haut défile sous le bandeau, son bas reste atteignable.
   return (
-    <div className="lg:sticky lg:top-[100px] lg:max-h-[calc(100vh-108px)] -mx-4 sm:mx-0 flex flex-col border-y-4 sm:border-x-4 border-jaune bg-[#fffdf8] shadow-[0_1px_0_rgba(12,11,10,0.08),0_20px_40px_-24px_rgba(12,11,10,0.45)]">
+    <div className="lg:sticky lg:top-[100px] lg:max-h-[calc(100vh-108px)] -mx-4 sm:mx-0 flex flex-col border-y-4 sm:border-x-4 border-jaune bg-[#fffdf8] shadow-[0_2px_8px_rgba(12,11,10,0.16),0_18px_48px_rgba(12,11,10,0.3),0_40px_90px_-20px_rgba(12,11,10,0.45)]">
       <div ref={bandeau} className="shrink-0 bg-jaune text-charbon px-4 pt-3 pb-2 flex items-center justify-between gap-3">
         <p className="font-affiche uppercase text-3xl leading-none pt-1 whitespace-nowrap">{titre}</p>
         <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-right">
