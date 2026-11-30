@@ -78,7 +78,7 @@ export default function PageBilletterie({ locale, initial }: { locale: string; i
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-8 md:pt-12 pb-16 md:pb-24 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_25rem] gap-x-14 gap-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-8 md:pt-12 pb-16 md:pb-24 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_27rem] gap-x-14 gap-y-12">
         {/* Présentation : titre, accroche, chiffres (programme sur mobile), description */}
         <div className="flex flex-col gap-8 min-w-0 lg:col-start-1">
           <header className="flex flex-col gap-4">
@@ -148,7 +148,7 @@ export default function PageBilletterie({ locale, initial }: { locale: string; i
         {/* Module de vente : colonne collante sur ordinateur, après la description sur mobile */}
         <aside id="billets" className="scroll-mt-24 lg:col-start-2 lg:row-start-1 lg:row-span-2">
           {MODULE ? (
-            <ModuleBunnyHunter config={MODULE} titre={t.ui.module} />
+            <ModuleBunnyHunter config={MODULE} titre={t.ui.module} securise={t.ui.securise} />
           ) : (
             <div className="lg:sticky lg:top-[100px]">
               <ModuleBillets initial={initial} palier={palier} />

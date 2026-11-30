@@ -40,6 +40,8 @@ export type Textes = {
     prixFinal: string;
     ajouter: string;
     retirer: string;
+    /** bandeau du module de vente (Bunny Hunter, paiement Stripe) */
+    securise: string;
   };
 };
 
@@ -93,6 +95,7 @@ const FR: Textes = {
     prixFinal: "Tarif normal",
     ajouter: "Ajouter un billet",
     retirer: "Retirer un billet",
+    securise: "Paiement sécurisé",
   },
 };
 
@@ -146,6 +149,7 @@ const EN: Textes = {
     prixFinal: "Standard price",
     ajouter: "Add a ticket",
     retirer: "Remove a ticket",
+    securise: "Secure payment",
   },
 };
 
@@ -199,6 +203,7 @@ const ES: Textes = {
     prixFinal: "Tarifa normal",
     ajouter: "Añadir una entrada",
     retirer: "Quitar una entrada",
+    securise: "Pago seguro",
   },
 };
 
@@ -252,6 +257,7 @@ const DE: Textes = {
     prixFinal: "Normalpreis",
     ajouter: "Ticket hinzufügen",
     retirer: "Ticket entfernen",
+    securise: "Sichere Zahlung",
   },
 };
 
@@ -305,6 +311,7 @@ const NL: Textes = {
     prixFinal: "Normaal tarief",
     ajouter: "Ticket toevoegen",
     retirer: "Ticket verwijderen",
+    securise: "Veilig betalen",
   },
 };
 
@@ -358,6 +365,7 @@ const PT: Textes = {
     prixFinal: "Tarifa normal",
     ajouter: "Adicionar um bilhete",
     retirer: "Retirar um bilhete",
+    securise: "Pagamento seguro",
   },
 };
 
@@ -411,6 +419,7 @@ const IT: Textes = {
     prixFinal: "Tariffa normale",
     ajouter: "Aggiungi un biglietto",
     retirer: "Rimuovi un biglietto",
+    securise: "Pagamento sicuro",
   },
 };
 

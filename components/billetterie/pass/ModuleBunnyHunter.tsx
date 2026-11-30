@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale } from "next-intl";
+import { Lock } from "lucide-react";
 import { EVENEMENT_COOKIES, choixActuel } from "@/lib/consentement";
 import { pousser } from "@/lib/mesure";
 import {
@@ -28,8 +29,10 @@ import { enregistrerModule, majPanier, signalerMiseEnPage } from "./panierModule
  *  - paiement (resize avec fit: "viewport") : l'iframe est limitée à l'écran et
  *    le module défile dedans, pour que les fenêtres de Stripe (3-D Secure, Link)
  *    tiennent dans la partie visible ;
- *  - ordinateur : colonne toujours collante sous la navigation, limitée à la
- *    hauteur de l'écran ; si le module est plus haut, il défile dans la colonne ;
+ *  - cadre jaune et bandeau « Vos billets · Paiement sécurisé » pour attirer
+ *    l'œil ; sur ordinateur, le cadre reste collé sous la navigation, limité à
+ *    la hauteur de l'écran ; si le module est plus haut, il défile sous le
+ *    bandeau ;
  *  - panier (jpc-ticketing:cart) transmis à la barre collée en bas de l'écran
  *    mobile (BarresBillets.tsx), qui renvoie jpc-ticketing:action ;
  *  - mesure : chaque jpc-ticketing:track est poussé dans le dataLayer (GTM) ;
@@ -52,13 +55,22 @@ const HAUTEUR_MIN_PAIEMENT = 420;
 
 const sansAbonnement = () => () => {};
 
-export default function ModuleBunnyHunter({ config, titre }: { config: ConfigModule; titre: string }) {
+export default function ModuleBunnyHunter({
+  config,
+  titre,
+  securise,
+}: {
+  config: ConfigModule;
+  titre: string;
+  securise: string;
+}) {
   const locale = useLocale();
   // L'origine du site (production, préversion, local) n'est connue que dans le
   // navigateur : l'iframe est posée après l'hydratation.
   const origineSite = useSyncExternalStore(sansAbonnement, () => window.location.origin, () => null);
   const [hauteur, setHauteur] = useState(HAUTEUR_INITIALE);
   const ref = useRef<HTMLIFrameElement>(null);
+  const bandeau = useRef<HTMLDivElement>(null);
   const surChargement = useRef<() => void>(() => {});
 
   const src = origineSite ? adresseModule(config, { origineSite, locale, couleur: COULEUR, theme: "light" }) : null;
@@ -129,7 +141,9 @@ export default function ModuleBunnyHunter({ config, titre }: { config: ConfigMod
         case MESSAGE.resize: {
           const contenu = typeof d.height === "number" ? Math.ceil(d.height) : 0;
           if (contenu > 0 && contenu < 20000) {
-            const ecran = Math.max(HAUTEUR_MIN_PAIEMENT, window.innerHeight - HAUT - 16);
+            // Écran moins la navigation, le bandeau et le cadre (2 × 4 px).
+            const reserve = HAUT + 16 + (bandeau.current?.offsetHeight ?? 0) + 8;
+            const ecran = Math.max(HAUTEUR_MIN_PAIEMENT, window.innerHeight - reserve);
             const h = d.fit === "viewport" ? Math.min(contenu, ecran) : contenu;
             iframe.style.height = `${h}px`;
             setHauteur(h);
@@ -165,23 +179,34 @@ export default function ModuleBunnyHunter({ config, titre }: { config: ConfigMod
     };
   }, [src, config.origine]);
 
-  // Ordinateur : colonne collante (top-[100px] = navigation fixe), jamais plus haute
-  // que l'écran ; un module plus haut défile dans la colonne, son bas reste atteignable.
+  // Cadre jaune et bandeau pour attirer l'œil (téléphone : d'un bord à l'autre de
+  // l'écran, pour garder la largeur du module). Ordinateur : cadre collant
+  // (top-[100px] = navigation fixe), jamais plus haut que l'écran ; un module plus
+  // haut défile sous le bandeau, son bas reste atteignable.
   return (
-    <div className="lg:sticky lg:top-[100px] lg:max-h-[calc(100vh-108px)] lg:overflow-y-auto">
-      {src ? (
-        <iframe
-          ref={ref}
-          src={src}
-          title={titre}
-          allow="payment"
-          onLoad={() => surChargement.current()}
-          className="block w-full border-0 overflow-hidden scroll-mt-24"
-          style={{ height: hauteur }}
-        />
-      ) : (
-        <div aria-hidden className="w-full bg-charbon/5" style={{ height: HAUTEUR_INITIALE }} />
-      )}
+    <div className="lg:sticky lg:top-[100px] lg:max-h-[calc(100vh-108px)] -mx-4 sm:mx-0 flex flex-col border-y-4 sm:border-x-4 border-jaune bg-[#fffdf8] shadow-[0_1px_0_rgba(12,11,10,0.08),0_20px_40px_-24px_rgba(12,11,10,0.45)]">
+      <div ref={bandeau} className="shrink-0 bg-jaune text-charbon px-4 pt-3 pb-2 flex items-center justify-between gap-3">
+        <p className="font-affiche uppercase text-3xl leading-none pt-1 whitespace-nowrap">{titre}</p>
+        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-right">
+          <Lock aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />
+          {securise}
+        </p>
+      </div>
+      <div className="min-h-0 lg:overflow-y-auto">
+        {src ? (
+          <iframe
+            ref={ref}
+            src={src}
+            title={titre}
+            allow="payment"
+            onLoad={() => surChargement.current()}
+            className="block w-full border-0 overflow-hidden scroll-mt-24"
+            style={{ height: hauteur }}
+          />
+        ) : (
+          <div aria-hidden className="w-full bg-charbon/5" style={{ height: HAUTEUR_INITIALE }} />
+        )}
+      </div>
     </div>
   );
 }
