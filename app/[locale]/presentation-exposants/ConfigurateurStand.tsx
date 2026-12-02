@@ -25,10 +25,16 @@
  * réservé aux invitations pro de la billetterie.
  */
 
+/**
+ * Audience des événements e-mail de la page : toujours "b2b" (page des
+ * exposants). Avant, elle reprenait le mode de navigation du site (b2c par
+ * défaut) : demande de Pierre, 2 décembre 2026.
+ */
+const AUDIENCE = "b2b";
+
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { ArrowRight, Check, ExternalLink, Loader2, MailCheck, Minus, Plus } from "lucide-react";
-import { useAudience } from "@/components/nav/AudienceContext";
 import { Link } from "@/i18n/navigation";
 import { pousser, identifiantUnique, premiereFoisDansLaVisite } from "@/lib/mesure";
 import { lireProvenance } from "@/lib/provenance";
@@ -109,7 +115,6 @@ export default function ConfigurateurStand() {
   const { t, lang } = useT();
   const est = useEstimator();
   const mesuree = useMesuree();
-  const { audience } = useAudience();
 
   /* ───────── 1. L'e-mail, puis le dépliage ───────── */
   const dejaDebloque = useDejaDebloque();
@@ -129,11 +134,11 @@ export default function ConfigurateurStand() {
     const obs = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       obs.disconnect();
-      if (premiereFoisDansLaVisite("bbq-expo:email-gate-shown")) pousser({ event: "email_gate_shown", audience });
+      if (premiereFoisDansLaVisite("bbq-expo:email-gate-shown")) pousser({ event: "email_gate_shown", audience: AUDIENCE });
     }, { threshold: 0.5 });
     obs.observe(el);
     return () => obs.disconnect();
-  }, [ouvert, mesuree, audience]);
+  }, [ouvert, mesuree]);
 
   // Après le dépliage, le clavier et les lecteurs d'écran arrivent sur l'étape 1.
   useEffect(() => {
@@ -160,7 +165,7 @@ export default function ConfigurateurStand() {
         const data = await res.json().catch(() => ({}));
         // Mesure : e-mail enregistré par le CRM. Les adresses de l'équipe ne comptent pas.
         if (res.ok && data?.ok === true && data?.team !== true && mesuree) {
-          pousser({ event: "email_gate_submitted", event_id: identifiantUnique(), audience });
+          pousser({ event: "email_gate_submitted", event_id: identifiantUnique(), audience: AUDIENCE });
         }
       })
       .catch(() => { /* CRM injoignable : rien à faire, le visiteur est déjà passé */ });
