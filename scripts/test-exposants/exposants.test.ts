@@ -135,6 +135,21 @@ describe("les catégories", () => {
     const [mag] = marquesDepuisBunnyHunter([exposant({ name: "Barbecue Mag", brands: [{ name: "Barbecue Mag" }] })], { ...options, categoriesFixees: fixees });
     assert.equal(mag.categories, undefined);
   });
+
+  it("les catégories posées à la main se retrouvent malgré la casse, les tirets et les symboles", () => {
+    const fixees = { "Maison Boteh": { alcohol: [] }, "VESSILS®": { accessories: ["utensils"] } };
+    const liste = marquesDepuisBunnyHunter(
+      [
+        exposant({ name: "MAISON-BOTEH", brands: [{ name: "MAISON-BOTEH" }] }),
+        exposant({ name: "Vessils", brands: [{ name: "Vessils" }] }),
+      ],
+      { ...options, categoriesFixees: fixees },
+    );
+    assert.deepEqual(liste.map((b) => [b.name, b.categories]), [
+      ["MAISON-BOTEH", { alcohol: [] }],
+      ["Vessils", { accessories: ["utensils"] }],
+    ]);
+  });
 });
 
 describe("la liste", () => {

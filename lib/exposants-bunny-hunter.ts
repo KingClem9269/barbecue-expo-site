@@ -54,6 +54,8 @@ export type OptionsConversion = {
   /**
    * Catégories posées à la main pour les marques qui n'en ont coché aucune
    * (content/brands/categories-2027.json). Celles de l'exposant passent devant.
+   * Le nom est comparé sans casse, accent ni ponctuation : « Maison Boteh »
+   * vaut pour « MAISON-BOTEH », « VESSILS® » pour « Vessils ».
    */
   categoriesFixees?: Record<string, Brand["categories"]>;
   /** Afficher le numéro de stand (SALON.standsPublies). */
@@ -154,6 +156,7 @@ function fiche(
   m: MarqueBunnyHunter,
   exposant: ExposantBunnyHunter,
   options: OptionsConversion,
+  categoriesFixees: Map<string, Brand["categories"]>,
 ): Brand | null {
   const name = texte(m.name);
   if (!name) return null;
@@ -169,7 +172,7 @@ function fiche(
   const nomExposant = texte(exposant.name);
   const description = texte(m.description_fr);
   const stands = (exposant.stand_numbers ?? []).map((s) => s.trim()).filter(Boolean);
-  const fixees = options.categoriesFixees?.[name];
+  const fixees = categoriesFixees.get(slug);
 
   const brand: Brand = {
     slug,
@@ -201,11 +204,14 @@ export function marquesDepuisBunnyHunter(
 ): Brand[] {
   const liste: Brand[] = [];
   const pris = new Set<string>();
+  const categoriesFixees = new Map(
+    Object.entries(options.categoriesFixees ?? {}).map(([nom, c]) => [slugify(nom), c] as const),
+  );
 
   for (const e of exposants) {
     const marques = (e.brands ?? []).filter((m) => texte(m.name));
     for (const m of marques.length ? marques : [e]) {
-      const b = fiche(m, e, options);
+      const b = fiche(m, e, options, categoriesFixees);
       if (!b) continue;
       // Deux exposants peuvent présenter la même marque : une adresse par fiche.
       if (pris.has(b.slug)) {
