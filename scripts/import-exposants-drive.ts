@@ -8,8 +8,12 @@
  * Un exposant sans sous-dossier de marque est affiché sous son propre nom.
  *
  * Produit :
- *   - content/brands/exposants-2027.json   liste lue par /exposants
+ *   - content/brands/exposants-2027.json   liste de secours de /exposants
  *   - public/exposants-2027/logos|photos/  images
+ *
+ * Depuis décembre 2026, /exposants lit Bunny Hunter en direct (lib/brands.ts,
+ * docs/liste-exposants.md) : cet import ne sert plus à publier, seulement à
+ * rafraîchir la liste de secours affichée si Bunny Hunter est injoignable.
  *
  * Lancement (macOS : utilise unzip et sips) :  npm run exposants
  */

@@ -26,6 +26,16 @@ export const SALON = {
    * la priorité : aperçu, tests avant fusion. Voir lib/module-billetterie.ts.
    */
   billetterieSlug: "billetterie-grand-public" as string | null,
+  /**
+   * Le salon dans Bunny Hunter (identifiant du projet « Barbecue Expo 2027 »).
+   * La liste des exposants est lue en direct dans ce salon : voir lib/brands.ts.
+   */
+  bunnyHunterProjet: "c31b9c2f-5e25-4dd1-b0b6-c05e3aabb88d",
+  /**
+   * Numéro de stand sur la fiche de chaque marque. Tant que le plan bouge, la
+   * liste ne l'affiche pas : passer à true quand les stands sont figés.
+   */
+  standsPublies: false as boolean,
 } as const;
 
 type ParLangue = Record<string, string>;

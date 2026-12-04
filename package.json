@@ -10,7 +10,8 @@
     "generate:types": "tsx scripts/generate-storyblok-types.ts",
     "exposants": "tsx scripts/import-exposants-drive.ts",
     "social": "tsx social/build.ts",
-    "test:mesure": "tsx --test scripts/test-mesure/mesure.test.ts"
+    "test:mesure": "tsx --test scripts/test-mesure/mesure.test.ts",
+    "test:exposants": "tsx --test scripts/test-exposants/exposants.test.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
