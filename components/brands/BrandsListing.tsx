@@ -399,7 +399,8 @@ function BrandCard({
             width={180}
             height={72}
             onError={() => setLogoOk(false)}
-            className="max-h-full max-w-full object-contain"
+            // Un logo déposé sur fond blanc (JPEG) se fond dans la carte : pas de carré blanc.
+            className="max-h-full max-w-full object-contain mix-blend-darken"
             unoptimized
           />
         ) : (
@@ -582,7 +583,7 @@ function BrandModal({
                   width={120}
                   height={120}
                   onError={() => setLogoOk(false)}
-                  className="max-h-full max-w-full object-contain"
+                  className="max-h-full max-w-full object-contain mix-blend-darken"
                   unoptimized
                 />
               ) : (
