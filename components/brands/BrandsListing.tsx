@@ -437,11 +437,6 @@ function BrandCard({
         >
           {brand.name}
         </h3>
-        {brand.company && (
-          <p className="mt-1 text-xs text-ink-600 uppercase tracking-widest truncate">
-            {brand.company}
-          </p>
-        )}
 
         {/* Transverse pills inline */}
         <div className="flex flex-wrap gap-1.5 mt-2">
@@ -608,7 +603,6 @@ function BrandModal({
 
           {/* Meta row */}
           <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-ink-600">
-            {brand.company && <span>{brand.company}</span>}
             {brand.country && (
               <span className="inline-flex items-center gap-1.5">
                 <Image
@@ -623,7 +617,7 @@ function BrandModal({
             )}
             {brand.categories && (
               <span className="inline-flex items-center gap-1.5">
-                {(brand.company || brand.country) && <span className="text-ink-300">·</span>}
+                {brand.country && <span className="text-ink-300">·</span>}
                 {(Object.keys(brand.categories) as CategoryKey[])
                   .map((key) => getCategoryLabel(key, locale))
                   .join(" · ")}
