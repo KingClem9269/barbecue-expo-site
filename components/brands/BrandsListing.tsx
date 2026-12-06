@@ -399,7 +399,8 @@ function BrandCard({
             width={180}
             height={72}
             onError={() => setLogoOk(false)}
-            className="max-h-full max-w-full object-contain"
+            // Un logo déposé sur fond blanc (JPEG) se fond dans la carte : pas de carré blanc.
+            className="max-h-full max-w-full object-contain mix-blend-darken"
             unoptimized
           />
         ) : (
@@ -436,11 +437,6 @@ function BrandCard({
         >
           {brand.name}
         </h3>
-        {brand.company && (
-          <p className="mt-1 text-xs text-ink-600 uppercase tracking-widest truncate">
-            {brand.company}
-          </p>
-        )}
 
         {/* Transverse pills inline */}
         <div className="flex flex-wrap gap-1.5 mt-2">
@@ -582,7 +578,7 @@ function BrandModal({
                   width={120}
                   height={120}
                   onError={() => setLogoOk(false)}
-                  className="max-h-full max-w-full object-contain"
+                  className="max-h-full max-w-full object-contain mix-blend-darken"
                   unoptimized
                 />
               ) : (
@@ -607,7 +603,6 @@ function BrandModal({
 
           {/* Meta row */}
           <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-ink-600">
-            {brand.company && <span>{brand.company}</span>}
             {brand.country && (
               <span className="inline-flex items-center gap-1.5">
                 <Image
@@ -622,7 +617,7 @@ function BrandModal({
             )}
             {brand.categories && (
               <span className="inline-flex items-center gap-1.5">
-                {(brand.company || brand.country) && <span className="text-ink-300">·</span>}
+                {brand.country && <span className="text-ink-300">·</span>}
                 {(Object.keys(brand.categories) as CategoryKey[])
                   .map((key) => getCategoryLabel(key, locale))
                   .join(" · ")}
