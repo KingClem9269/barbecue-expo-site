@@ -14,6 +14,7 @@ import LienBilletteriePro from "./LienBilletteriePro";
 import ModuleBillets from "./ModuleBillets";
 import ModuleBunnyHunter from "./ModuleBunnyHunter";
 import MosaiqueBilletterie from "./MosaiqueBilletterie";
+import OngletsPublic from "./OngletsPublic";
 import VideoOfficielle from "./VideoOfficielle";
 import { contenu } from "./contenu";
 import { ORDRE_PROGRAMME, PHOTOS_MOSAIQUE, PHOTOS_PROGRAMME, salon } from "./salon";
@@ -148,7 +149,12 @@ export default function PageBilletterie({ locale, initial }: { locale: string; i
         {/* Module de vente : colonne collante sur ordinateur, après la description sur mobile */}
         <aside id="billets" className="scroll-mt-24 lg:col-start-2 lg:row-start-1 lg:row-span-2">
           {MODULE ? (
-            <ModuleBunnyHunter config={MODULE} titre={t.ui.module} securise={t.ui.securise} />
+            <ModuleBunnyHunter
+              config={MODULE}
+              titre={t.ui.module}
+              securise={t.ui.securise}
+              onglets={<OngletsPublic actif="public" locale={locale} />}
+            />
           ) : (
             <div className="lg:sticky lg:top-[100px]">
               <ModuleBillets initial={initial} palier={palier} />

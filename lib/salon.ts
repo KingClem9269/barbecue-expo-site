@@ -27,6 +27,12 @@ export const SALON = {
    */
   billetterieSlug: "billetterie-grand-public" as string | null,
   /**
+   * Billetterie des visiteurs professionnels (Bunny Hunter, « Billetterie
+   * Professionnels Barbecue Expo ») : module de /billetterie/pro-b2b.
+   * NEXT_PUBLIC_BH_TICKET_PRO_URL a la priorité (aperçu, tests).
+   */
+  billetterieProSlug: "billetterie-professionnelle" as string | null,
+  /**
    * Le salon dans Bunny Hunter (identifiant du projet « Barbecue Expo 2027 »).
    * La liste des exposants est lue en direct dans ce salon : voir lib/brands.ts.
    */

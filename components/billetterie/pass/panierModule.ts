@@ -54,14 +54,17 @@ function basNavigation() {
 }
 
 /**
- * Mobile et tablette : amène le haut du cadre de vente (#billets, bandeau « Vos
- * billets · Paiement sécurisé ») juste sous la navigation fixe, quelle que soit
- * la position de départ (bouton « Prendre mes billets », changement d'étape du
- * module). Ordinateur : rien, le cadre est collant et toujours à l'écran.
+ * Mobile et tablette : amène le haut du cadre de vente (bandeau « Vos billets ·
+ * Paiement sécurisé ») juste sous la navigation fixe, quelle que soit la
+ * position de départ (changement d'étape du module). Avec `intercalaires`
+ * (bouton « Prendre mes billets »), on s'arrête au-dessus des intercalaires
+ * « Grand public » / « Professionnels », pour que le choix reste visible à
+ * l'arrivée. Ordinateur : rien, le cadre est collant et toujours à l'écran.
  */
-export function alignerCadreModule(doux: boolean) {
+export function alignerCadreModule(doux: boolean, intercalaires = false) {
   if (window.matchMedia("(min-width: 1024px)").matches) return;
-  const cadreVente = document.getElementById("billets");
+  const colonne = document.getElementById("billets");
+  const cadreVente = (!intercalaires && colonne?.querySelector<HTMLElement>("[data-cadre-billets]")) || colonne;
   if (!cadreVente) return;
   const cible = Math.max(0, Math.round(cadreVente.getBoundingClientRect().top + window.scrollY - basNavigation()));
   if (Math.abs(window.scrollY - cible) < 2) return;

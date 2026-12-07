@@ -1,6 +1,6 @@
 "use client";
-import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
+import { TicketMenu } from "./TicketMenu";
 
 const LABELS: Record<string, string> = {
   fr: "Billetterie Pro",
@@ -12,15 +12,9 @@ const LABELS: Record<string, string> = {
   it: "Biglietti Pro",
 };
 
+/** Bouton billetterie du parcours Pro : clic vers la billetterie pro, même menu déroulant au survol. */
 export function ProTicketButton() {
   const locale = useLocale();
   const label = LABELS[locale] || LABELS.fr;
-  return (
-    <Link
-      href="/billetterie/pro-b2b"
-      className="hidden md:inline-flex items-center justify-center px-4 py-2 text-sm font-bold uppercase tracking-widest border-2 border-gold-500 bg-gold-500 text-ink-950 hover:bg-gold-300 hover:border-gold-300 transition-colors rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950"
-    >
-      {label}
-    </Link>
-  );
+  return <TicketMenu href="/billetterie/pro-b2b" label={label} />;
 }

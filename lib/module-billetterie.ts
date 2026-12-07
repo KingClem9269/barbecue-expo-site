@@ -62,6 +62,9 @@ export function configModule(adresse: string | undefined, slug: string | null): 
 
 export const MODULE_BILLETTERIE = configModule(process.env.NEXT_PUBLIC_BH_TICKET_URL, SALON.billetterieSlug);
 
+/** Le module des visiteurs professionnels (/billetterie/pro-b2b). */
+export const MODULE_BILLETTERIE_PRO = configModule(process.env.NEXT_PUBLIC_BH_TICKET_PRO_URL, SALON.billetterieProSlug);
+
 /**
  * Adresse de l'iframe : ?embed=1&origin=…&locale=fr-FR|en&color=RRGGBB&theme=light|dark&title=0
  * (+ &w=<jeton> pour un lien de diffusion).

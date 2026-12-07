@@ -9,6 +9,8 @@ import MarqueePause from "@/components/primitives/MarqueePause";
  * Row 2 scrolls right → left (scroll keyframe).
  * Logos sit in light cards so they stay visible on any background.
  * Each row renders the list ×3 for a seamless -33.333% loop.
+ * `taille="petit"` : cartes plus petites, pour une colonne de texte
+ * (billetterie pro) ; `fade="papier"` : fondu des bords sur fond papier.
  */
 
 const LOGOS = [
@@ -35,9 +37,13 @@ const LOGOS = [
   "d4a9d828f1_lake-montagnes-x-barbecue-expo.png",
 ];
 
-function LogoCard({ file }: { file: string }) {
+function LogoCard({ file, petit }: { file: string; petit: boolean }) {
   return (
-    <div className="shrink-0 w-36 md:w-44 h-20 md:h-24 mx-2 flex items-center justify-center bg-cream-50 rounded-sm border border-ink-900/10 p-4">
+    <div
+      className={`shrink-0 flex items-center justify-center bg-cream-50 rounded-sm border border-ink-900/10 ${
+        petit ? "w-28 md:w-32 h-16 md:h-[4.5rem] mx-1.5 p-3" : "w-36 md:w-44 h-20 md:h-24 mx-2 p-4"
+      }`}
+    >
       <Image
         src={`/content/images/${file}`}
         alt=""
@@ -49,7 +55,17 @@ function LogoCard({ file }: { file: string }) {
   );
 }
 
-function Row({ files, animation, duration }: { files: string[]; animation: string; duration: string }) {
+function Row({
+  files,
+  animation,
+  duration,
+  petit,
+}: {
+  files: string[];
+  animation: string;
+  duration: string;
+  petit: boolean;
+}) {
   const tripled = [...files, ...files, ...files];
   return (
     <div className="overflow-hidden">
@@ -58,31 +74,40 @@ function Row({ files, animation, duration }: { files: string[]; animation: strin
         style={{ "--marquee-name": animation, "--marquee-duration": duration } as React.CSSProperties}
       >
         {tripled.map((f, i) => (
-          <LogoCard key={`${f}-${i}`} file={f} />
+          <LogoCard key={`${f}-${i}`} file={f} petit={petit} />
         ))}
       </div>
     </div>
   );
 }
 
-export default function BrandLogoMarquee({ fade = "dark" }: { fade?: "dark" | "cream" }) {
+const FONDUS = { dark: "from-ink-950", cream: "from-cream-100", papier: "from-papier" } as const;
+
+export default function BrandLogoMarquee({
+  fade = "dark",
+  taille = "normal",
+}: {
+  fade?: keyof typeof FONDUS;
+  taille?: "normal" | "petit";
+}) {
   const row2 = [...LOGOS].reverse();
-  const fadeR = fade === "cream" ? "from-cream-100" : "from-ink-950";
-  const fadeL = fade === "cream" ? "from-cream-100" : "from-ink-950";
+  const petit = taille === "petit";
+  const fadeR = FONDUS[fade];
+  const fadeL = FONDUS[fade];
   return (
     <div data-marquee className="flex flex-col gap-3">
-      <div className="relative flex flex-col gap-3 md:gap-4">
+      <div className={`relative flex flex-col ${petit ? "gap-2.5" : "gap-3 md:gap-4"}`}>
         {/* Row 1 — left → right */}
-        <Row files={LOGOS} animation="scroll-right" duration="55s" />
+        <Row files={LOGOS} animation="scroll-right" duration="55s" petit={petit} />
         {/* Row 2 — right → left */}
-        <Row files={row2} animation="scroll" duration="65s" />
+        <Row files={row2} animation="scroll" duration="65s" petit={petit} />
 
         {/* Edge fades — couleur selon le fond (sombre par défaut, crème sur fond clair) */}
-        <div className={`pointer-events-none absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r ${fadeR} to-transparent`} aria-hidden="true" />
-        <div className={`pointer-events-none absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l ${fadeL} to-transparent`} aria-hidden="true" />
+        <div className={`pointer-events-none absolute inset-y-0 left-0 ${petit ? "w-10 md:w-16" : "w-16 md:w-32"} bg-gradient-to-r ${fadeR} to-transparent`} aria-hidden="true" />
+        <div className={`pointer-events-none absolute inset-y-0 right-0 ${petit ? "w-10 md:w-16" : "w-16 md:w-32"} bg-gradient-to-l ${fadeL} to-transparent`} aria-hidden="true" />
       </div>
       <div className="flex justify-end">
-        <MarqueePause tone={fade === "cream" ? "dark" : "light"} />
+        <MarqueePause tone={fade === "dark" ? "light" : "dark"} />
       </div>
     </div>
   );

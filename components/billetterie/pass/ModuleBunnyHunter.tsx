@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useLocale } from "next-intl";
 import { Lock } from "lucide-react";
 import { EVENEMENT_COOKIES, choixActuel } from "@/lib/consentement";
@@ -30,6 +30,8 @@ import { alignerCadreModule, enregistrerModule, majPanier, signalerMiseEnPage } 
  *  - paiement (resize avec fit: "viewport") : l'iframe est limitée à l'écran et
  *    le module défile dedans, pour que les fenêtres de Stripe (3-D Secure, Link)
  *    tiennent dans la partie visible ;
+ *  - intercalaires « Grand public » / « Professionnels » posés sur le cadre
+ *    (`onglets`, facultatif) : ils mènent d'une billetterie à l'autre ;
  *  - cadre jaune et bandeau « Vos billets · Paiement sécurisé » pour attirer
  *    l'œil ; sur ordinateur, le cadre reste collé sous la navigation s'il tient
  *    dans l'écran ; plus haut que l'écran, il défile avec la page jusqu'à ce que
@@ -64,10 +66,13 @@ export default function ModuleBunnyHunter({
   config,
   titre,
   securise,
+  onglets,
 }: {
   config: ConfigModule;
   titre: string;
   securise: string;
+  /** intercalaires posés au-dessus du cadre (OngletsPublic) */
+  onglets?: ReactNode;
 }) {
   const locale = useLocale();
   // L'origine du site (production, préversion, local) n'est connue que dans le
@@ -76,6 +81,7 @@ export default function ModuleBunnyHunter({
   const [hauteur, setHauteur] = useState(HAUTEUR_INITIALE);
   const ref = useRef<HTMLIFrameElement>(null);
   const bandeau = useRef<HTMLDivElement>(null);
+  const zoneOnglets = useRef<HTMLDivElement>(null);
   const cadre = useRef<HTMLDivElement>(null);
   // Position collante : sous la navigation si le cadre tient dans l'écran, sinon
   // négative (le bas du cadre reste à l'écran et tout le module s'atteint en
@@ -181,8 +187,12 @@ export default function ModuleBunnyHunter({
         case MESSAGE.resize: {
           const contenu = typeof d.height === "number" ? Math.ceil(d.height) : 0;
           if (contenu > 0 && contenu < 20000) {
-            // Écran moins la navigation, le bandeau et le cadre (2 × 4 px).
-            const reserve = HAUT + 16 + (bandeau.current?.offsetHeight ?? 0) + 8;
+            // Écran moins la navigation, le bandeau et le cadre (2 × 4 px) ; sur
+            // ordinateur, les intercalaires restent à l'écran au-dessus du cadre.
+            const intercalaires = window.matchMedia("(min-width: 1024px)").matches
+              ? (zoneOnglets.current?.offsetHeight ?? 0)
+              : 0;
+            const reserve = HAUT + 16 + intercalaires + (bandeau.current?.offsetHeight ?? 0) + 8;
             const ecran = Math.max(HAUTEUR_MIN_PAIEMENT, window.innerHeight - reserve);
             const h = d.fit === "viewport" ? Math.min(contenu, ecran) : contenu;
             iframe.style.height = `${h}px`;
@@ -227,31 +237,35 @@ export default function ModuleBunnyHunter({
   // l'écran, pour garder la largeur du module). Ordinateur : cadre collant, voir
   // `haut` (top n'a pas d'effet tant que le cadre n'est pas collant, sur mobile).
   return (
-    <div
-      ref={cadre}
-      style={{ top: haut }}
-      className="lg:sticky -mx-4 sm:mx-0 flex flex-col border-y-4 sm:border-x-4 border-jaune bg-[#fffdf8] shadow-[0_2px_8px_rgba(12,11,10,0.16),0_18px_48px_rgba(12,11,10,0.3),0_40px_90px_-20px_rgba(12,11,10,0.45)]">
-      <div ref={bandeau} className="shrink-0 bg-jaune text-charbon px-4 pt-3 pb-2 flex items-center justify-between gap-3">
-        <p className="font-affiche uppercase text-3xl leading-none pt-1 whitespace-nowrap">{titre}</p>
-        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-right">
-          <Lock aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />
-          {securise}
-        </p>
-      </div>
-      <div>
-        {src ? (
-          <iframe
-            ref={ref}
-            src={src}
-            title={titre}
-            allow="payment"
-            onLoad={() => surChargement.current()}
-            className="block w-full border-0 overflow-hidden scroll-mt-24"
-            style={{ height: hauteur }}
-          />
-        ) : (
-          <div aria-hidden className="w-full bg-charbon/5" style={{ height: HAUTEUR_INITIALE }} />
-        )}
+    <div ref={cadre} style={{ top: haut }} className="lg:sticky -mx-4 sm:mx-0 flex flex-col">
+      {onglets && <div ref={zoneOnglets}>{onglets}</div>}
+      {/* data-cadre-billets : repère de l'alignement sous la navigation (panierModule.ts) */}
+      <div
+        data-cadre-billets
+        className="flex flex-col border-y-4 sm:border-x-4 border-jaune bg-[#fffdf8] shadow-[0_2px_8px_rgba(12,11,10,0.16),0_18px_48px_rgba(12,11,10,0.3),0_40px_90px_-20px_rgba(12,11,10,0.45)]"
+      >
+        <div ref={bandeau} className="shrink-0 bg-jaune text-charbon px-4 pt-3 pb-2 flex items-center justify-between gap-3">
+          <p className="font-affiche uppercase text-3xl leading-none pt-1 whitespace-nowrap">{titre}</p>
+          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-right">
+            <Lock aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />
+            {securise}
+          </p>
+        </div>
+        <div>
+          {src ? (
+            <iframe
+              ref={ref}
+              src={src}
+              title={titre}
+              allow="payment"
+              onLoad={() => surChargement.current()}
+              className="block w-full border-0 overflow-hidden scroll-mt-24"
+              style={{ height: hauteur }}
+            />
+          ) : (
+            <div aria-hidden className="w-full bg-charbon/5" style={{ height: HAUTEUR_INITIALE }} />
+          )}
+        </div>
       </div>
     </div>
   );

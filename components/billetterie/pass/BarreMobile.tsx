@@ -55,9 +55,9 @@ export default function BarreMobile({
         href="#billets"
         onClick={(e) => {
           pousser({ event: "cta_billets_click", event_id: identifiantUnique(), vente_ouverte: venteOuverte });
-          // Bandeau du cadre juste sous la navigation (comme aux changements d'étape).
+          // Haut de la colonne de vente (intercalaires compris) juste sous la navigation.
           e.preventDefault();
-          alignerCadreModule(true);
+          alignerCadreModule(true, true);
         }}
         className="flex items-center justify-between gap-3 bg-jaune text-charbon px-5 pt-3.5 pb-3 font-affiche uppercase text-2xl leading-none"
       >
