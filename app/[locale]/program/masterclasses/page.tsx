@@ -12,6 +12,7 @@ import {
   LIEN_DIFFUSION,
   ORDRE_CHEFS,
   ORDRE_JOURS,
+  PRIX_MINI,
   PRIX_SESSION,
   PROGRAMME,
   contenu,
@@ -50,9 +51,10 @@ function sessionsDuChef(chef: IdChef) {
 export default async function MasterclassesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = contenu(locale);
-  const prix = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(
-    PRIX_SESSION,
-  );
+  const euros = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  // Les chefs n'ont pas tous le même prix : « dès … » sur le bouton mobile, sauf prix unique.
+  const prixUnique = ORDRE_CHEFS.every((id) => PRIX_SESSION[id] === PRIX_MINI);
+  const prixBouton = prixUnique ? euros.format(PRIX_MINI) : `${t.carte.des} ${euros.format(PRIX_MINI)}`;
 
   return (
     <div className="bg-papier text-charbon">
@@ -215,7 +217,7 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
                 </div>
 
                 <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-charbon/10 pt-4 text-sm text-fumee">
-                  <span className="text-lg font-bold text-charbon">{prix}</span>
+                  <span className="text-lg font-bold text-charbon">{euros.format(PRIX_SESSION[id])}</span>
                   <span>{t.carte.parPersonne}</span>
                   <span aria-hidden>·</span>
                   <span>{t.carte.duree}</span>
@@ -276,7 +278,7 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
       {/* Mobile : « Réserver ma place » collé en bas de l'écran, vers le module, puis la barre panier du module */}
       <BarresBillets
         libelle={t.carte.reserverPlace}
-        detail={prix}
+        detail={prixBouton}
         venteOuverte
         libellePanier={t.module.titre}
         continuer={t.module.continuer}
