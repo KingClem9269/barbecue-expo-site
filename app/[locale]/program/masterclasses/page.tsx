@@ -14,7 +14,9 @@ import {
   ORDRE_JOURS,
   PRIX_MINI,
   PRIX_SESSION,
+  MASTERCLASSES_VISIBLES,
   PROGRAMME,
+  bientot,
   contenu,
   lienReservation,
   type IdChef,
@@ -35,8 +37,50 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = contenu(locale);
   return buildMetadata(locale, "/program/masterclasses", {
     title: t.meta.titre,
-    description: t.meta.description,
+    description: MASTERCLASSES_VISIBLES ? t.meta.description : bientot(locale).texte,
   });
+}
+
+/**
+ * Page masquée (MASTERCLASSES_VISIBLES à false) : le hero seul, avec le
+ * message « les masterclasses arrivent bientôt » et un lien vers la billetterie.
+ */
+function Bientot({ locale }: { locale: string }) {
+  const t = contenu(locale);
+  const b = bientot(locale);
+  return (
+    <section className="relative isolate overflow-hidden bg-charbon text-papier">
+      <Image
+        src="/masterclasses/hero.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-10 object-cover object-[50%_40%]"
+      />
+      <div className="absolute inset-0 -z-10 bg-charbon/70" aria-hidden />
+      <div className="mx-auto flex min-h-[100svh] max-w-4xl flex-col items-center justify-center gap-6 px-5 pt-32 pb-16 text-center">
+        <p className="flex items-center gap-3 text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-jaune">
+          <span aria-hidden className="h-px w-8 bg-jaune/70" />
+          {t.hero.surtitre}
+          <span aria-hidden className="h-px w-8 bg-jaune/70" />
+        </p>
+        <h1 className="font-affiche font-normal uppercase leading-[0.9] text-[clamp(2.6rem,7vw,5.25rem)]">
+          {b.titre[0]}
+          <br />
+          {b.titre[1]}
+        </h1>
+        <p className="max-w-2xl text-base md:text-lg leading-relaxed text-papier/90">{b.texte}</p>
+        <Link
+          href="/billetterie"
+          className="inline-flex items-center justify-center bg-jaune px-5 pt-2 pb-3.5 font-affiche text-lg md:text-xl uppercase leading-none text-charbon transition-colors hover:bg-gold-300"
+        >
+          {b.bouton}
+        </Link>
+        <p className="text-sm text-papier/75">{t.hero.dates}</p>
+      </div>
+    </section>
+  );
 }
 
 const SURTITRE = "text-xs font-bold uppercase tracking-[0.14em] text-gold-700";
@@ -51,6 +95,7 @@ function sessionsDuChef(chef: IdChef) {
 export default async function MasterclassesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = contenu(locale);
+  if (!MASTERCLASSES_VISIBLES) return <Bientot locale={locale} />;
   const euros = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
   // Les chefs n'ont pas tous le même prix : « dès … » sur le bouton mobile, sauf prix unique.
   const prixUnique = ORDRE_CHEFS.every((id) => PRIX_SESSION[id] === PRIX_MINI);

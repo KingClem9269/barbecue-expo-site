@@ -992,3 +992,65 @@ const TEXTES: Record<string, TextesMasterclasses> = { fr: FR, en: EN, es: ES, de
 export function contenu(locale: string): TextesMasterclasses {
   return TEXTES[locale] ?? EN;
 }
+
+/* ------------------------------------------------------------------ */
+/*  Page masquée : « Les masterclasses arrivent bientôt »             */
+/* ------------------------------------------------------------------ */
+
+/**
+ * `false` : la page n'affiche que le message « arrivent bientôt » (ni
+ * sessions, ni programme, ni module de vente). Masquée le 2026-12-07 à la
+ * demande de l'utilisateur ; repasser à `true` pour la rouvrir telle quelle.
+ */
+export const MASTERCLASSES_VISIBLES = false;
+
+export type TextesBientot = { titre: [string, string]; texte: string; bouton: string };
+
+const BIENTOT: Record<string, TextesBientot> = {
+  fr: {
+    titre: ["Les masterclasses", "arrivent bientôt."],
+    texte:
+      "Le programme et la réservation des masterclasses seront en ligne très prochainement. En attendant, ton billet pour le salon est déjà disponible.",
+    bouton: "Prendre mon billet",
+  },
+  en: {
+    titre: ["Masterclasses", "coming soon."],
+    texte:
+      "The masterclass schedule and booking will be online very soon. In the meantime, your ticket for the show is already available.",
+    bouton: "Get my ticket",
+  },
+  es: {
+    titre: ["Las masterclasses", "llegan pronto."],
+    texte:
+      "El programa y la reserva de las masterclasses estarán en línea muy pronto. Mientras tanto, tu entrada para el salón ya está disponible.",
+    bouton: "Comprar mi entrada",
+  },
+  de: {
+    titre: ["Die Masterclasses", "kommen bald."],
+    texte:
+      "Programm und Buchung der Masterclasses sind in Kürze online. Bis dahin ist dein Ticket für die Messe schon erhältlich.",
+    bouton: "Mein Ticket holen",
+  },
+  nl: {
+    titre: ["De masterclasses", "komen eraan."],
+    texte:
+      "Het programma en de reservering van de masterclasses staan binnenkort online. Je ticket voor de beurs is nu al beschikbaar.",
+    bouton: "Mijn ticket kopen",
+  },
+  pt: {
+    titre: ["As masterclasses", "chegam em breve."],
+    texte:
+      "O programa e a reserva das masterclasses estarão online muito em breve. Entretanto, o teu bilhete para o salão já está disponível.",
+    bouton: "Comprar o meu bilhete",
+  },
+  it: {
+    titre: ["Le masterclass", "arrivano presto."],
+    texte:
+      "Il programma e la prenotazione delle masterclass saranno online molto presto. Nel frattempo, il tuo biglietto per il salone è già disponibile.",
+    bouton: "Prendi il mio biglietto",
+  },
+};
+
+export function bientot(locale: string): TextesBientot {
+  return BIENTOT[locale] ?? BIENTOT.en;
+}
