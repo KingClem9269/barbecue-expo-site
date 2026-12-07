@@ -117,73 +117,78 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
               <article
                 key={id}
                 aria-labelledby={`mc-${id}`}
-                className="grid overflow-hidden rounded-lg border border-charbon/10 bg-white md:grid-cols-[11rem_minmax(0,1fr)] lg:grid-cols-1 xl:grid-cols-[11rem_minmax(0,1fr)]"
+                className="flex flex-col gap-4 rounded-lg border border-charbon/10 bg-white p-5 md:p-6"
               >
-                {/* Photo à côté du texte, sauf entre 1024 et 1280 px (colonne étroite à côté du module) : au-dessus */}
-                <div className="relative aspect-[4/3] bg-charbon sm:aspect-[16/9] md:aspect-auto lg:aspect-[16/9] xl:aspect-auto">
-                  <Image
-                    src={chef.photo}
-                    alt={chef.nom}
-                    fill
-                    sizes="(min-width: 1280px) 176px, (min-width: 1024px) 680px, (min-width: 768px) 176px, 100vw"
-                    className="object-cover"
-                    style={{ objectPosition: chef.position }}
-                  />
-                  <Etiquette ton="jaune" className="absolute left-3 top-3 text-xs">
-                    {m.badge}
-                  </Etiquette>
-                </div>
-
-                <div className="flex min-w-0 flex-col gap-4 p-5 md:p-6">
-                  <div className="flex flex-col gap-1.5">
+                {/*
+                  En-tête : la photo du chef en vignette, toujours au même format (4/5), pour
+                  un cadrage identique sur tous les écrans. Mobile : le titre passe dessous.
+                */}
+                <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-x-4 gap-y-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-5 xl:grid-cols-[9rem_minmax(0,1fr)]">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-charbon sm:row-span-2">
+                    <Image
+                      src={chef.photo}
+                      alt={chef.nom}
+                      fill
+                      sizes="(min-width: 1280px) 144px, (min-width: 640px) 128px, 96px"
+                      className="object-cover"
+                      style={{ objectPosition: chef.position }}
+                    />
+                  </div>
+                  <div className="flex min-w-0 flex-col items-start gap-1.5">
+                    <Etiquette ton="jaune" className="text-xs">
+                      {m.badge}
+                    </Etiquette>
                     <p className={SURTITRE}>
                       {chef.nom} · {chef.compte}
                     </p>
-                    <h3 id={`mc-${id}`} className="font-affiche font-normal uppercase text-2xl md:text-[1.75rem] leading-[0.95]">
-                      {m.titre}
-                    </h3>
-                    <p className="text-sm text-fumee">{m.presentation}</p>
+                    <p className="text-sm leading-snug text-fumee">{m.presentation}</p>
                   </div>
+                  <h3
+                    id={`mc-${id}`}
+                    className="col-span-2 font-affiche font-normal uppercase text-2xl md:text-[1.75rem] leading-[0.95] sm:col-span-1 sm:col-start-2"
+                  >
+                    {m.titre}
+                  </h3>
+                </div>
 
-                  <p className="text-[15px] leading-relaxed">{m.accroche}</p>
+                <p className="text-[15px] leading-relaxed">{m.accroche}</p>
 
-                  <ul className="flex flex-col gap-1.5 text-sm leading-snug">
-                    {m.programme.map((p) => (
-                      <li key={p.titre} className="flex gap-2.5">
-                        <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-jaune" />
-                        <span>
-                          <strong className="font-semibold">{p.titre}</strong>
-                          {t.carte.deuxPoints}
-                          {p.texte}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                <ul className="flex flex-col gap-1.5 text-sm leading-snug">
+                  {m.programme.map((p) => (
+                    <li key={p.titre} className="flex gap-2.5">
+                      <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-jaune" />
+                      <span>
+                        <strong className="font-semibold">{p.titre}</strong>
+                        {t.carte.deuxPoints}
+                        {p.texte}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
 
-                  <div className="flex flex-col gap-1 rounded-md bg-jaune/15 px-4 py-3 text-sm leading-snug">
-                    <p>
-                      <strong className="font-semibold">{t.carte.reparsAvec}</strong>
-                      {t.carte.deuxPoints}
-                      {m.reparsAvec}
-                    </p>
-                    <p>
-                      <strong className="font-semibold">{t.carte.degustation}</strong>
-                      {t.carte.deuxPoints}
-                      {m.degustation}
-                    </p>
-                  </div>
-
-                  <p className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-charbon/10 pt-4 text-sm text-fumee">
-                    <span className="text-lg font-bold text-charbon">{prix}</span>
-                    <span>{t.carte.parPersonne}</span>
-                    <span aria-hidden>·</span>
-                    <span>{t.carte.duree}</span>
-                    <span aria-hidden>·</span>
-                    <span>{m.format}</span>
-                    <span aria-hidden>·</span>
-                    <span>{t.carte.tousNiveaux}</span>
+                <div className="flex flex-col gap-1 rounded-md bg-jaune/15 px-4 py-3 text-sm leading-snug">
+                  <p>
+                    <strong className="font-semibold">{t.carte.reparsAvec}</strong>
+                    {t.carte.deuxPoints}
+                    {m.reparsAvec}
+                  </p>
+                  <p>
+                    <strong className="font-semibold">{t.carte.degustation}</strong>
+                    {t.carte.deuxPoints}
+                    {m.degustation}
                   </p>
                 </div>
+
+                <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-charbon/10 pt-4 text-sm text-fumee">
+                  <span className="text-lg font-bold text-charbon">{prix}</span>
+                  <span>{t.carte.parPersonne}</span>
+                  <span aria-hidden>·</span>
+                  <span>{t.carte.duree}</span>
+                  <span aria-hidden>·</span>
+                  <span>{m.format}</span>
+                  <span aria-hidden>·</span>
+                  <span>{t.carte.tousNiveaux}</span>
+                </p>
               </article>
             );
           })}

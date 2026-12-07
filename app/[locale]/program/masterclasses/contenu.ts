@@ -1,7 +1,7 @@
 /**
  * Textes de la page Masterclasses (maquette « Page Masterclasses · Barbecue
- * Expo 2027 », décembre 2026). Français et anglais ; les autres langues du site
- * reprennent l'anglais, comme le module de réservation Bunny Hunter.
+ * Expo 2027 », décembre 2026), dans les 7 langues du site. Le module de
+ * réservation Bunny Hunter, lui, n'existe qu'en français et en anglais.
  *
  * Réservation : module Bunny Hunter de la billetterie grand public intégré à
  * la page (comme sur /billetterie), limité au lien de diffusion « Masterclass »
@@ -31,21 +31,18 @@ export const CHEFS: Record<IdChef, { nom: string; compte: string; photo: string;
     nom: "Stéphane Nowowiejski",
     compte: "@stephanebarbecue",
     photo: "/masterclasses/stephane-nowowiejski.jpg",
-    position: "18% 6%",
+    position: "50% 4%",
   },
-  lorenzo: { nom: "Lorenzo", compte: "@lafrenchpizza", photo: "/masterclasses/lorenzo.jpg", position: "50% 8%" },
+  lorenzo: { nom: "Lorenzo", compte: "@lafrenchpizza", photo: "/masterclasses/lorenzo.jpg", position: "50% 6%" },
   raphael: {
     nom: "Raphaël Guillot",
     compte: "@lebarbecuederafa",
     photo: "/masterclasses/raphael-guillot.jpg",
-    position: "62% 10%",
+    position: "50% 8%",
   },
 };
 
 export const ORDRE_CHEFS: readonly IdChef[] = ["stephane", "lorenzo", "raphael"];
-
-/** Durée d'une session selon le jour (Bunny Hunter) : 1h45, 1h30 le dimanche. */
-export const DUREE: Record<IdJour, string> = { vendredi: "1h45", samedi: "1h45", dimanche: "1h30" };
 
 /** Horaires des sessions, par jour, dans l'ordre de la journée. */
 export const PROGRAMME: Record<IdJour, readonly { heure: string; chef: IdChef }[]> = {
@@ -115,6 +112,8 @@ export type TextesMasterclasses = {
     reserverPlace: string;
   };
   jours: Record<IdJour, { nom: string; court: string; date: string }>;
+  /** Heures du programme : séparateur (10h00, 10:00, 10.00) et durée d'une session selon le jour. */
+  heures: { separateur: string; duree: Record<IdJour, string> };
   programme: { titre: string; aConfirmer: { titre: string; texte: string } };
   /** Module de vente : bandeau du cadre et bouton de la barre panier (mobile). */
   module: { titre: string; securise: string; continuer: string };
@@ -162,6 +161,7 @@ const FR: TextesMasterclasses = {
     samedi: { nom: "Samedi", court: "Sam.", date: "13 mars · 9h30 – 19h" },
     dimanche: { nom: "Dimanche", court: "Dim.", date: "14 mars · 9h30 – 18h" },
   },
+  heures: { separateur: "h", duree: { vendredi: "1h45", samedi: "1h45", dimanche: "1h30" } },
   programme: {
     titre: "Le programme",
     aConfirmer: { titre: "Chef à confirmer", texte: "Chef et sujet annoncés prochainement · réservation bientôt ouverte" },
@@ -280,6 +280,7 @@ const EN: TextesMasterclasses = {
     samedi: { nom: "Saturday", court: "Sat.", date: "13 March · 9:30am – 7pm" },
     dimanche: { nom: "Sunday", court: "Sun.", date: "14 March · 9:30am – 6pm" },
   },
+  heures: { separateur: ":", duree: { vendredi: "1h45", samedi: "1h45", dimanche: "1h30" } },
   programme: {
     titre: "The schedule",
     aConfirmer: { titre: "Chef to be confirmed", texte: "Chef and topic announced soon · booking opens later" },
@@ -358,6 +359,606 @@ const EN: TextesMasterclasses = {
   },
 };
 
+const ES: TextesMasterclasses = {
+  meta: {
+    titre: "Masterclasses · Barbecue Expo 2027",
+    description:
+      "Especias y rubs, pizza napolitana, carnes argentinas: doce masterclasses en tres días en Barbecue Expo, 20 plazas por sesión, degustación incluida.",
+  },
+  hero: {
+    surtitre: "Masterclasses",
+    titre: ["Cocina con los chefs.", "Llévate sus secretos."],
+    texte:
+      "Durante los tres días del salón, tres chefs abren su puesto a 20 personas por sesión. No te limitas a mirar: practicas con ellos, aprendes sus técnicas y cada masterclass termina con la degustación de lo que habéis preparado juntos.",
+    choisir: "Elegir mi masterclass",
+    voirProgramme: "Ver el programa",
+    dates: "12 · 13 · 14 de marzo de 2027 · Parc Floral de París",
+  },
+  chiffres: [
+    { valeur: "12", libelle: "masterclasses en 3 días" },
+    { valeur: "20", libelle: "plazas como máximo por sesión" },
+    { valeur: "1h45", libelle: "por sesión (1h30 el domingo)" },
+    { valeur: "100 %", libelle: "práctica, degustación incluida" },
+  ],
+  liste: {
+    titre: "Las masterclasses",
+    texte:
+      "Especias y rubs, pizza napolitana, carnes argentinas: tres especialidades, tres chefs. Cada uno imparte una masterclass al día, de viernes a domingo. Elige tu tema y luego tu horario: las plazas vuelan.",
+  },
+  carte: {
+    reparsAvec: "Te llevas",
+    degustation: "En la degustación",
+    deuxPoints: ": ",
+    duree: "1 h 45 (1 h 30 el domingo)",
+    tousNiveaux: "todos los niveles",
+    parPersonne: "por persona",
+    reserverPlace: "Reservar mi plaza",
+  },
+  jours: {
+    vendredi: { nom: "Viernes", court: "Vie.", date: "12 de marzo · 9:30 – 19:00" },
+    samedi: { nom: "Sábado", court: "Sáb.", date: "13 de marzo · 9:30 – 19:00" },
+    dimanche: { nom: "Domingo", court: "Dom.", date: "14 de marzo · 9:30 – 18:00" },
+  },
+  heures: { separateur: ":", duree: { vendredi: "1 h 45", samedi: "1 h 45", dimanche: "1 h 30" } },
+  programme: {
+    titre: "El programa",
+    aConfirmer: { titre: "Chef por confirmar", texte: "Chef y tema se anunciarán pronto · reservas próximamente" },
+  },
+  module: { titre: "Tus plazas", securise: "Pago seguro", continuer: "Continuar" },
+  bonASavoir: {
+    titre: "Información útil",
+    cartes: [
+      {
+        titre: "Una auténtica sesión práctica",
+        texte:
+          "El chef enseña cada paso y luego tú lo repites en tu puesto con sus consejos. El material y los ingredientes están incluidos: vienes con las manos libres. Cada sesión termina con una degustación.",
+      },
+      {
+        titre: "Reserva y entrada al salón",
+        texte:
+          "La masterclass se reserva aparte: no está incluida en la entrada del salón. Las plazas están limitadas a 20 por sesión.",
+      },
+      {
+        titre: "El día de tu sesión",
+        texte:
+          "Preséntate en el espacio de masterclasses 10 minutos antes del inicio de tu sesión. Empieza puntual: así tienes tiempo de instalarte en tu puesto.",
+      },
+    ],
+    billetterie: "Entradas",
+  },
+  masterclasses: {
+    stephane: {
+      badge: "Ahumador · Parrilla · Plancha",
+      presentation: "Pitmaster y formador, en el salón desde la primera edición",
+      titre: "Especias y rubs: el gesto justo en el momento justo",
+      court: "Especias y rubs: ahumador, parrilla, plancha",
+      accroche:
+        "Una misma mezcla de especias puede realzar una pieza en el ahumador y quemarse en treinta segundos en una plancha. Stéphane te da las reglas para sazonar bien, sea cual sea la cocción.",
+      programme: [
+        { titre: "Ahumador", texte: "un rub que fija el humo y crea el bark" },
+        { titre: "Parrilla", texte: "sellar sin carbonizar, y saber cuándo sazonar" },
+        { titre: "Plancha", texte: "la molienda adecuada para no quemar nunca tus especias" },
+      ],
+      reparsAvec: "tus propias reglas de rub y una guía enviada por e-mail.",
+      degustation: "magret de pato, vacío, aguja de cerdo y lomo bajo, cada uno con su rub.",
+      format: "práctica en parejas o tríos",
+    },
+    lorenzo: {
+      badge: "Pizza napolitana",
+      presentation: "Pizzaiolo, creador de Lafrenchpizza",
+      titre: "Domina la masa de pizza napolitana, como un profesional",
+      court: "Masa de pizza napolitana",
+      accroche:
+        "Una pizza napolitana depende casi por completo de su masa. Lorenzo te explica cada ingrediente y la fermentación, y luego preparas una masa que sabrás repetir en casa.",
+      programme: [
+        { titre: "Ingredientes", texte: "harina 00, agua, sal, levadura y sus proporciones" },
+        { titre: "Fermentación", texte: "el tiempo y la temperatura que dan sabor y volumen" },
+        { titre: "Formado y horneado", texte: "bolear, estirar, añadir los ingredientes, hornear en horno de pizza" },
+      ],
+      reparsAvec: "el método y las proporciones para repetir tu masa en casa.",
+      degustation: "una auténtica Margherita napolitana, recién salida del horno.",
+      format: "teoría y después práctica",
+    },
+    raphael: {
+      badge: "Carnes argentinas",
+      presentation: "Pitmaster, seguido por una de las mayores comunidades de barbacoa de Francia",
+      titre: "Las carnes argentinas: elegir, sazonar, cocinar",
+      court: "Cocción de carnes argentinas",
+      accroche:
+        "Cortes poco habituales aquí, un sazonado mínimo y una cocción paciente. Rafa te enseña a elegirlos y a cocinarlos: bien sellados por fuera, jugosos por dentro.",
+      programme: [
+        { titre: "Cortes", texte: "reconocer los cortes argentinos y limpiarlos" },
+        { titre: "Sazonado", texte: "salar en el momento justo y preparar un chimichurri" },
+        { titre: "Cocción y servicio", texte: "controlar el calor, dejar reposar, cortar" },
+      ],
+      reparsAvec: "las bases para cocinar carnes argentinas en casa.",
+      degustation: "carnes cortadas al momento con su chimichurri.",
+      format: "demostración y después práctica",
+    },
+  },
+};
+
+const DE: TextesMasterclasses = {
+  meta: {
+    titre: "Masterclasses · Barbecue Expo 2027",
+    description:
+      "Gewürze und Rubs, neapolitanische Pizza, argentinisches Fleisch: zwölf Masterclasses an drei Tagen auf der Barbecue Expo, 20 Plätze pro Session, Verkostung inklusive.",
+  },
+  hero: {
+    surtitre: "Masterclasses",
+    titre: ["Koch mit den Chefs.", "Nimm ihre Geheimnisse mit."],
+    texte:
+      "An den drei Messetagen öffnen drei Chefs ihre Station für 20 Personen pro Session. Du schaust nicht nur zu: Du übst mit ihnen, lernst ihre Handgriffe, und jede Masterclass endet mit der Verkostung dessen, was ihr gemeinsam zubereitet habt.",
+    choisir: "Masterclass wählen",
+    voirProgramme: "Zum Programm",
+    dates: "12. · 13. · 14. März 2027 · Parc Floral de Paris",
+  },
+  chiffres: [
+    { valeur: "12", libelle: "Masterclasses an 3 Tagen" },
+    { valeur: "20", libelle: "Plätze pro Session, höchstens" },
+    { valeur: "1:45", libelle: "Stunden pro Session (sonntags 1:30)" },
+    { valeur: "100 %", libelle: "Praxis, Verkostung inklusive" },
+  ],
+  liste: {
+    titre: "Die Masterclasses",
+    texte:
+      "Gewürze und Rubs, neapolitanische Pizza, argentinisches Fleisch: drei Spezialgebiete, drei Chefs. Jeder gibt eine Masterclass pro Tag, von Freitag bis Sonntag. Wähl dein Thema, dann deinen Termin: Die Plätze sind schnell weg.",
+  },
+  carte: {
+    reparsAvec: "Du nimmst mit",
+    degustation: "Zur Verkostung",
+    deuxPoints: ": ",
+    duree: "1:45 Std. (sonntags 1:30 Std.)",
+    tousNiveaux: "alle Niveaus",
+    parPersonne: "pro Person",
+    reserverPlace: "Meinen Platz buchen",
+  },
+  jours: {
+    vendredi: { nom: "Freitag", court: "Fr.", date: "12. März · 9:30 – 19:00 Uhr" },
+    samedi: { nom: "Samstag", court: "Sa.", date: "13. März · 9:30 – 19:00 Uhr" },
+    dimanche: { nom: "Sonntag", court: "So.", date: "14. März · 9:30 – 18:00 Uhr" },
+  },
+  heures: { separateur: ":", duree: { vendredi: "1:45 Std.", samedi: "1:45 Std.", dimanche: "1:30 Std." } },
+  programme: {
+    titre: "Das Programm",
+    aConfirmer: { titre: "Chef folgt", texte: "Chef und Thema werden bald bekannt gegeben · Buchung bald möglich" },
+  },
+  module: { titre: "Deine Plätze", securise: "Sichere Zahlung", continuer: "Weiter" },
+  bonASavoir: {
+    titre: "Gut zu wissen",
+    cartes: [
+      {
+        titre: "Echte Praxis",
+        texte:
+          "Der Chef zeigt jeden Schritt, dann machst du ihn an deiner Station mit seinen Tipps nach. Ausrüstung und Zutaten werden gestellt: Du kommst mit leeren Händen. Jede Session endet mit einer Verkostung.",
+      },
+      {
+        titre: "Buchung und Eintrittskarte",
+        texte:
+          "Die Masterclass wird separat gebucht: Sie ist nicht im Messeticket enthalten. Pro Session gibt es höchstens 20 Plätze.",
+      },
+      {
+        titre: "Am Tag selbst",
+        texte:
+          "Komm 10 Minuten vor Beginn deiner Session in den Masterclass-Bereich. Sie startet pünktlich: So hast du Zeit, dich an deiner Station einzurichten.",
+      },
+    ],
+    billetterie: "Tickets",
+  },
+  masterclasses: {
+    stephane: {
+      badge: "Smoker · Grill · Plancha",
+      presentation: "Pitmaster und Trainer, seit der ersten Ausgabe auf der Messe",
+      titre: "Gewürze und Rubs: der richtige Griff im richtigen Moment",
+      court: "Gewürze und Rubs: Smoker, Grill, Plancha",
+      accroche:
+        "Dieselbe Gewürzmischung kann ein Stück im Smoker veredeln und auf der Plancha in dreißig Sekunden verbrennen. Stéphane gibt dir die Regeln, um richtig zu würzen, egal wie du garst.",
+      programme: [
+        { titre: "Smoker", texte: "ein Rub, der den Rauch bindet und die Bark aufbaut" },
+        { titre: "Grill", texte: "scharf anbraten, ohne zu verkohlen, und wissen, wann gewürzt wird" },
+        { titre: "Plancha", texte: "der richtige Mahlgrad, damit deine Gewürze nie verbrennen" },
+      ],
+      reparsAvec: "deine eigenen Rub-Regeln und ein Merkblatt per E-Mail.",
+      degustation: "Entenbrust, Flank Steak, Schweinenacken und Hochrippe, jeweils mit eigenem Rub.",
+      format: "Praxis zu zweit oder zu dritt",
+    },
+    lorenzo: {
+      badge: "Neapolitanische Pizza",
+      presentation: "Pizzaiolo, Gründer von Lafrenchpizza",
+      titre: "Neapolitanischen Pizzateig meistern, wie ein Profi",
+      court: "Neapolitanischer Pizzateig",
+      accroche:
+        "Bei einer neapolitanischen Pizza kommt es fast nur auf den Teig an. Lorenzo erklärt dir jede Zutat und die Gärung, dann machst du einen Teig, den du zu Hause nachmachen kannst.",
+      programme: [
+        { titre: "Zutaten", texte: "Mehl Typ 00, Wasser, Salz, Hefe und die richtigen Mengen" },
+        { titre: "Gärung", texte: "Zeit und Temperatur für Geschmack und Volumen" },
+        { titre: "Formen und Backen", texte: "Teiglinge formen, ausziehen, belegen, im Pizzaofen backen" },
+      ],
+      reparsAvec: "die Methode und die Mengen, um deinen Teig zu Hause nachzumachen.",
+      degustation: "eine echte neapolitanische Margherita, frisch aus dem Ofen.",
+      format: "erst Theorie, dann Praxis",
+    },
+    raphael: {
+      badge: "Argentinisches Fleisch",
+      presentation: "Pitmaster mit einer der größten Barbecue-Communitys Frankreichs",
+      titre: "Argentinisches Fleisch: auswählen, würzen, garen",
+      court: "Argentinisches Fleisch garen",
+      accroche:
+        "Zuschnitte, die man bei uns selten sieht, sparsames Würzen und geduldiges Garen. Rafa zeigt dir, wie du sie auswählst und garst: außen kräftig angebraten, innen zart.",
+      programme: [
+        { titre: "Zuschnitte", texte: "die argentinischen Stücke erkennen und parieren" },
+        { titre: "Würzen", texte: "im richtigen Moment salzen und ein Chimichurri zubereiten" },
+        { titre: "Garen und Servieren", texte: "die Hitze steuern, ruhen lassen, aufschneiden" },
+      ],
+      reparsAvec: "die Grundlagen, um argentinisches Fleisch zu Hause zuzubereiten.",
+      degustation: "frisch aufgeschnittenes Fleisch mit Chimichurri.",
+      format: "erst Vorführung, dann Praxis",
+    },
+  },
+};
+
+const NL: TextesMasterclasses = {
+  meta: {
+    titre: "Masterclasses · Barbecue Expo 2027",
+    description:
+      "Specerijen en rubs, Napolitaanse pizza, Argentijns vlees: twaalf masterclasses in drie dagen op Barbecue Expo, 20 plaatsen per sessie, proeverij inbegrepen.",
+  },
+  hero: {
+    surtitre: "Masterclasses",
+    titre: ["Kook met de chefs.", "Neem hun geheimen mee."],
+    texte:
+      "Tijdens de drie beursdagen openen drie chefs hun werkplek voor 20 mensen per sessie. Je kijkt niet alleen toe: je oefent met hen, leert hun technieken, en elke masterclass eindigt met een proeverij van wat jullie samen hebben bereid.",
+    choisir: "Kies mijn masterclass",
+    voirProgramme: "Bekijk het programma",
+    dates: "12 · 13 · 14 maart 2027 · Parc Floral de Paris",
+  },
+  chiffres: [
+    { valeur: "12", libelle: "masterclasses in 3 dagen" },
+    { valeur: "20", libelle: "plaatsen per sessie, maximaal" },
+    { valeur: "1u45", libelle: "per sessie (zondag 1u30)" },
+    { valeur: "100 %", libelle: "praktijk, proeverij inbegrepen" },
+  ],
+  liste: {
+    titre: "De masterclasses",
+    texte:
+      "Specerijen en rubs, Napolitaanse pizza, Argentijns vlees: drie vakgebieden, drie chefs. Elk geeft één masterclass per dag, van vrijdag tot zondag. Kies je onderwerp en dan je tijdslot: de plaatsen gaan snel.",
+  },
+  carte: {
+    reparsAvec: "Je gaat naar huis met",
+    degustation: "Op de proeverij",
+    deuxPoints: ": ",
+    duree: "1u45 (zondag 1u30)",
+    tousNiveaux: "alle niveaus",
+    parPersonne: "per persoon",
+    reserverPlace: "Mijn plaats reserveren",
+  },
+  jours: {
+    vendredi: { nom: "Vrijdag", court: "vr", date: "12 maart · 9.30 – 19.00 uur" },
+    samedi: { nom: "Zaterdag", court: "za", date: "13 maart · 9.30 – 19.00 uur" },
+    dimanche: { nom: "Zondag", court: "zo", date: "14 maart · 9.30 – 18.00 uur" },
+  },
+  heures: { separateur: ".", duree: { vendredi: "1u45", samedi: "1u45", dimanche: "1u30" } },
+  programme: {
+    titre: "Het programma",
+    aConfirmer: {
+      titre: "Chef nog te bevestigen",
+      texte: "Chef en onderwerp worden binnenkort bekendgemaakt · reserveren binnenkort mogelijk",
+    },
+  },
+  module: { titre: "Jouw plaatsen", securise: "Veilig betalen", continuer: "Doorgaan" },
+  bonASavoir: {
+    titre: "Goed om te weten",
+    cartes: [
+      {
+        titre: "Echt zelf aan de slag",
+        texte:
+          "De chef laat elke stap zien, daarna doe je het zelf op je werkplek met zijn tips. Materiaal en ingrediënten worden voorzien: je komt met lege handen. Elke sessie eindigt met een proeverij.",
+      },
+      {
+        titre: "Reservering en toegangsticket",
+        texte:
+          "De masterclass reserveer je apart: hij zit niet bij het toegangsticket van de beurs. Er zijn maximaal 20 plaatsen per sessie.",
+      },
+      {
+        titre: "Op de dag zelf",
+        texte:
+          "Kom 10 minuten voor het begin van je sessie naar de masterclassruimte. De sessie begint stipt: zo heb je tijd om je op je werkplek te installeren.",
+      },
+    ],
+    billetterie: "Tickets",
+  },
+  masterclasses: {
+    stephane: {
+      badge: "Smoker · Grill · Plancha",
+      presentation: "Pitmaster en trainer, sinds de eerste editie op de beurs",
+      titre: "Specerijen en rubs: de juiste handeling op het juiste moment",
+      court: "Specerijen en rubs: smoker, grill, plancha",
+      accroche:
+        "Eenzelfde kruidenmix kan een stuk vlees in de smoker naar een hoger niveau tillen en op een plancha in dertig seconden verbranden. Stéphane geeft je de regels om goed te kruiden, welke bereiding je ook kiest.",
+      programme: [
+        { titre: "Smoker", texte: "een rub die de rook vasthoudt en de bark opbouwt" },
+        { titre: "Grill", texte: "dichtschroeien zonder te verkolen, en weten wanneer je kruidt" },
+        { titre: "Plancha", texte: "de juiste maling, zodat je kruiden nooit verbranden" },
+      ],
+      reparsAvec: "je eigen rubregels en een geheugensteun per e-mail.",
+      degustation: "eendenborst, bavette, varkensnek en runderribstuk, elk met zijn eigen rub.",
+      format: "praktijk in duo's of trio's",
+    },
+    lorenzo: {
+      badge: "Napolitaanse pizza",
+      presentation: "Pizzaiolo, oprichter van Lafrenchpizza",
+      titre: "Napolitaans pizzadeeg maken, als een pro",
+      court: "Napolitaans pizzadeeg",
+      accroche:
+        "Bij een Napolitaanse pizza draait bijna alles om het deeg. Lorenzo legt je elk ingrediënt en de fermentatie uit, daarna maak je een deeg dat je thuis kunt namaken.",
+      programme: [
+        { titre: "Ingrediënten", texte: "bloem type 00, water, zout, gist en de juiste verhoudingen" },
+        { titre: "Fermentatie", texte: "de tijd en temperatuur die smaak en volume geven" },
+        { titre: "Vormen en bakken", texte: "bollen draaien, uitrekken, beleggen, bakken in een pizzaoven" },
+      ],
+      reparsAvec: "de methode en verhoudingen om je deeg thuis na te maken.",
+      degustation: "een echte Napolitaanse Margherita, vers uit de oven.",
+      format: "eerst theorie, dan praktijk",
+    },
+    raphael: {
+      badge: "Argentijns vlees",
+      presentation: "Pitmaster, gevolgd door een van de grootste barbecuecommunity's van Frankrijk",
+      titre: "Argentijns vlees: kiezen, kruiden, garen",
+      court: "Argentijns vlees bereiden",
+      accroche:
+        "Stukken die je hier zelden ziet, minimaal kruiden en geduldig garen. Rafa leert je ze te kiezen en te bereiden: buiten mooi dichtgeschroeid, binnen mals.",
+      programme: [
+        { titre: "Stukken", texte: "de Argentijnse stukken herkennen en schoonmaken" },
+        { titre: "Kruiden", texte: "op het juiste moment zouten en een chimichurri maken" },
+        { titre: "Garen en serveren", texte: "de hitte beheersen, laten rusten, aansnijden" },
+      ],
+      reparsAvec: "de basis om Argentijns vlees thuis te bereiden.",
+      degustation: "vers aangesneden vlees met chimichurri.",
+      format: "eerst demonstratie, dan praktijk",
+    },
+  },
+};
+
+const PT: TextesMasterclasses = {
+  meta: {
+    titre: "Masterclasses · Barbecue Expo 2027",
+    description:
+      "Especiarias e rubs, pizza napolitana, carnes argentinas: doze masterclasses em três dias na Barbecue Expo, 20 lugares por sessão, degustação incluída.",
+  },
+  hero: {
+    surtitre: "Masterclasses",
+    titre: ["Cozinha com os chefs.", "Leva os segredos deles."],
+    texte:
+      "Durante os três dias do salão, três chefs abrem a sua bancada a 20 pessoas por sessão. Não ficas só a ver: praticas com eles, aprendes os seus gestos, e cada masterclass termina com a degustação do que prepararam juntos.",
+    choisir: "Escolher a minha masterclass",
+    voirProgramme: "Ver o programa",
+    dates: "12 · 13 · 14 de março de 2027 · Parc Floral de Paris",
+  },
+  chiffres: [
+    { valeur: "12", libelle: "masterclasses em 3 dias" },
+    { valeur: "20", libelle: "lugares no máximo por sessão" },
+    { valeur: "1h45", libelle: "por sessão (1h30 ao domingo)" },
+    { valeur: "100 %", libelle: "prática, degustação incluída" },
+  ],
+  liste: {
+    titre: "As masterclasses",
+    texte:
+      "Especiarias e rubs, pizza napolitana, carnes argentinas: três especialidades, três chefs. Cada um dá uma masterclass por dia, de sexta a domingo. Escolhe o teu tema e depois o teu horário: os lugares esgotam depressa.",
+  },
+  carte: {
+    reparsAvec: "Levas contigo",
+    degustation: "Na degustação",
+    deuxPoints: ": ",
+    duree: "1h45 (1h30 ao domingo)",
+    tousNiveaux: "todos os níveis",
+    parPersonne: "por pessoa",
+    reserverPlace: "Reservar o meu lugar",
+  },
+  jours: {
+    vendredi: { nom: "Sexta-feira", court: "Sex.", date: "12 de março · 9h30 – 19h" },
+    samedi: { nom: "Sábado", court: "Sáb.", date: "13 de março · 9h30 – 19h" },
+    dimanche: { nom: "Domingo", court: "Dom.", date: "14 de março · 9h30 – 18h" },
+  },
+  heures: { separateur: "h", duree: { vendredi: "1h45", samedi: "1h45", dimanche: "1h30" } },
+  programme: {
+    titre: "O programa",
+    aConfirmer: { titre: "Chef a confirmar", texte: "Chef e tema anunciados em breve · reservas brevemente" },
+  },
+  module: { titre: "Os teus lugares", securise: "Pagamento seguro", continuer: "Continuar" },
+  bonASavoir: {
+    titre: "Bom saber",
+    cartes: [
+      {
+        titre: "Uma verdadeira sessão prática",
+        texte:
+          "O chef mostra cada etapa e depois repetes na tua bancada com os conselhos dele. Material e ingredientes incluídos: vens de mãos livres. Cada sessão termina com uma degustação.",
+      },
+      {
+        titre: "Reserva e bilhete de entrada",
+        texte:
+          "A masterclass reserva-se à parte: não está incluída no bilhete de entrada do salão. Os lugares estão limitados a 20 por sessão.",
+      },
+      {
+        titre: "No dia",
+        texte:
+          "Chega ao espaço das masterclasses 10 minutos antes do início da tua sessão. Começa à hora certa: assim tens tempo para te instalares na tua bancada.",
+      },
+    ],
+    billetterie: "Bilheteira",
+  },
+  masterclasses: {
+    stephane: {
+      badge: "Defumador · Grelha · Plancha",
+      presentation: "Pitmaster e formador, no salão desde a primeira edição",
+      titre: "Especiarias e rubs: o gesto certo no momento certo",
+      court: "Especiarias e rubs: defumador, grelha, plancha",
+      accroche:
+        "A mesma mistura de especiarias pode realçar uma peça no defumador e queimar em trinta segundos numa plancha. O Stéphane dá-te as regras para temperar bem, seja qual for a cozedura.",
+      programme: [
+        { titre: "Defumador", texte: "um rub que fixa o fumo e cria a bark" },
+        { titre: "Grelha", texte: "selar sem carbonizar, e saber quando temperar" },
+        { titre: "Plancha", texte: "a moagem certa para nunca queimar as tuas especiarias" },
+      ],
+      reparsAvec: "as tuas próprias regras de rub e um resumo enviado por e-mail.",
+      degustation: "peito de pato, bavette, cachaço e acém, cada um com o seu rub.",
+      format: "prática em pares ou trios",
+    },
+    lorenzo: {
+      badge: "Pizza napolitana",
+      presentation: "Pizzaiolo, criador da Lafrenchpizza",
+      titre: "Dominar a massa de pizza napolitana, como um profissional",
+      court: "Massa de pizza napolitana",
+      accroche:
+        "Uma pizza napolitana depende quase toda da massa. O Lorenzo explica-te cada ingrediente e a fermentação, e depois fazes uma massa que vais saber repetir em casa.",
+      programme: [
+        { titre: "Ingredientes", texte: "farinha 00, água, sal, fermento e as doses certas" },
+        { titre: "Fermentação", texte: "o tempo e a temperatura que dão sabor e volume" },
+        { titre: "Moldagem e cozedura", texte: "bolear, esticar, rechear, levar ao forno de pizza" },
+      ],
+      reparsAvec: "o método e as doses para repetires a massa em casa.",
+      degustation: "uma verdadeira Margherita napolitana, acabada de sair do forno.",
+      format: "teoria e depois prática",
+    },
+    raphael: {
+      badge: "Carnes argentinas",
+      presentation: "Pitmaster, seguido por uma das maiores comunidades de barbecue de França",
+      titre: "As carnes argentinas: escolher, temperar, cozinhar",
+      court: "Cozedura de carnes argentinas",
+      accroche:
+        "Cortes pouco vistos por cá, um tempero minimalista e uma cozedura paciente. O Rafa ensina-te a escolhê-los e a cozinhá-los: bem selados por fora, suculentos por dentro.",
+      programme: [
+        { titre: "Cortes", texte: "reconhecer os cortes argentinos e limpá-los" },
+        { titre: "Tempero", texte: "salgar no momento certo e preparar um chimichurri" },
+        { titre: "Cozedura e serviço", texte: "controlar o calor, deixar repousar, fatiar" },
+      ],
+      reparsAvec: "as bases para cozinhar carnes argentinas em casa.",
+      degustation: "carnes fatiadas na hora com o seu chimichurri.",
+      format: "demonstração e depois prática",
+    },
+  },
+};
+
+const IT: TextesMasterclasses = {
+  meta: {
+    titre: "Masterclass · Barbecue Expo 2027",
+    description:
+      "Spezie e rub, pizza napoletana, carni argentine: dodici masterclass in tre giorni al Barbecue Expo, 20 posti per sessione, degustazione inclusa.",
+  },
+  hero: {
+    surtitre: "Masterclass",
+    titre: ["Cucina con gli chef.", "Porta a casa i loro segreti."],
+    texte:
+      "Nei tre giorni del salone, tre chef aprono la loro postazione a 20 persone per sessione. Non stai solo a guardare: fai pratica con loro, impari i loro gesti, e ogni masterclass si chiude con la degustazione di ciò che avete preparato insieme.",
+    choisir: "Scegli la mia masterclass",
+    voirProgramme: "Vedi il programma",
+    dates: "12 · 13 · 14 marzo 2027 · Parc Floral de Paris",
+  },
+  chiffres: [
+    { valeur: "12", libelle: "masterclass in 3 giorni" },
+    { valeur: "20", libelle: "posti al massimo per sessione" },
+    { valeur: "1h45", libelle: "per sessione (1h30 la domenica)" },
+    { valeur: "100 %", libelle: "pratica, degustazione inclusa" },
+  ],
+  liste: {
+    titre: "Le masterclass",
+    texte:
+      "Spezie e rub, pizza napoletana, carni argentine: tre specialità, tre chef. Ognuno tiene una masterclass al giorno, da venerdì a domenica. Scegli il tuo tema, poi il tuo orario: i posti vanno a ruba.",
+  },
+  carte: {
+    reparsAvec: "Porti a casa",
+    degustation: "In degustazione",
+    deuxPoints: ": ",
+    duree: "1h45 (1h30 la domenica)",
+    tousNiveaux: "tutti i livelli",
+    parPersonne: "a persona",
+    reserverPlace: "Prenota il mio posto",
+  },
+  jours: {
+    vendredi: { nom: "Venerdì", court: "Ven.", date: "12 marzo · 9:30 – 19:00" },
+    samedi: { nom: "Sabato", court: "Sab.", date: "13 marzo · 9:30 – 19:00" },
+    dimanche: { nom: "Domenica", court: "Dom.", date: "14 marzo · 9:30 – 18:00" },
+  },
+  heures: { separateur: ":", duree: { vendredi: "1h45", samedi: "1h45", dimanche: "1h30" } },
+  programme: {
+    titre: "Il programma",
+    aConfirmer: { titre: "Chef da confermare", texte: "Chef e tema annunciati a breve · prenotazioni in arrivo" },
+  },
+  module: { titre: "I tuoi posti", securise: "Pagamento sicuro", continuer: "Continua" },
+  bonASavoir: {
+    titre: "Buono a sapersi",
+    cartes: [
+      {
+        titre: "Una vera sessione pratica",
+        texte:
+          "Lo chef mostra ogni passaggio, poi lo rifai alla tua postazione con i suoi consigli. Attrezzatura e ingredienti sono forniti: vieni a mani libere. Ogni sessione si chiude con una degustazione.",
+      },
+      {
+        titre: "Prenotazione e biglietto d'ingresso",
+        texte:
+          "La masterclass si prenota a parte: non è compresa nel biglietto d'ingresso del salone. I posti sono limitati a 20 per sessione.",
+      },
+      {
+        titre: "Il giorno stesso",
+        texte:
+          "Presentati all'area masterclass 10 minuti prima dell'inizio della tua sessione. Si parte puntuali: così hai il tempo di sistemarti alla tua postazione.",
+      },
+    ],
+    billetterie: "Biglietteria",
+  },
+  masterclasses: {
+    stephane: {
+      badge: "Affumicatore · Griglia · Plancha",
+      presentation: "Pitmaster e formatore, al salone dalla prima edizione",
+      titre: "Spezie e rub: il gesto giusto al momento giusto",
+      court: "Spezie e rub: affumicatore, griglia, plancha",
+      accroche:
+        "Lo stesso mix di spezie può esaltare un taglio nell'affumicatore e bruciare in trenta secondi su una plancha. Stéphane ti dà le regole per condire nel modo giusto, qualunque sia la cottura.",
+      programme: [
+        { titre: "Affumicatore", texte: "un rub che fissa il fumo e crea la bark" },
+        { titre: "Griglia", texte: "rosolare senza carbonizzare, e sapere quando condire" },
+        { titre: "Plancha", texte: "la macinatura giusta per non bruciare mai le spezie" },
+      ],
+      reparsAvec: "le tue regole per i rub e un promemoria inviato via e-mail.",
+      degustation: "petto d'anatra, bavetta, coppa di maiale e reale di manzo, ognuno con il suo rub.",
+      format: "pratica in coppia o in tre",
+    },
+    lorenzo: {
+      badge: "Pizza napoletana",
+      presentation: "Pizzaiolo, fondatore di Lafrenchpizza",
+      titre: "L'impasto della pizza napoletana, come un professionista",
+      court: "Impasto per pizza napoletana",
+      accroche:
+        "Una pizza napoletana si gioca quasi tutta sull'impasto. Lorenzo ti spiega ogni ingrediente e la fermentazione, poi prepari un impasto che saprai rifare a casa.",
+      programme: [
+        { titre: "Ingredienti", texte: "farina 00, acqua, sale, lievito e le giuste dosi" },
+        { titre: "Fermentazione", texte: "i tempi e le temperature che danno gusto e volume" },
+        { titre: "Formatura e cottura", texte: "staglio, stesura, farcitura, cottura nel forno a pizza" },
+      ],
+      reparsAvec: "il metodo e le dosi per rifare l'impasto a casa.",
+      degustation: "una vera Margherita napoletana, appena sfornata.",
+      format: "teoria e poi pratica",
+    },
+    raphael: {
+      badge: "Carni argentine",
+      presentation: "Pitmaster, seguito da una delle più grandi community di barbecue in Francia",
+      titre: "Le carni argentine: scegliere, condire, cuocere",
+      court: "Cottura delle carni argentine",
+      accroche:
+        "Tagli che da noi si vedono poco, un condimento essenziale e una cottura paziente. Rafa ti insegna a sceglierli e a cuocerli: ben rosolati fuori, teneri dentro.",
+      programme: [
+        { titre: "Tagli", texte: "riconoscere i tagli argentini e rifilarli" },
+        { titre: "Condimento", texte: "salare al momento giusto e preparare un chimichurri" },
+        { titre: "Cottura e servizio", texte: "gestire il calore, far riposare, tagliare" },
+      ],
+      reparsAvec: "le basi per cucinare le carni argentine a casa.",
+      degustation: "carni tagliate al momento con il loro chimichurri.",
+      format: "dimostrazione e poi pratica",
+    },
+  },
+};
+
+const TEXTES: Record<string, TextesMasterclasses> = { fr: FR, en: EN, es: ES, de: DE, nl: NL, pt: PT, it: IT };
+
 export function contenu(locale: string): TextesMasterclasses {
-  return locale === "fr" ? FR : EN;
+  return TEXTES[locale] ?? EN;
 }

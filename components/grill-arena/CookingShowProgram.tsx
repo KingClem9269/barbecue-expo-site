@@ -1,33 +1,40 @@
 "use client";
 
-const UI: Record<string, { eyebrow: string; title: string }> = {
+const UI: Record<string, { eyebrow: string; title: string; cadre: string }> = {
   fr: {
-    eyebrow: "Édition 2026 — retour en images",
+    eyebrow: "Édition 2026 · retour en images",
     title: "Le programme Cooking Shows 2026.",
+    cadre: "Programme Cooking Shows · Barbecue Expo 2027",
   },
   en: {
-    eyebrow: "2026 edition — look back",
+    eyebrow: "2026 edition · look back",
     title: "2026 Cooking Shows schedule.",
+    cadre: "Cooking Shows schedule · Barbecue Expo 2027",
   },
   es: {
-    eyebrow: "Edición 2026 — retrospectiva",
+    eyebrow: "Edición 2026 · retrospectiva",
     title: "Programa Cooking Shows 2026.",
+    cadre: "Programa de Cooking Shows · Barbecue Expo 2027",
   },
   de: {
-    eyebrow: "Ausgabe 2026 — Rückblick",
+    eyebrow: "Ausgabe 2026 · Rückblick",
     title: "Cooking Shows Programm 2026.",
+    cadre: "Cooking-Shows-Programm · Barbecue Expo 2027",
   },
   nl: {
-    eyebrow: "Editie 2026 — terugblik",
+    eyebrow: "Editie 2026 · terugblik",
     title: "Cooking Shows programma 2026.",
+    cadre: "Programma Cooking Shows · Barbecue Expo 2027",
   },
   pt: {
-    eyebrow: "Edição 2026 — retrospetiva",
+    eyebrow: "Edição 2026 · retrospetiva",
     title: "Programa Cooking Shows 2026.",
+    cadre: "Programa dos Cooking Shows · Barbecue Expo 2027",
   },
   it: {
-    eyebrow: "Edizione 2026 — retrospettiva",
+    eyebrow: "Edizione 2026 · retrospettiva",
     title: "Programma Cooking Shows 2026.",
+    cadre: "Programma Cooking Shows · Barbecue Expo 2027",
   },
 };
 
@@ -55,11 +62,7 @@ export default function CookingShowProgram({ locale }: { locale: string }) {
           width="100%"
           height="1900"
           style={{ border: "none", borderRadius: "12px" }}
-          title={
-            locale === "en"
-              ? "Cooking Shows Schedule - Barbecue Expo 2027"
-              : "Programme Cooking Shows - Barbecue Expo 2027"
-          }
+          title={ui.cadre}
         />
       </div>
     </section>

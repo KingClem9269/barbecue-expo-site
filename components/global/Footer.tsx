@@ -3,6 +3,7 @@ import { GlobalConfigBlok } from "@/types/storyblok";
 import FooterNav from "../nav/FooterNav";
 import { LocaleSwitcher } from "../nav/LocaleSwitcher";
 import EcosystemLinks from "../ecosystem/EcosystemLinks";
+import { ECO_FOOTER_TITLE, ecoText } from "@/lib/ecosystem";
 import BoutonCookies from "@/components/consentement/BoutonCookies";
 
 const Footer = ({
@@ -21,7 +22,7 @@ const Footer = ({
             locale={locale}
             items={["mag", "fest", "piment", "coupe"]}
             tone="dark"
-            title={locale === "fr" ? "Notre écosystème" : "Our ecosystem"}
+            title={ecoText(ECO_FOOTER_TITLE, locale)}
           />
         </div>
         <div className="mt-8 font-lg">

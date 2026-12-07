@@ -8,7 +8,8 @@
 
 export type EcoKey = "fest" | "coupe" | "mag" | "piment";
 
-export type Bi = { fr: string; en: string };
+/** Texte du site : français et anglais obligatoires, les autres langues du site si traduites. */
+export type Bi = { fr: string; en: string } & Partial<Record<"es" | "de" | "nl" | "pt" | "it", string>>;
 
 export interface EcoSite {
   key: EcoKey;
@@ -25,8 +26,13 @@ export const ECOSYSTEM: Record<EcoKey, EcoSite> = {
     url: "https://www.barbecue-fest.com/paris/",
     enabled: true,
     blurb: {
-      fr: "Le festival barbecue grand public — street food, concerts & chefs (Paris & Normandie).",
-      en: "The public BBQ festival — street food, live music & chefs (Paris & Normandy).",
+      fr: "Le festival barbecue grand public : street food, concerts et chefs (Paris et Normandie).",
+      en: "The public BBQ festival: street food, live music and chefs (Paris and Normandy).",
+      es: "El festival de barbacoa para el gran público: street food, conciertos y chefs (París y Normandía).",
+      de: "Das Barbecue-Festival für alle: Streetfood, Konzerte und Chefs (Paris und Normandie).",
+      nl: "Het barbecuefestival voor het grote publiek: streetfood, concerten en chefs (Parijs en Normandië).",
+      pt: "O festival de barbecue para o grande público: street food, concertos e chefs (Paris e Normandia).",
+      it: "Il festival del barbecue per il grande pubblico: street food, concerti e chef (Parigi e Normandia).",
     },
   },
   coupe: {
@@ -38,6 +44,11 @@ export const ECOSYSTEM: Record<EcoKey, EcoSite> = {
     blurb: {
       fr: "La compétition nationale de barbecue : équipes, épreuves, jurys.",
       en: "The national BBQ competition: teams, challenges, judges.",
+      es: "La competición nacional de barbacoa: equipos, pruebas, jurados.",
+      de: "Der nationale Barbecue-Wettbewerb: Teams, Disziplinen, Jurys.",
+      nl: "De nationale barbecuewedstrijd: teams, proeven, jury's.",
+      pt: "A competição nacional de barbecue: equipas, provas, júris.",
+      it: "La competizione nazionale di barbecue: squadre, prove, giurie.",
     },
   },
   mag: {
@@ -46,8 +57,13 @@ export const ECOSYSTEM: Record<EcoKey, EcoSite> = {
     url: "https://www.barbecue-mag.fr",
     enabled: true,
     blurb: {
-      fr: "Le média barbecue : tests produits, recettes, interviews & tendances.",
-      en: "The BBQ magazine: product tests, recipes, interviews & trends.",
+      fr: "Le média barbecue : tests produits, recettes, interviews et tendances.",
+      en: "The BBQ magazine: product tests, recipes, interviews and trends.",
+      es: "La revista de la barbacoa: pruebas de productos, recetas, entrevistas y tendencias.",
+      de: "Das Barbecue-Magazin: Produkttests, Rezepte, Interviews und Trends.",
+      nl: "Het barbecuemagazine: producttests, recepten, interviews en trends.",
+      pt: "A revista do barbecue: testes de produtos, receitas, entrevistas e tendências.",
+      it: "La rivista del barbecue: test di prodotti, ricette, interviste e tendenze.",
     },
   },
   piment: {
@@ -58,6 +74,11 @@ export const ECOSYSTEM: Record<EcoKey, EcoSite> = {
     blurb: {
       fr: "Le championnat de sauces piquantes de l'écosystème.",
       en: "The ecosystem's hot-sauce championship.",
+      es: "El campeonato de salsas picantes del ecosistema.",
+      de: "Die Meisterschaft der scharfen Saucen in unserem Ökosystem.",
+      nl: "Het kampioenschap hete sauzen van ons ecosysteem.",
+      pt: "O campeonato de molhos picantes do ecossistema.",
+      it: "Il campionato di salse piccanti dell'ecosistema.",
     },
   },
 };
@@ -65,11 +86,27 @@ export const ECOSYSTEM: Record<EcoKey, EcoSite> = {
 export const ECO_BLOCK_TITLE: Bi = {
   fr: "Les autres rendez-vous du feu",
   en: "More fire-fuelled events",
+  es: "Más citas en torno al fuego",
+  de: "Weitere Events rund ums Feuer",
+  nl: "Meer evenementen rond het vuur",
+  pt: "Mais encontros à volta do fogo",
+  it: "Altri appuntamenti con il fuoco",
 };
 
-/** Résout une chaîne bilingue selon la locale (fallback EN hors FR). */
+/** Titre du bloc dans le pied de page. */
+export const ECO_FOOTER_TITLE: Bi = {
+  fr: "Notre écosystème",
+  en: "Our ecosystem",
+  es: "Nuestro ecosistema",
+  de: "Unser Ökosystem",
+  nl: "Ons ecosysteem",
+  pt: "O nosso ecossistema",
+  it: "Il nostro ecosistema",
+};
+
+/** Résout le texte dans la langue de la page (anglais si la langue manque). */
 export function ecoText(v: Bi, locale: string): string {
-  return locale === "fr" ? v.fr : v.en;
+  return v[locale as keyof Bi] ?? v.en;
 }
 
 /** Résout une liste de clés en sites ACTIVÉS, en conservant l'ordre. */

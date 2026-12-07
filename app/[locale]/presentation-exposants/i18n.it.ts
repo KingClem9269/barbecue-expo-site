@@ -408,7 +408,7 @@ export const IT: Record<string, string> = {
   "Publirédactionnel : 2 pages éditoriales rédigées par nos soins, en option sur n'importe quel format (+ 700 € HT).": "Publiredazionale: 2 pagine redazionali scritte da noi, opzionali su qualsiasi formato (+ 700 € IVA esclusa).",
   "En 2027, toutes les flammes mènent à Paris.": "Nel 2027, tutte le fiamme portano a Parigi.",
   "Réserver mon stand": "Prenota il mio stand",
-  "Coupe de France de Barbecue": "French Barbecue Cup",
+  "Coupe de France de Barbecue": "Coppa di Francia di Barbecue",
   "À partir de 1 500 € HT": "A partire da 1.500 € IVA esclusa",
   "Sur les portes vitrées du hall donnant sur les esplanades extérieures. Touchez les visiteurs dès leur arrivée.": "Sulle porte vetrate del padiglione che si aprono sulle aree esterne. Raggiungi i visitatori fin dal loro arrivo.",
   "Bannière 2 mois sur le site": "Banner di 2 mesi sul sito",
