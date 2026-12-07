@@ -65,10 +65,12 @@ export function HeroVideo({ blok }: { blok: HeroVideoBlok }) {
         aria-hidden="true"
       />
 
-      {/* Monogramme « B » : en haut au centre sur mobile, en bas à gauche sur
-          desktop (en haut à gauche, il passait sous la barre de navigation). */}
+      {/* Monogramme « B » : en bas à gauche à partir de 768 px (en haut à
+          gauche, il passait sous la barre de navigation). Sur téléphone, la
+          barre porte déjà le logo « BARBECUE EXPO » en haut de page : en haut
+          au centre, le monogramme le chevauchait. */}
       {blok.media?.filename && (
-        <div className="absolute top-8 left-1/2 -translate-x-1/2 z-10 md:top-auto md:bottom-10 md:left-12 md:translate-x-0">
+        <div className="hidden md:block absolute z-10 bottom-10 left-12">
           <Image
             src={blok.media.filename}
             alt={blok.media.alt || "Barbecue Expo"}

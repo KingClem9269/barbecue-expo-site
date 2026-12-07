@@ -739,3 +739,21 @@ a:focus-visible .lien-marque::after {
     opacity: 1;
   }
 }
+
+/* Logo de la barre sur téléphone (components/nav/LogoMobile.tsx) : posé sans
+   fond, il prend point par point le contraire de ce qui passe dessous — blanc
+   sur une photo ou un fond sombre, noir sur un fond clair. Le flou lisse le
+   fond pour que le logo reste d'un seul ton plutôt que de reproduire le détail
+   d'une photo. Sans backdrop-filter : logo blanc. */
+.logo-contraste {
+  background-color: #fff;
+  -webkit-mask: var(--logo-masque) left center / contain no-repeat;
+  mask: var(--logo-masque) left center / contain no-repeat;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .logo-contraste {
+    background-color: transparent;
+    -webkit-backdrop-filter: blur(10px) grayscale(1) invert(1) contrast(50);
+    backdrop-filter: blur(10px) grayscale(1) invert(1) contrast(50);
+  }
+}
