@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
+import { LOGOS_MARQUES } from "@/lib/logos-marques";
 
 /* ------------------------------------------------------------------ */
 /*  Counter hook                                                       */
@@ -96,25 +97,7 @@ const MEDIA_LOGOS = [
 /* ------------------------------------------------------------------ */
 /*  Partner brand logos                                                */
 /* ------------------------------------------------------------------ */
-const BRAND_LOGOS = [
-  "7a5907deca_napoleoin.png",
-  "0710c00822_campingaz.png",
-  "c03ec5ca0a_charbroil.png",
-  "8dbe912df5_logo-weber-svg-1.png",
-  "25eb4257c0_pitboss.png",
-  "9ffc7e2043_kamado-joe.png",
-  "d37c7b4e80_grillobois.png",
-  "efa4b26c2c_barbecook.png",
-  "fd46ad7c34_monolith.png",
-  "ce441e7ae5_masterbuilt.png",
-  "0ee44fae1e_traeger.png",
-  "46a68bad93_ofyr2.png",
-  "7a1e7585f5_oklahoma-joe-s.png",
-  "0404b28de9_char-griller.png",
-  "78c2396828_le-marquier.png",
-  "c6aae8d21e_bastard.png",
-  "406e7d7fe6_eno.png",
-];
+const BRAND_LOGOS = LOGOS_MARQUES;
 
 /* ------------------------------------------------------------------ */
 /*  Icon helper                                                        */
