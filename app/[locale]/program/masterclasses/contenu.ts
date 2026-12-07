@@ -111,6 +111,8 @@ export type TextesMasterclasses = {
     tousNiveaux: string;
     parPersonne: string;
     reserverPlace: string;
+    /** devant les créneaux du chef, sur sa carte */
+    sessions: string;
   };
   jours: Record<IdJour, { nom: string; court: string; date: string }>;
   /** Heures du programme : séparateur (10h00, 10:00, 10.00) et durée d'une session selon le jour. */
@@ -156,6 +158,7 @@ const FR: TextesMasterclasses = {
     tousNiveaux: "tous niveaux",
     parPersonne: "par personne",
     reserverPlace: "Réserver ma place",
+    sessions: "Sessions",
   },
   jours: {
     vendredi: { nom: "Vendredi", court: "Ven.", date: "12 mars · 9h30 – 19h" },
@@ -276,6 +279,7 @@ const EN: TextesMasterclasses = {
     tousNiveaux: "all levels",
     parPersonne: "per person",
     reserverPlace: "Book my seat",
+    sessions: "Sessions",
   },
   jours: {
     vendredi: { nom: "Friday", court: "Fri.", date: "12 March · 9:30am – 7pm" },
@@ -396,6 +400,7 @@ const ES: TextesMasterclasses = {
     tousNiveaux: "todos los niveles",
     parPersonne: "por persona",
     reserverPlace: "Reservar mi plaza",
+    sessions: "Sesiones",
   },
   jours: {
     vendredi: { nom: "Viernes", court: "Vie.", date: "12 de marzo · 9:30 – 19:00" },
@@ -516,6 +521,7 @@ const DE: TextesMasterclasses = {
     tousNiveaux: "alle Niveaus",
     parPersonne: "pro Person",
     reserverPlace: "Meinen Platz buchen",
+    sessions: "Termine",
   },
   jours: {
     vendredi: { nom: "Freitag", court: "Fr.", date: "12. März · 9:30 – 19:00 Uhr" },
@@ -636,6 +642,7 @@ const NL: TextesMasterclasses = {
     tousNiveaux: "alle niveaus",
     parPersonne: "per persoon",
     reserverPlace: "Mijn plaats reserveren",
+    sessions: "Sessies",
   },
   jours: {
     vendredi: { nom: "Vrijdag", court: "vr", date: "12 maart · 9.30 – 19.00 uur" },
@@ -759,6 +766,7 @@ const PT: TextesMasterclasses = {
     tousNiveaux: "todos os níveis",
     parPersonne: "por pessoa",
     reserverPlace: "Reservar o meu lugar",
+    sessions: "Sessões",
   },
   jours: {
     vendredi: { nom: "Sexta-feira", court: "Sex.", date: "12 de março · 9h30 – 19h" },
@@ -879,6 +887,7 @@ const IT: TextesMasterclasses = {
     tousNiveaux: "tutti i livelli",
     parPersonne: "a persona",
     reserverPlace: "Prenota il mio posto",
+    sessions: "Sessioni",
   },
   jours: {
     vendredi: { nom: "Venerdì", court: "Ven.", date: "12 marzo · 9:30 – 19:00" },

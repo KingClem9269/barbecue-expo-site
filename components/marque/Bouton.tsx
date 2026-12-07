@@ -16,8 +16,12 @@ const VARIANTES: Record<VarianteBouton, string> = {
   "contour-clair": "border-2 border-papier/70 text-papier hover:bg-papier hover:text-charbon",
 };
 
+/**
+ * SansPlomb-98 pose ses capitales 0,13 em trop bas dans sa ligne (métriques
+ * 1080/120, capitales de 700) : plus de marge en bas qu'en haut les recentre.
+ */
 const BASE =
-  "inline-flex items-center justify-center gap-2 font-affiche uppercase leading-none tracking-[0.02em] text-lg md:text-xl px-5 pt-3 pb-2.5 transition-colors duration-(--duree-ui) ease-sortie active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-jaune focus-visible:ring-offset-2";
+  "inline-flex items-center justify-center gap-2 font-affiche uppercase leading-none tracking-[0.02em] text-lg md:text-xl px-5 pt-2 pb-3.5 transition-colors duration-(--duree-ui) ease-sortie active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-jaune focus-visible:ring-offset-2";
 
 export default function Bouton({
   children,

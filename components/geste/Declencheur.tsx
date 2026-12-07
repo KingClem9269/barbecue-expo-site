@@ -107,7 +107,7 @@ export function Rejouer({
       <button
         type="button"
         onClick={() => setN((v) => v + 1)}
-        className="mt-4 bg-jaune text-charbon font-affiche uppercase text-lg px-4 pt-2 pb-1.5 hover:bg-gold-300 transition-colors duration-(--duree-ui) focus:outline-none focus-visible:ring-2 focus-visible:ring-charbon focus-visible:ring-offset-2"
+        className="mt-4 bg-jaune text-charbon font-affiche uppercase text-lg px-4 pt-1 pb-2.5 hover:bg-gold-300 transition-colors duration-(--duree-ui) focus:outline-none focus-visible:ring-2 focus-visible:ring-charbon focus-visible:ring-offset-2"
       >
         {libelle}
       </button>

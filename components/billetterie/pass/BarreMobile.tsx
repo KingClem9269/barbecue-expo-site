@@ -59,9 +59,10 @@ export default function BarreMobile({
           e.preventDefault();
           alignerCadreModule(true, true);
         }}
-        className="flex items-center justify-between gap-3 bg-jaune text-charbon px-5 pt-3.5 pb-3 font-affiche uppercase text-2xl leading-none"
+        className="flex items-center justify-between gap-3 bg-jaune text-charbon px-5 py-2.5 font-affiche uppercase text-2xl leading-none"
       >
-        <span>{libelle}</span>
+        {/* SansPlomb pose ses capitales 0,13 em trop bas : la marge du bas les recentre face au prix. */}
+        <span className="pb-[0.26em]">{libelle}</span>
         <span className="flex items-center gap-2">
           {detail && <span className="font-sans normal-case text-sm font-semibold">{detail}</span>}
           <Fleche className="h-5 w-5" strokeWidth={2.5} />

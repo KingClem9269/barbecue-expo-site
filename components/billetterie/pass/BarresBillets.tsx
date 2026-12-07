@@ -102,7 +102,7 @@ function BarrePanier({ panier, libelle, continuer }: { panier: EtatPanier; libel
           type="button"
           onClick={agir}
           disabled={panier.disabled}
-          className="shrink-0 bg-jaune text-charbon px-5 pt-3.5 pb-3 font-affiche uppercase text-xl leading-none transition-opacity disabled:opacity-50"
+          className="shrink-0 bg-jaune text-charbon px-5 pt-2.5 pb-4 font-affiche uppercase text-xl leading-none transition-opacity disabled:opacity-50"
         >
           {panier.label || continuer}
         </button>

@@ -25,7 +25,7 @@ export default function Etiquette({
   return (
     <span
       className={cn(
-        "inline-block font-affiche uppercase leading-none tracking-[0.02em] text-base md:text-lg px-2.5 pt-1.5 pb-1",
+        "inline-block font-affiche uppercase leading-none tracking-[0.02em] text-base md:text-lg px-2.5 pt-[0.15em] pb-[0.41em]",
         TONS[ton],
         className,
       )}

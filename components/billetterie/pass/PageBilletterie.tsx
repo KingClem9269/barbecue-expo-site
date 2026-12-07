@@ -101,8 +101,8 @@ export default function PageBilletterie({ locale, initial }: { locale: string; i
                   <span className="text-sm md:text-base text-charbon/80">{t.ui.jusquau(finPalier)}</span>
                 </>
               )}
-              <Bouton href="#film-officiel" className="text-base md:text-lg px-3.5 pt-2 pb-1.5">
-                <Play className="h-4 w-4 -translate-y-px" fill="currentColor" strokeWidth={0} />
+              <Bouton href="#film-officiel" className="text-base md:text-lg px-3.5 pt-1 pb-2.5">
+                <Play className="h-4 w-4 translate-y-[3px]" fill="currentColor" strokeWidth={0} />
                 {s.ui.voirVideo}
               </Bouton>
             </div>

@@ -6,13 +6,17 @@ import { Link } from "@/i18n/navigation";
 import { MODULE_BILLETTERIE } from "@/lib/module-billetterie";
 import { buildMetadata } from "@/lib/seo";
 import ProgrammeJours from "./ProgrammeJours";
+import { cn } from "@/lib/utils";
 import {
   CHEFS,
   LIEN_DIFFUSION,
   ORDRE_CHEFS,
+  ORDRE_JOURS,
   PRIX_SESSION,
+  PROGRAMME,
   contenu,
   lienReservation,
+  type IdChef,
 } from "./contenu";
 
 /**
@@ -35,6 +39,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const SURTITRE = "text-xs font-bold uppercase tracking-[0.14em] text-gold-700";
+
+/** Sessions d'un chef sur les trois jours, dans l'ordre (« Ven. 10h00 », …), complètes comprises. */
+function sessionsDuChef(chef: IdChef) {
+  return ORDRE_JOURS.flatMap((jour) =>
+    PROGRAMME[jour].filter((s) => s.chef === chef).map((s) => ({ jour, heure: s.heure, complet: !!s.complet })),
+  );
+}
 
 export default async function MasterclassesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -71,13 +82,13 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
               href="#masterclasses"
-              className="inline-flex items-center justify-center bg-jaune px-5 pt-3 pb-2.5 font-affiche text-lg md:text-xl uppercase leading-none text-charbon transition-colors hover:bg-gold-300"
+              className="inline-flex items-center justify-center bg-jaune px-5 pt-2 pb-3.5 font-affiche text-lg md:text-xl uppercase leading-none text-charbon transition-colors hover:bg-gold-300"
             >
               {t.hero.choisir}
             </a>
             <a
               href="#programme"
-              className="inline-flex items-center justify-center border-2 border-papier/70 px-5 pt-3 pb-2.5 font-affiche text-lg md:text-xl uppercase leading-none text-papier transition-colors hover:bg-papier hover:text-charbon"
+              className="inline-flex items-center justify-center border-2 border-papier/70 px-5 pt-2 pb-3.5 font-affiche text-lg md:text-xl uppercase leading-none text-papier transition-colors hover:bg-papier hover:text-charbon"
             >
               {t.hero.voirProgramme}
             </a>
@@ -179,6 +190,30 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
                   </p>
                 </div>
 
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="mr-1 text-sm font-semibold">{t.carte.sessions}</span>
+                  {sessionsDuChef(id).map((s) => {
+                    const creneau = `${t.jours[s.jour].court} ${s.heure.replace("h", t.heures.separateur)}`;
+                    return (
+                      <span
+                        key={`${s.jour}-${s.heure}`}
+                        className={cn(
+                          "rounded-full border px-3 py-1 text-xs font-semibold tabular-nums",
+                          s.complet ? "border-braise/30 text-braise" : "border-charbon/15",
+                        )}
+                      >
+                        {s.complet ? (
+                          <>
+                            <s>{creneau}</s> · {t.programme.complet}
+                          </>
+                        ) : (
+                          creneau
+                        )}
+                      </span>
+                    );
+                  })}
+                </div>
+
                 <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-charbon/10 pt-4 text-sm text-fumee">
                   <span className="text-lg font-bold text-charbon">{prix}</span>
                   <span>{t.carte.parPersonne}</span>
@@ -201,7 +236,7 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
           ) : (
             <a
               href={lienReservation(locale)}
-              className="flex items-center justify-center bg-charbon px-5 pt-3 pb-2.5 font-affiche text-xl uppercase leading-none text-papier lg:sticky lg:top-[100px]"
+              className="flex items-center justify-center bg-charbon px-5 pt-2 pb-3.5 font-affiche text-xl uppercase leading-none text-papier lg:sticky lg:top-[100px]"
             >
               {t.carte.reserverPlace}
             </a>
