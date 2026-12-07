@@ -30,7 +30,6 @@ export const CHEFS_PRO = [
   "dj-bbq",
   "genevieve-taylor",
   "stefanos-koukas",
-  "the-barbecue-dude",
   "eric-gephart",
 ];
 
