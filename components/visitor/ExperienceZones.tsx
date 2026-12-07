@@ -51,7 +51,7 @@ const UI: Record<
       },
       {
         title: "Masterclasses",
-        body: "12 sessions limitées à 20 places. Immersion intime avec un pitmaster. Il faut s'inscrire tôt.",
+        body: "11 sessions limitées à 20 places. Immersion intime avec un pitmaster. Il faut s'inscrire tôt.",
       },
       {
         title: "Street Food",
@@ -79,7 +79,7 @@ const UI: Record<
       },
       {
         title: "Masterclasses",
-        body: "12 sessions limited to 20 seats each. Intimate immersion with a pitmaster. Book early.",
+        body: "11 sessions limited to 20 seats each. Intimate immersion with a pitmaster. Book early.",
       },
       {
         title: "Street Food",
@@ -99,7 +99,7 @@ const UI: Record<
     zones: [
       { title: "Grill Arena", body: "Pitmasters internacionales se enfrentan en battles en directo. Un campeón cada noche." },
       { title: "Zona Expositores", body: `${CHIFFRES.marques2027} marcas internacionales. Pruebe el material en condiciones reales. Compra directa posible.` },
-      { title: "Masterclasses", body: "12 sesiones de 20 plazas. Inmersión íntima con un pitmaster. Reserve temprano." },
+      { title: "Masterclasses", body: "11 sesiones de 20 plazas. Inmersión íntima con un pitmaster. Reserve temprano." },
       { title: "Street Food", body: "16 puestos de comida callejera seleccionados. Lo mejor del BBQ street food en un solo lugar." },
       { title: "BBQ Autoservicio", body: "Encienda su propio fuego. Puestos de cocción de libre acceso para asar sus productos y probar el material in situ." },
     ],
@@ -112,7 +112,7 @@ const UI: Record<
     zones: [
       { title: "Grill Arena", body: "Internationale Pitmaster treten in Live-Battles gegeneinander an. Jeden Abend ein Champion." },
       { title: "Aussteller-Zone", body: `${CHIFFRES.marques2027} internationale Marken. Testen Sie die Ausrüstung unter realen Bedingungen.` },
-      { title: "Masterclasses", body: "12 Sessions mit je 20 Plätzen. Intime Immersion mit einem Pitmaster. Früh buchen." },
+      { title: "Masterclasses", body: "11 Sessions mit je 20 Plätzen. Intime Immersion mit einem Pitmaster. Früh buchen." },
       { title: "Street Food", body: "16 ausgewählte Street-Food-Stände. Das beste BBQ-Street-Food in Paris, an einem Ort." },
       { title: "Self-Service-BBQ", body: "Entfachen Sie Ihr eigenes Feuer. Frei zugängliche Grillstationen, um Ihre Produkte zu grillen und die Ausrüstung vor Ort zu testen." },
     ],
@@ -125,7 +125,7 @@ const UI: Record<
     zones: [
       { title: "Grill Arena", body: "Internationale pitmasters strijden live tegen elkaar. Elke avond een kampioen." },
       { title: "Exposantenzone", body: `${CHIFFRES.marques2027} internationale merken. Test het materiaal onder echte omstandigheden. Directe aankoop mogelijk.` },
-      { title: "Masterclasses", body: "12 sessies met 20 plaatsen. Intieme onderdompeling met een pitmaster. Boek vroeg." },
+      { title: "Masterclasses", body: "11 sessies met 20 plaatsen. Intieme onderdompeling met een pitmaster. Boek vroeg." },
       { title: "Street Food", body: "16 geselecteerde street food-kraampjes. De beste BBQ-street-food van Parijs op één plek." },
       { title: "Zelfbedienings-BBQ", body: "Steek je eigen vuur aan. Vrij toegankelijke kookposten om je producten te grillen en het materiaal ter plaatse te testen." },
     ],
@@ -138,7 +138,7 @@ const UI: Record<
     zones: [
       { title: "Grill Arena", body: "Pitmasters internacionais enfrentam-se em battles em direto. Um campeão cada noite." },
       { title: "Zona Expositores", body: `${CHIFFRES.marques2027} marcas internacionais. Teste o material em condições reais. Compra direta possível.` },
-      { title: "Masterclasses", body: "12 sessões com 20 lugares cada. Imersão íntima com um pitmaster. Reserve cedo." },
+      { title: "Masterclasses", body: "11 sessões com 20 lugares cada. Imersão íntima com um pitmaster. Reserve cedo." },
       { title: "Street Food", body: "16 bancas selecionadas. A melhor street food BBQ de Paris num só lugar." },
       { title: "BBQ Self-Service", body: "Acenda o seu próprio fogo. Postos de cozedura de livre acesso para grelhar os seus produtos e testar o material no local." },
     ],
@@ -151,7 +151,7 @@ const UI: Record<
     zones: [
       { title: "Grill Arena", body: "Pitmaster internazionali si sfidano in battle dal vivo. Un campione ogni sera." },
       { title: "Zona Espositori", body: `${CHIFFRES.marques2027} marchi internazionali. Testate il materiale in condizioni reali. Acquisto diretto possibile.` },
-      { title: "Masterclasses", body: "12 sessioni da 20 posti. Immersione intima con un pitmaster. Prenotate presto." },
+      { title: "Masterclasses", body: "11 sessioni da 20 posti. Immersione intima con un pitmaster. Prenotate presto." },
       { title: "Street Food", body: "16 bancarelle selezionate. Il meglio del BBQ street food di Parigi in un solo posto." },
       { title: "BBQ Self-Service", body: "Accendi il tuo fuoco. Postazioni di cottura ad accesso libero per grigliare i tuoi prodotti e provare l'attrezzatura sul posto." },
     ],
