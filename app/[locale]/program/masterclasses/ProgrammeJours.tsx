@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { A_CONFIRMER, CHEFS, ORDRE_JOURS, PROGRAMME, type IdChef, type IdJour, type TextesMasterclasses } from "./contenu";
 
 /** Sessions d'un jour dans l'ordre de la journée, avec le créneau « chef à confirmer ». */
-function sessionsDuJour(jour: IdJour): { heure: string; chef: IdChef | null }[] {
+function sessionsDuJour(jour: IdJour): { heure: string; chef: IdChef | null; complet?: boolean }[] {
   const cle = (h: string) => h.padStart(5, "0");
   return [...PROGRAMME[jour], { heure: A_CONFIRMER[jour], chef: null }].sort((a, b) => cle(a.heure).localeCompare(cle(b.heure)));
 }
@@ -71,6 +71,11 @@ export default function ProgrammeJours({ t }: { t: TextesMasterclasses }) {
                   </>
                 )}
               </div>
+              {s.complet && (
+                <span className="shrink-0 bg-braise px-2.5 py-1.5 text-xs font-semibold uppercase leading-none tracking-[0.12em] text-white">
+                  {t.programme.complet}
+                </span>
+              )}
             </li>
           );
         })}

@@ -45,9 +45,10 @@ export const CHEFS: Record<IdChef, { nom: string; compte: string; photo: string;
 export const ORDRE_CHEFS: readonly IdChef[] = ["stephane", "lorenzo", "raphael"];
 
 /** Horaires des sessions, par jour, dans l'ordre de la journée. */
-export const PROGRAMME: Record<IdJour, readonly { heure: string; chef: IdChef }[]> = {
+/** `complet` : session complète dans Bunny Hunter (à tenir à jour à la main avec la billetterie). */
+export const PROGRAMME: Record<IdJour, readonly { heure: string; chef: IdChef; complet?: boolean }[]> = {
   vendredi: [
-    { heure: "10h00", chef: "stephane" },
+    { heure: "10h00", chef: "stephane", complet: true },
     { heure: "12h15", chef: "lorenzo" },
     { heure: "14h30", chef: "raphael" },
   ],
@@ -114,7 +115,7 @@ export type TextesMasterclasses = {
   jours: Record<IdJour, { nom: string; court: string; date: string }>;
   /** Heures du programme : séparateur (10h00, 10:00, 10.00) et durée d'une session selon le jour. */
   heures: { separateur: string; duree: Record<IdJour, string> };
-  programme: { titre: string; aConfirmer: { titre: string; texte: string } };
+  programme: { titre: string; complet: string; aConfirmer: { titre: string; texte: string } };
   /** Module de vente : bandeau du cadre et bouton de la barre panier (mobile). */
   module: { titre: string; securise: string; continuer: string };
   bonASavoir: { titre: string; cartes: { titre: string; texte: string }[]; billetterie: string };
@@ -164,6 +165,7 @@ const FR: TextesMasterclasses = {
   heures: { separateur: "h", duree: { vendredi: "1h45", samedi: "1h45", dimanche: "1h30" } },
   programme: {
     titre: "Le programme",
+    complet: "Complet",
     aConfirmer: { titre: "Chef à confirmer", texte: "Chef et sujet annoncés prochainement · réservation bientôt ouverte" },
   },
   module: { titre: "Vos places", securise: "Paiement sécurisé", continuer: "Continuer" },
@@ -283,6 +285,7 @@ const EN: TextesMasterclasses = {
   heures: { separateur: ":", duree: { vendredi: "1h45", samedi: "1h45", dimanche: "1h30" } },
   programme: {
     titre: "The schedule",
+    complet: "Sold out",
     aConfirmer: { titre: "Chef to be confirmed", texte: "Chef and topic announced soon · booking opens later" },
   },
   module: { titre: "Your seats", securise: "Secure payment", continuer: "Continue" },
@@ -402,6 +405,7 @@ const ES: TextesMasterclasses = {
   heures: { separateur: ":", duree: { vendredi: "1 h 45", samedi: "1 h 45", dimanche: "1 h 30" } },
   programme: {
     titre: "El programa",
+    complet: "Completo",
     aConfirmer: { titre: "Chef por confirmar", texte: "Chef y tema se anunciarán pronto · reservas próximamente" },
   },
   module: { titre: "Tus plazas", securise: "Pago seguro", continuer: "Continuar" },
@@ -521,6 +525,7 @@ const DE: TextesMasterclasses = {
   heures: { separateur: ":", duree: { vendredi: "1:45 Std.", samedi: "1:45 Std.", dimanche: "1:30 Std." } },
   programme: {
     titre: "Das Programm",
+    complet: "Ausgebucht",
     aConfirmer: { titre: "Chef folgt", texte: "Chef und Thema werden bald bekannt gegeben · Buchung bald möglich" },
   },
   module: { titre: "Deine Plätze", securise: "Sichere Zahlung", continuer: "Weiter" },
@@ -640,6 +645,7 @@ const NL: TextesMasterclasses = {
   heures: { separateur: ".", duree: { vendredi: "1u45", samedi: "1u45", dimanche: "1u30" } },
   programme: {
     titre: "Het programma",
+    complet: "Volgeboekt",
     aConfirmer: {
       titre: "Chef nog te bevestigen",
       texte: "Chef en onderwerp worden binnenkort bekendgemaakt · reserveren binnenkort mogelijk",
@@ -762,6 +768,7 @@ const PT: TextesMasterclasses = {
   heures: { separateur: "h", duree: { vendredi: "1h45", samedi: "1h45", dimanche: "1h30" } },
   programme: {
     titre: "O programa",
+    complet: "Esgotado",
     aConfirmer: { titre: "Chef a confirmar", texte: "Chef e tema anunciados em breve · reservas brevemente" },
   },
   module: { titre: "Os teus lugares", securise: "Pagamento seguro", continuer: "Continuar" },
@@ -881,6 +888,7 @@ const IT: TextesMasterclasses = {
   heures: { separateur: ":", duree: { vendredi: "1h45", samedi: "1h45", dimanche: "1h30" } },
   programme: {
     titre: "Il programma",
+    complet: "Esaurito",
     aConfirmer: { titre: "Chef da confermare", texte: "Chef e tema annunciati a breve · prenotazioni in arrivo" },
   },
   module: { titre: "I tuoi posti", securise: "Pagamento sicuro", continuer: "Continua" },
