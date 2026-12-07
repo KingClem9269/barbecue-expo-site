@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { CHEFS, ORDRE_JOURS, PROGRAMME, type IdJour, type TextesMasterclasses } from "./contenu";
+import { A_CONFIRMER, CHEFS, ORDRE_JOURS, PROGRAMME, type IdChef, type IdJour, type TextesMasterclasses } from "./contenu";
+
+/** Sessions d'un jour dans l'ordre de la journée, avec le créneau « chef à confirmer ». */
+function sessionsDuJour(jour: IdJour): { heure: string; chef: IdChef | null }[] {
+  const cle = (h: string) => h.padStart(5, "0");
+  return [...PROGRAMME[jour], { heure: A_CONFIRMER[jour], chef: null }].sort((a, b) => cle(a.heure).localeCompare(cle(b.heure)));
+}
 
 /**
  * « Le programme » : un onglet par jour, les sessions de la journée dessous.
@@ -39,9 +45,9 @@ export default function ProgrammeJours({ t }: { t: TextesMasterclasses }) {
       </div>
 
       <ul id={`jour-${jour}`} role="tabpanel" aria-labelledby={`onglet-${jour}`} className="flex flex-col gap-3">
-        {PROGRAMME[jour].map((s) => {
-          const m = t.masterclasses[s.chef];
-          const chef = CHEFS[s.chef];
+        {sessionsDuJour(jour).map((s) => {
+          const m = s.chef ? t.masterclasses[s.chef] : null;
+          const chef = s.chef ? CHEFS[s.chef] : null;
           return (
             <li
               key={`${jour}-${s.heure}`}
@@ -51,10 +57,19 @@ export default function ProgrammeJours({ t }: { t: TextesMasterclasses }) {
                 {s.heure} · 1h45
               </p>
               <div className="min-w-0 flex-1">
-                <p className="font-semibold leading-snug">{m.court}</p>
-                <p className="text-sm text-fumee">
-                  {chef.nom} — {chef.compte}
-                </p>
+                {m && chef ? (
+                  <>
+                    <p className="font-semibold leading-snug">{m.court}</p>
+                    <p className="text-sm text-fumee">
+                      {chef.nom} — {chef.compte}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="font-semibold leading-snug text-charbon/70">{t.programme.aConfirmer.titre}</p>
+                    <p className="text-sm text-fumee">{t.programme.aConfirmer.texte}</p>
+                  </>
+                )}
               </div>
             </li>
           );

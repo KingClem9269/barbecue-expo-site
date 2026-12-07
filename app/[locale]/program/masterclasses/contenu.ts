@@ -63,6 +63,16 @@ export const PROGRAMME: Record<IdJour, readonly { heure: string; chef: IdChef }[
   ],
 };
 
+/**
+ * Quatrième session de chaque jour (12 en tout) : chef et sujet annoncés plus
+ * tard, créneau « Chef à confirmer » de Bunny Hunter, pas encore en vente.
+ */
+export const A_CONFIRMER: Record<IdJour, string> = {
+  vendredi: "16h45",
+  samedi: "10h00",
+  dimanche: "12h00",
+};
+
 export const ORDRE_JOURS: readonly IdJour[] = ["vendredi", "samedi", "dimanche"];
 
 type Masterclass = {
@@ -103,7 +113,7 @@ export type TextesMasterclasses = {
     reserverPlace: string;
   };
   jours: Record<IdJour, { nom: string; court: string; date: string }>;
-  programme: { titre: string };
+  programme: { titre: string; aConfirmer: { titre: string; texte: string } };
   /** Module de vente : bandeau du cadre et bouton de la barre panier (mobile). */
   module: { titre: string; securise: string; continuer: string };
   bonASavoir: { titre: string; cartes: { titre: string; texte: string }[]; billetterie: string };
@@ -114,7 +124,7 @@ const FR: TextesMasterclasses = {
   meta: {
     titre: "Masterclasses — Barbecue Expo 2027",
     description:
-      "Épices et rubs, pizza napolitaine, viandes argentines : trois chefs, trois masterclasses par jour au Barbecue Expo, 20 places par session, dégustation incluse.",
+      "Épices et rubs, pizza napolitaine, viandes argentines : douze masterclasses sur trois jours au Barbecue Expo, 20 places par session, dégustation incluse.",
   },
   hero: {
     surtitre: "Masterclasses",
@@ -126,7 +136,7 @@ const FR: TextesMasterclasses = {
     dates: "12 · 13 · 14 mars 2027 — Parc Floral de Paris",
   },
   chiffres: [
-    { valeur: "11", libelle: "masterclasses sur 3 jours" },
+    { valeur: "12", libelle: "masterclasses sur 3 jours" },
     { valeur: "20", libelle: "places maximum par session" },
     { valeur: "1h45", libelle: "de masterclass par session" },
     { valeur: "100 %", libelle: "pratique, dégustation incluse" },
@@ -153,7 +163,10 @@ const FR: TextesMasterclasses = {
     samedi: { nom: "Samedi", court: "Sam.", date: "13 mars · 9h30 – 19h" },
     dimanche: { nom: "Dimanche", court: "Dim.", date: "14 mars · 9h30 – 18h" },
   },
-  programme: { titre: "Le programme" },
+  programme: {
+    titre: "Le programme",
+    aConfirmer: { titre: "Chef à confirmer", texte: "Chef et sujet annoncés prochainement · réservation bientôt ouverte" },
+  },
   module: { titre: "Vos places", securise: "Paiement sécurisé", continuer: "Continuer" },
   bonASavoir: {
     titre: "Bon à savoir",
@@ -264,7 +277,7 @@ const EN: TextesMasterclasses = {
   meta: {
     titre: "Masterclasses — Barbecue Expo 2027",
     description:
-      "Spices and rubs, Neapolitan pizza, Argentine meats: three chefs, three masterclasses a day at Barbecue Expo, 20 seats per session, tasting included.",
+      "Spices and rubs, Neapolitan pizza, Argentine meats: twelve masterclasses over three days at Barbecue Expo, 20 seats per session, tasting included.",
   },
   hero: {
     surtitre: "Masterclasses",
@@ -276,7 +289,7 @@ const EN: TextesMasterclasses = {
     dates: "12 · 13 · 14 March 2027 — Parc Floral de Paris",
   },
   chiffres: [
-    { valeur: "11", libelle: "masterclasses over 3 days" },
+    { valeur: "12", libelle: "masterclasses over 3 days" },
     { valeur: "20", libelle: "seats max per session" },
     { valeur: "1h45", libelle: "per masterclass session" },
     { valeur: "100%", libelle: "hands-on, tasting included" },
@@ -303,7 +316,10 @@ const EN: TextesMasterclasses = {
     samedi: { nom: "Saturday", court: "Sat.", date: "13 March · 9:30am – 7pm" },
     dimanche: { nom: "Sunday", court: "Sun.", date: "14 March · 9:30am – 6pm" },
   },
-  programme: { titre: "The schedule" },
+  programme: {
+    titre: "The schedule",
+    aConfirmer: { titre: "Chef to be confirmed", texte: "Chef and topic announced soon · booking opens later" },
+  },
   module: { titre: "Your seats", securise: "Secure payment", continuer: "Continue" },
   bonASavoir: {
     titre: "Good to know",
