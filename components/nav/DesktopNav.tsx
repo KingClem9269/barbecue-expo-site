@@ -139,8 +139,8 @@ export function DesktopNav({
           </div>
         </div>
       </nav>
-      {/* Billetterie : on y est déjà ; les pages de pass ont leur bouton « Prendre mes billets ». */}
-      {!/^\/billetterie(\/(individuel|groupes|food))?$/.test(pathname ?? "") && (
+      {/* Billetterie : on y est déjà ; les pages de pass et Masterclasses ont leur bouton vers le module de vente. */}
+      {!/^\/(billetterie(\/(individuel|groupes|food))?|program\/masterclasses)$/.test(pathname ?? "") && (
       <MobileTicketButton
         tickets={tickets}
         tickets_slug={tickets_slug}

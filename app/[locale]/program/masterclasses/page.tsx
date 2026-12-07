@@ -1,12 +1,14 @@
 import Image from "next/image";
+import BarresBillets from "@/components/billetterie/pass/BarresBillets";
+import ModuleBunnyHunter from "@/components/billetterie/pass/ModuleBunnyHunter";
 import Etiquette from "@/components/marque/Etiquette";
 import { Link } from "@/i18n/navigation";
+import { MODULE_BILLETTERIE } from "@/lib/module-billetterie";
 import { buildMetadata } from "@/lib/seo";
-import { cn } from "@/lib/utils";
-import BoutonReserver from "./BoutonReserver";
 import ProgrammeJours from "./ProgrammeJours";
 import {
   CHEFS,
+  LIEN_DIFFUSION,
   ORDRE_CHEFS,
   ORDRE_JOURS,
   PRIX_SESSION,
@@ -19,8 +21,12 @@ import {
 /**
  * Page Masterclasses (maquette de décembre 2026, sans ses parties masquées) :
  * hero, chiffres, les trois masterclasses en cartes, le programme par jour et
- * « Bon à savoir ». Réservation : module Bunny Hunter « Masterclass » (contenu.ts).
+ * « Bon à savoir ». Réservation : le module de vente de /billetterie, limité au
+ * lien de diffusion « Masterclass » (contenu.ts), à droite sur ordinateur.
  */
+
+/** Module de la billetterie grand public, limité au lien « Masterclass ». */
+const MODULE = MODULE_BILLETTERIE ? { ...MODULE_BILLETTERIE, lien: LIEN_DIFFUSION } : null;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -43,7 +49,6 @@ const SURTITRE = "text-xs font-bold uppercase tracking-[0.14em] text-gold-700";
 export default async function MasterclassesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = contenu(locale);
-  const lien = lienReservation(locale);
   const prix = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(
     PRIX_SESSION,
   );
@@ -103,35 +108,34 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
         </ul>
       </section>
 
-      {/* ───────── Les masterclasses ───────── */}
-      <section id="masterclasses" className="scroll-mt-24 px-4 py-16 sm:px-6 md:px-12 md:py-24">
-        <div className="mx-auto flex max-w-6xl flex-col gap-10 md:gap-14">
-          <header className="mx-auto flex max-w-2xl flex-col gap-4 text-center">
-            <h2 className="font-affiche font-normal uppercase text-4xl md:text-6xl leading-[0.9]">{t.liste.titre}</h2>
+      {/*
+        Masterclasses, programme et « Bon à savoir » à gauche, module de vente
+        collant à droite (comme /billetterie). Mobile : le module vient après
+        les cartes, et la barre collée en bas de l'écran y mène.
+      */}
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-14 gap-y-12 px-4 py-16 sm:px-6 md:px-12 md:py-24 lg:grid-cols-[minmax(0,1fr)_27rem]">
+        <section id="masterclasses" className="flex min-w-0 scroll-mt-24 flex-col gap-8 lg:col-start-1">
+          <header className="flex max-w-2xl flex-col gap-4">
+            <h2 className="font-affiche font-normal uppercase text-4xl md:text-5xl leading-[0.9]">{t.liste.titre}</h2>
             <p className="text-base md:text-lg leading-relaxed text-charbon/80">{t.liste.texte}</p>
           </header>
 
-          {ORDRE_CHEFS.map((id, i) => {
+          {ORDRE_CHEFS.map((id) => {
             const m = t.masterclasses[id];
             const chef = CHEFS[id];
-            const photoADroite = i % 2 === 1;
             return (
               <article
                 key={id}
                 aria-labelledby={`mc-${id}`}
-                className="grid overflow-hidden rounded-lg border border-charbon/10 bg-white md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"
+                className="grid overflow-hidden rounded-lg border border-charbon/10 bg-white md:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-1 xl:grid-cols-[14rem_minmax(0,1fr)]"
               >
-                <div
-                  className={cn(
-                    "relative min-h-[320px] aspect-[4/5] md:aspect-auto bg-charbon",
-                    photoADroite && "md:order-2",
-                  )}
-                >
+                {/* Photo à côté du texte, sauf entre 1024 et 1280 px (colonne étroite à côté du module) : au-dessus */}
+                <div className="relative aspect-[4/5] bg-charbon md:aspect-auto md:min-h-[320px] lg:aspect-[16/10] lg:min-h-0 xl:aspect-auto xl:min-h-[320px]">
                   <Image
                     src={chef.photo}
                     alt={chef.nom}
                     fill
-                    sizes="(min-width: 1280px) 520px, (min-width: 768px) 42vw, 100vw"
+                    sizes="(min-width: 1280px) 224px, (min-width: 1024px) 680px, (min-width: 768px) 208px, 100vw"
                     className="object-cover"
                     style={{ objectPosition: chef.position }}
                   />
@@ -140,17 +144,17 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
                   </Etiquette>
                 </div>
 
-                <div className="flex flex-col gap-5 p-6 md:p-10">
+                <div className="flex min-w-0 flex-col gap-5 p-6 md:p-8">
                   <div className="flex flex-col gap-1">
                     <p className={SURTITRE}>
                       {chef.nom} — {chef.compte}
                     </p>
                     <p className="text-sm text-fumee">{m.presentation}</p>
                   </div>
-                  <h3 id={`mc-${id}`} className="font-affiche font-normal uppercase text-3xl md:text-[2.5rem] leading-[0.92]">
+                  <h3 id={`mc-${id}`} className="font-affiche font-normal uppercase text-3xl leading-[0.92]">
                     {m.titre}
                   </h3>
-                  <p className="text-base md:text-lg leading-relaxed">{m.accroche}</p>
+                  <p className="text-base leading-relaxed">{m.accroche}</p>
 
                   <div className="flex flex-col gap-3">
                     <p className={SURTITRE}>{t.carte.auProgramme}</p>
@@ -166,7 +170,7 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
                     </ul>
                   </div>
 
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1">
                     <div className="flex flex-col gap-1.5 rounded-md bg-jaune/15 p-4">
                       <p className={SURTITRE}>{t.carte.reparsAvec}</p>
                       <p className="text-sm leading-relaxed">{m.reparsAvec}</p>
@@ -201,62 +205,68 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
                     ))}
                   </div>
 
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-charbon/10 pt-5">
-                    <p className="text-sm text-fumee">
-                      <span className="mr-1 text-2xl font-bold text-charbon">{prix}</span>
-                      {t.carte.parPersonne}
-                    </p>
-                    <BoutonReserver
-                      href={lien}
-                      chef={id}
-                      className="bg-charbon px-5 pt-3 pb-2.5 text-lg text-papier hover:bg-ink-900"
-                    >
-                      {t.carte.reserverPlace}
-                    </BoutonReserver>
-                  </div>
+                  <p className="mt-auto border-t border-charbon/10 pt-5 text-sm text-fumee">
+                    <span className="mr-1 text-2xl font-bold text-charbon">{prix}</span>
+                    {t.carte.parPersonne}
+                  </p>
                 </div>
               </article>
             );
           })}
-        </div>
-      </section>
+        </section>
 
-      {/* ───────── Le programme ───────── */}
-      <section id="programme" className="scroll-mt-24 bg-jaune/10 px-4 py-16 sm:px-6 md:px-12 md:py-24">
-        <div className="mx-auto flex max-w-4xl flex-col gap-8">
-          <h2 className="text-center font-affiche font-normal uppercase text-4xl md:text-6xl leading-[0.9]">
-            {t.programme.titre}
-          </h2>
-          <ProgrammeJours t={t} lien={lien} />
-        </div>
-      </section>
+        {/* Module de vente : colonne collante sur ordinateur, après les cartes sur mobile */}
+        <aside id="billets" className="scroll-mt-24 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+          {MODULE ? (
+            <ModuleBunnyHunter config={MODULE} titre={t.module.titre} securise={t.module.securise} />
+          ) : (
+            <a
+              href={lienReservation(locale)}
+              className="flex items-center justify-center bg-charbon px-5 pt-3 pb-2.5 font-affiche text-xl uppercase leading-none text-papier lg:sticky lg:top-[100px]"
+            >
+              {t.carte.reserverPlace}
+            </a>
+          )}
+        </aside>
 
-      {/* ───────── Bon à savoir ───────── */}
-      <section className="px-4 py-16 sm:px-6 md:px-12 md:py-24">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8">
-          <h2 className="text-center font-affiche font-normal uppercase text-4xl md:text-6xl leading-[0.9]">
-            {t.bonASavoir.titre}
-          </h2>
-          <ul className="grid gap-4 md:grid-cols-3">
-            {t.bonASavoir.cartes.map((c, i) => (
-              <li key={c.titre} className="flex flex-col gap-2 rounded-lg border border-charbon/10 bg-white p-6">
-                <h3 className="text-lg font-semibold">{c.titre}</h3>
-                <p className="text-sm leading-relaxed text-charbon/85">
-                  {c.texte}
-                  {i === 1 && (
-                    <>
-                      {" "}
-                      <Link href="/billetterie" className="font-semibold underline underline-offset-2">
-                        {t.bonASavoir.billetterie}
-                      </Link>
-                    </>
-                  )}
-                </p>
-              </li>
-            ))}
-          </ul>
+        <div className="flex min-w-0 flex-col gap-14 md:gap-16 lg:col-start-1">
+          <section id="programme" className="flex scroll-mt-24 flex-col gap-6 rounded-lg bg-jaune/10 px-4 py-8 sm:px-6 md:px-8 md:py-10">
+            <h2 className="font-affiche font-normal uppercase text-4xl md:text-5xl leading-[0.9]">{t.programme.titre}</h2>
+            <ProgrammeJours t={t} />
+          </section>
+
+          <section className="flex flex-col gap-6">
+            <h2 className="font-affiche font-normal uppercase text-4xl md:text-5xl leading-[0.9]">{t.bonASavoir.titre}</h2>
+            <ul className="flex flex-col gap-4">
+              {t.bonASavoir.cartes.map((c, i) => (
+                <li key={c.titre} className="flex flex-col gap-2 rounded-lg border border-charbon/10 bg-white p-6">
+                  <h3 className="text-lg font-semibold">{c.titre}</h3>
+                  <p className="text-sm leading-relaxed text-charbon/85">
+                    {c.texte}
+                    {i === 1 && (
+                      <>
+                        {" "}
+                        <Link href="/billetterie" className="font-semibold underline underline-offset-2">
+                          {t.bonASavoir.billetterie}
+                        </Link>
+                      </>
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
-      </section>
+      </div>
+
+      {/* Mobile : « Réserver ma place » collé en bas de l'écran, vers le module, puis la barre panier du module */}
+      <BarresBillets
+        libelle={t.carte.reserverPlace}
+        detail={prix}
+        venteOuverte
+        libellePanier={t.module.titre}
+        continuer={t.module.continuer}
+      />
     </div>
   );
 }

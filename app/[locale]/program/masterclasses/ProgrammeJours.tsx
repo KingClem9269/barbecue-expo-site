@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import BoutonReserver from "./BoutonReserver";
 import { CHEFS, ORDRE_JOURS, PROGRAMME, type IdJour, type TextesMasterclasses } from "./contenu";
 
-/** « Le programme » : un onglet par jour, les sessions de la journée dessous. */
-export default function ProgrammeJours({ t, lien }: { t: TextesMasterclasses; lien: string }) {
+/**
+ * « Le programme » : un onglet par jour, les sessions de la journée dessous.
+ * La réservation se fait dans le module de vente de la page (colonne de droite).
+ */
+export default function ProgrammeJours({ t }: { t: TextesMasterclasses }) {
   const [jour, setJour] = useState<IdJour>("vendredi");
   return (
     <div className="flex flex-col gap-6">
@@ -43,9 +45,9 @@ export default function ProgrammeJours({ t, lien }: { t: TextesMasterclasses; li
           return (
             <li
               key={`${jour}-${s.heure}`}
-              className="flex flex-wrap sm:flex-nowrap items-center gap-x-6 gap-y-2 rounded-md border border-charbon/10 bg-white px-4 sm:px-6 py-4"
+              className="flex flex-wrap sm:flex-nowrap items-center gap-x-6 gap-y-1 rounded-md border border-charbon/10 bg-white px-4 sm:px-6 py-4"
             >
-              <p className="w-full sm:w-40 shrink-0 font-semibold text-gold-700 tabular-nums">
+              <p className="w-full sm:w-36 shrink-0 font-semibold text-gold-700 tabular-nums">
                 {s.heure} · 1h45
               </p>
               <div className="min-w-0 flex-1">
@@ -54,14 +56,6 @@ export default function ProgrammeJours({ t, lien }: { t: TextesMasterclasses; li
                   {chef.nom} — {chef.compte}
                 </p>
               </div>
-              <BoutonReserver
-                href={lien}
-                chef={s.chef}
-                session={`${jour} ${s.heure}`}
-                className="border-2 border-charbon px-4 pt-2.5 pb-2 text-base hover:bg-charbon hover:text-papier"
-              >
-                {t.programme.reserver}
-              </BoutonReserver>
             </li>
           );
         })}

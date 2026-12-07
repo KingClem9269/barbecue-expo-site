@@ -68,6 +68,13 @@ describe("adresse du module", () => {
       assert.equal(v.searchParams.get("locale"), "en");
       assert.equal(v.searchParams.get("theme"), "dark");
     }
+    assert.equal(u.searchParams.get("w"), null);
+  });
+  it("lien de diffusion : ?w=<jeton> (page Masterclasses)", () => {
+    const config = { ...configModule(undefined, "bbq")!, lien: "abc123" };
+    const u = new URL(adresseModule(config, { origineSite: "https://x.fr", locale: "fr", couleur: "F4AD3C", theme: "light" }));
+    assert.equal(u.searchParams.get("w"), "abc123");
+    assert.equal(u.searchParams.get("embed"), "1");
   });
 });
 

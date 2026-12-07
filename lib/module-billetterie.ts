@@ -32,8 +32,12 @@ export const ID_GA4 = "G-YBVVEXBHWM";
 
 // ─── Adresse du module ──────────────────────────────────────────────────────
 
-/** Adresse du module (sans paramètres) et origine attendue de ses messages. */
-export type ConfigModule = { url: string; origine: string };
+/**
+ * Adresse du module (sans paramètres), origine attendue de ses messages et, en
+ * option, le jeton d'un lien de diffusion Bunny Hunter (?w=…) : le module ne
+ * propose alors que les tarifs de ce lien (ex. « Masterclass »).
+ */
+export type ConfigModule = { url: string; origine: string; lien?: string };
 
 /**
  * NEXT_PUBLIC_BH_TICKET_URL si elle est posée (aperçu, module de test, version
@@ -59,7 +63,8 @@ export function configModule(adresse: string | undefined, slug: string | null): 
 export const MODULE_BILLETTERIE = configModule(process.env.NEXT_PUBLIC_BH_TICKET_URL, SALON.billetterieSlug);
 
 /**
- * Adresse de l'iframe : ?embed=1&origin=…&locale=fr-FR|en&color=RRGGBB&theme=light|dark&title=0.
+ * Adresse de l'iframe : ?embed=1&origin=…&locale=fr-FR|en&color=RRGGBB&theme=light|dark&title=0
+ * (+ &w=<jeton> pour un lien de diffusion).
  * Le module n'existe qu'en français et en anglais : anglais pour les autres langues du site.
  */
 export function adresseModule(
@@ -74,6 +79,7 @@ export function adresseModule(
   u.searchParams.set("theme", o.theme);
   // Sans le titre de la billetterie : le bandeau « Vos billets » du site le remplace.
   u.searchParams.set("title", "0");
+  if (config.lien) u.searchParams.set("w", config.lien);
   return u.toString();
 }
 

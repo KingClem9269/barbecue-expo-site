@@ -3,20 +3,20 @@
  * Expo 2027 », décembre 2026). Français et anglais ; les autres langues du site
  * reprennent l'anglais, comme le module de réservation Bunny Hunter.
  *
- * Réservation : module Bunny Hunter de la billetterie grand public, lien de
- * diffusion « Masterclass » (les 12 sessions à 120 € et les pass d'entrée).
+ * Réservation : module Bunny Hunter de la billetterie grand public intégré à
+ * la page (comme sur /billetterie), limité au lien de diffusion « Masterclass »
+ * (les sessions à 120 €, plus les pass d'entrée proposés sur tous les liens).
  */
 
-export const RESERVATION =
-  "https://expo.jpc-events.com/ticket/billetterie-grand-public?w=026931578ef638a64ab5471d69063a9bb0faaa8f5dd18e9f43d221841a841e21";
+/** Jeton du lien de diffusion « Masterclass » de Bunny Hunter (?w=…). */
+export const LIEN_DIFFUSION = "026931578ef638a64ab5471d69063a9bb0faaa8f5dd18e9f43d221841a841e21";
 
 /**
- * Adresse de réservation dans la langue du module (il n'existe qu'en français et
- * en anglais) : liens donnés par Clément, locale=fr pour le site français,
- * locale=en pour toutes les autres langues.
+ * Page Bunny Hunter du même lien, dans la langue du module (français ou
+ * anglais) : seulement si le module intégré n'a pas d'adresse.
  */
 export function lienReservation(locale: string) {
-  return `${RESERVATION}&locale=${locale === "fr" ? "fr" : "en"}`;
+  return `https://expo.jpc-events.com/ticket/billetterie-grand-public?w=${LIEN_DIFFUSION}&locale=${locale === "fr" ? "fr" : "en"}`;
 }
 
 /** Prix d'une session (€ TTC), identique dans Bunny Hunter. */
@@ -103,7 +103,9 @@ export type TextesMasterclasses = {
     reserverPlace: string;
   };
   jours: Record<IdJour, { nom: string; court: string; date: string }>;
-  programme: { titre: string; reserver: string };
+  programme: { titre: string };
+  /** Module de vente : bandeau du cadre et bouton de la barre panier (mobile). */
+  module: { titre: string; securise: string; continuer: string };
   bonASavoir: { titre: string; cartes: { titre: string; texte: string }[]; billetterie: string };
   masterclasses: Record<IdChef, Masterclass>;
 };
@@ -151,7 +153,8 @@ const FR: TextesMasterclasses = {
     samedi: { nom: "Samedi", court: "Sam.", date: "13 mars · 9h30 – 19h" },
     dimanche: { nom: "Dimanche", court: "Dim.", date: "14 mars · 9h30 – 18h" },
   },
-  programme: { titre: "Le programme", reserver: "Réserver" },
+  programme: { titre: "Le programme" },
+  module: { titre: "Vos places", securise: "Paiement sécurisé", continuer: "Continuer" },
   bonASavoir: {
     titre: "Bon à savoir",
     cartes: [
@@ -300,7 +303,8 @@ const EN: TextesMasterclasses = {
     samedi: { nom: "Saturday", court: "Sat.", date: "13 March · 9:30am – 7pm" },
     dimanche: { nom: "Sunday", court: "Sun.", date: "14 March · 9:30am – 6pm" },
   },
-  programme: { titre: "The schedule", reserver: "Book" },
+  programme: { titre: "The schedule" },
+  module: { titre: "Your seats", securise: "Secure payment", continuer: "Continue" },
   bonASavoir: {
     titre: "Good to know",
     cartes: [
