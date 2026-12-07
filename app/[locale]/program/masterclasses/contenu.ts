@@ -10,9 +10,13 @@
 export const RESERVATION =
   "https://expo.jpc-events.com/ticket/billetterie-grand-public?w=026931578ef638a64ab5471d69063a9bb0faaa8f5dd18e9f43d221841a841e21";
 
-/** Adresse de réservation dans la langue du module (il n'existe qu'en français et en anglais). */
+/**
+ * Adresse de réservation dans la langue du module (il n'existe qu'en français et
+ * en anglais) : liens donnés par Clément, locale=fr pour le site français,
+ * locale=en pour toutes les autres langues.
+ */
 export function lienReservation(locale: string) {
-  return `${RESERVATION}&locale=${locale === "fr" ? "fr-FR" : "en"}`;
+  return `${RESERVATION}&locale=${locale === "fr" ? "fr" : "en"}`;
 }
 
 /** Prix d'une session (€ TTC), identique dans Bunny Hunter. */
