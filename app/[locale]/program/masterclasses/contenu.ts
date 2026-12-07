@@ -5,7 +5,8 @@
  *
  * Réservation : module Bunny Hunter de la billetterie grand public intégré à
  * la page (comme sur /billetterie), limité au lien de diffusion « Masterclass »
- * (les sessions à 120 €, plus les pass d'entrée proposés sur tous les liens).
+ * (les sessions, à 80 € ou 120 € selon le chef, plus les pass d'entrée proposés
+ * sur tous les liens).
  */
 
 /** Jeton du lien de diffusion « Masterclass » de Bunny Hunter (?w=…). */
@@ -19,11 +20,14 @@ export function lienReservation(locale: string) {
   return `https://expo.jpc-events.com/ticket/billetterie-grand-public?w=${LIEN_DIFFUSION}&locale=${locale === "fr" ? "fr" : "en"}`;
 }
 
-/** Prix d'une session (€ TTC), identique dans Bunny Hunter. */
-export const PRIX_SESSION = 120;
 export const PLACES_SESSION = 20;
 
 export type IdChef = "stephane" | "lorenzo" | "raphael";
+
+/** Prix d'une session de chaque chef (€ TTC), à tenir identique à Bunny Hunter. */
+export const PRIX_SESSION: Record<IdChef, number> = { stephane: 120, lorenzo: 80, raphael: 120 };
+/** Le prix le plus bas, pour « dès … » sur le bouton collé en bas de l'écran mobile. */
+export const PRIX_MINI = Math.min(...Object.values(PRIX_SESSION));
 export type IdJour = "vendredi" | "samedi" | "dimanche";
 
 export const CHEFS: Record<IdChef, { nom: string; compte: string; photo: string; position: string }> = {
@@ -111,6 +115,8 @@ export type TextesMasterclasses = {
     tousNiveaux: string;
     parPersonne: string;
     reserverPlace: string;
+    /** devant le prix le plus bas (« dès 80 € »), sur le bouton collé en bas de l'écran mobile */
+    des: string;
     /** devant les créneaux du chef, sur sa carte */
     sessions: string;
   };
@@ -158,6 +164,7 @@ const FR: TextesMasterclasses = {
     tousNiveaux: "tous niveaux",
     parPersonne: "par personne",
     reserverPlace: "Réserver ma place",
+    des: "dès",
     sessions: "Sessions",
   },
   jours: {
@@ -279,6 +286,7 @@ const EN: TextesMasterclasses = {
     tousNiveaux: "all levels",
     parPersonne: "per person",
     reserverPlace: "Book my seat",
+    des: "from",
     sessions: "Sessions",
   },
   jours: {
@@ -400,6 +408,7 @@ const ES: TextesMasterclasses = {
     tousNiveaux: "todos los niveles",
     parPersonne: "por persona",
     reserverPlace: "Reservar mi plaza",
+    des: "desde",
     sessions: "Sesiones",
   },
   jours: {
@@ -521,6 +530,7 @@ const DE: TextesMasterclasses = {
     tousNiveaux: "alle Niveaus",
     parPersonne: "pro Person",
     reserverPlace: "Meinen Platz buchen",
+    des: "ab",
     sessions: "Termine",
   },
   jours: {
@@ -642,6 +652,7 @@ const NL: TextesMasterclasses = {
     tousNiveaux: "alle niveaus",
     parPersonne: "per persoon",
     reserverPlace: "Mijn plaats reserveren",
+    des: "vanaf",
     sessions: "Sessies",
   },
   jours: {
@@ -766,6 +777,7 @@ const PT: TextesMasterclasses = {
     tousNiveaux: "todos os níveis",
     parPersonne: "por pessoa",
     reserverPlace: "Reservar o meu lugar",
+    des: "desde",
     sessions: "Sessões",
   },
   jours: {
@@ -887,6 +899,7 @@ const IT: TextesMasterclasses = {
     tousNiveaux: "tutti i livelli",
     parPersonne: "a persona",
     reserverPlace: "Prenota il mio posto",
+    des: "da",
     sessions: "Sessioni",
   },
   jours: {
