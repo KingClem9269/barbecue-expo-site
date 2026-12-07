@@ -44,7 +44,10 @@ export const CHEFS: Record<IdChef, { nom: string; compte: string; photo: string;
 
 export const ORDRE_CHEFS: readonly IdChef[] = ["stephane", "lorenzo", "raphael"];
 
-/** Horaires des sessions (1h45), par jour, dans l'ordre de la journée. */
+/** Durée d'une session selon le jour (Bunny Hunter) : 1h45, 1h30 le dimanche. */
+export const DUREE: Record<IdJour, string> = { vendredi: "1h45", samedi: "1h45", dimanche: "1h30" };
+
+/** Horaires des sessions, par jour, dans l'ordre de la journée. */
 export const PROGRAMME: Record<IdJour, readonly { heure: string; chef: IdChef }[]> = {
   vendredi: [
     { heure: "10h00", chef: "stephane" },
@@ -105,6 +108,8 @@ export type TextesMasterclasses = {
     reparsAvec: string;
     degustation: string;
     duree: string;
+    /** après « 1h45 » dans la carte */
+    dureeDimanche: string;
     format: string;
     niveau: string;
     tousNiveaux: string;
@@ -138,7 +143,7 @@ const FR: TextesMasterclasses = {
   chiffres: [
     { valeur: "12", libelle: "masterclasses sur 3 jours" },
     { valeur: "20", libelle: "places maximum par session" },
-    { valeur: "1h45", libelle: "de masterclass par session" },
+    { valeur: "1h45", libelle: "par session (1h30 le dimanche)" },
     { valeur: "100 %", libelle: "pratique, dégustation incluse" },
   ],
   liste: {
@@ -151,6 +156,7 @@ const FR: TextesMasterclasses = {
     reparsAvec: "Tu repars avec",
     degustation: "À la dégustation",
     duree: "Durée",
+    dureeDimanche: "(1h30 le dimanche)",
     format: "Format",
     niveau: "Niveau",
     tousNiveaux: "tous niveaux",
@@ -291,7 +297,7 @@ const EN: TextesMasterclasses = {
   chiffres: [
     { valeur: "12", libelle: "masterclasses over 3 days" },
     { valeur: "20", libelle: "seats max per session" },
-    { valeur: "1h45", libelle: "per masterclass session" },
+    { valeur: "1h45", libelle: "per session (1h30 on Sunday)" },
     { valeur: "100%", libelle: "hands-on, tasting included" },
   ],
   liste: {
@@ -304,6 +310,7 @@ const EN: TextesMasterclasses = {
     reparsAvec: "You'll leave with",
     degustation: "The tasting",
     duree: "Duration",
+    dureeDimanche: "(1h30 on Sunday)",
     format: "Format",
     niveau: "Level",
     tousNiveaux: "all levels",

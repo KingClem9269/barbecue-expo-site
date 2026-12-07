@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { A_CONFIRMER, CHEFS, ORDRE_JOURS, PROGRAMME, type IdChef, type IdJour, type TextesMasterclasses } from "./contenu";
+import { A_CONFIRMER, CHEFS, DUREE, ORDRE_JOURS, PROGRAMME, type IdChef, type IdJour, type TextesMasterclasses } from "./contenu";
 
 /** Sessions d'un jour dans l'ordre de la journée, avec le créneau « chef à confirmer ». */
 function sessionsDuJour(jour: IdJour): { heure: string; chef: IdChef | null }[] {
@@ -54,7 +54,7 @@ export default function ProgrammeJours({ t }: { t: TextesMasterclasses }) {
               className="flex flex-wrap sm:flex-nowrap items-center gap-x-6 gap-y-1 rounded-md border border-charbon/10 bg-white px-4 sm:px-6 py-4"
             >
               <p className="w-full sm:w-36 shrink-0 font-semibold text-gold-700 tabular-nums">
-                {s.heure} · 1h45
+                {s.heure} · {DUREE[jour]}
               </p>
               <div className="min-w-0 flex-1">
                 {m && chef ? (

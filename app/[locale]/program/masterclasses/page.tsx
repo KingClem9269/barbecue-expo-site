@@ -183,7 +183,7 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
 
                   <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
                     <span>
-                      <strong className="font-semibold">{t.carte.duree}</strong> 1h45
+                      <strong className="font-semibold">{t.carte.duree}</strong> 1h45 {t.carte.dureeDimanche}
                     </span>
                     <span>
                       <strong className="font-semibold">{t.carte.format}</strong> {m.format}
