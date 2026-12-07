@@ -61,7 +61,7 @@ export default function ProgrammeJours({ t }: { t: TextesMasterclasses }) {
                   <>
                     <p className="font-semibold leading-snug">{m.court}</p>
                     <p className="text-sm text-fumee">
-                      {chef.nom} — {chef.compte}
+                      {chef.nom} · {chef.compte}
                     </p>
                   </>
                 ) : (

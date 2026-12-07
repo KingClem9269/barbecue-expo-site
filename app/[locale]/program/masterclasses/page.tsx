@@ -10,12 +10,9 @@ import {
   CHEFS,
   LIEN_DIFFUSION,
   ORDRE_CHEFS,
-  ORDRE_JOURS,
   PRIX_SESSION,
-  PROGRAMME,
   contenu,
   lienReservation,
-  type IdChef,
 } from "./contenu";
 
 /**
@@ -35,13 +32,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: t.meta.titre,
     description: t.meta.description,
   });
-}
-
-/** Sessions d'un chef sur les trois jours, dans l'ordre : « Ven. 10h00 », … */
-function sessionsDuChef(chef: IdChef) {
-  return ORDRE_JOURS.flatMap((jour) =>
-    PROGRAMME[jour].filter((s) => s.chef === chef).map((s) => ({ jour, heure: s.heure })),
-  );
 }
 
 const SURTITRE = "text-xs font-bold uppercase tracking-[0.14em] text-gold-700";
@@ -127,87 +117,71 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
               <article
                 key={id}
                 aria-labelledby={`mc-${id}`}
-                className="grid overflow-hidden rounded-lg border border-charbon/10 bg-white md:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-1 xl:grid-cols-[14rem_minmax(0,1fr)]"
+                className="grid overflow-hidden rounded-lg border border-charbon/10 bg-white md:grid-cols-[11rem_minmax(0,1fr)] lg:grid-cols-1 xl:grid-cols-[11rem_minmax(0,1fr)]"
               >
                 {/* Photo à côté du texte, sauf entre 1024 et 1280 px (colonne étroite à côté du module) : au-dessus */}
-                <div className="relative aspect-[4/5] bg-charbon md:aspect-auto md:min-h-[320px] lg:aspect-[16/10] lg:min-h-0 xl:aspect-auto xl:min-h-[320px]">
+                <div className="relative aspect-[4/3] bg-charbon sm:aspect-[16/9] md:aspect-auto lg:aspect-[16/9] xl:aspect-auto">
                   <Image
                     src={chef.photo}
                     alt={chef.nom}
                     fill
-                    sizes="(min-width: 1280px) 224px, (min-width: 1024px) 680px, (min-width: 768px) 208px, 100vw"
+                    sizes="(min-width: 1280px) 176px, (min-width: 1024px) 680px, (min-width: 768px) 176px, 100vw"
                     className="object-cover"
                     style={{ objectPosition: chef.position }}
                   />
-                  <Etiquette ton="jaune" className="absolute left-4 top-4 text-xs md:text-sm">
+                  <Etiquette ton="jaune" className="absolute left-3 top-3 text-xs">
                     {m.badge}
                   </Etiquette>
                 </div>
 
-                <div className="flex min-w-0 flex-col gap-5 p-6 md:p-8">
-                  <div className="flex flex-col gap-1">
+                <div className="flex min-w-0 flex-col gap-4 p-5 md:p-6">
+                  <div className="flex flex-col gap-1.5">
                     <p className={SURTITRE}>
-                      {chef.nom} — {chef.compte}
+                      {chef.nom} · {chef.compte}
                     </p>
+                    <h3 id={`mc-${id}`} className="font-affiche font-normal uppercase text-2xl md:text-[1.75rem] leading-[0.95]">
+                      {m.titre}
+                    </h3>
                     <p className="text-sm text-fumee">{m.presentation}</p>
                   </div>
-                  <h3 id={`mc-${id}`} className="font-affiche font-normal uppercase text-3xl leading-[0.92]">
-                    {m.titre}
-                  </h3>
-                  <p className="text-base leading-relaxed">{m.accroche}</p>
 
-                  <div className="flex flex-col gap-3">
-                    <p className={SURTITRE}>{t.carte.auProgramme}</p>
-                    <ul className="flex flex-col gap-3">
-                      {m.programme.map((p) => (
-                        <li key={p.titre} className="flex gap-3 text-sm md:text-[15px] leading-relaxed">
-                          <span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full bg-jaune" />
-                          <span>
-                            <strong className="font-semibold">{p.titre}</strong> — {p.texte}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <p className="text-[15px] leading-relaxed">{m.accroche}</p>
 
-                  <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1">
-                    <div className="flex flex-col gap-1.5 rounded-md bg-jaune/15 p-4">
-                      <p className={SURTITRE}>{t.carte.reparsAvec}</p>
-                      <p className="text-sm leading-relaxed">{m.reparsAvec}</p>
-                    </div>
-                    <div className="flex flex-col gap-1.5 rounded-md bg-jaune/15 p-4">
-                      <p className={SURTITRE}>{t.carte.degustation}</p>
-                      <p className="text-sm leading-relaxed">{m.degustation}</p>
-                    </div>
-                  </div>
-
-                  <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-                    <span>
-                      <strong className="font-semibold">{t.carte.duree}</strong> 1h45 {t.carte.dureeDimanche}
-                    </span>
-                    <span>
-                      <strong className="font-semibold">{t.carte.format}</strong> {m.format}
-                    </span>
-                    <span>
-                      <strong className="font-semibold">{t.carte.niveau}</strong> {t.carte.tousNiveaux}
-                    </span>
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="mr-1 text-sm font-semibold">{t.carte.sessions}</span>
-                    {sessionsDuChef(id).map((s) => (
-                      <span
-                        key={`${s.jour}-${s.heure}`}
-                        className="rounded-full border border-charbon/15 px-3 py-1 text-xs font-semibold tabular-nums"
-                      >
-                        {t.jours[s.jour].court} {s.heure}
-                      </span>
+                  <ul className="flex flex-col gap-1.5 text-sm leading-snug">
+                    {m.programme.map((p) => (
+                      <li key={p.titre} className="flex gap-2.5">
+                        <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-jaune" />
+                        <span>
+                          <strong className="font-semibold">{p.titre}</strong>
+                          {t.carte.deuxPoints}
+                          {p.texte}
+                        </span>
+                      </li>
                     ))}
+                  </ul>
+
+                  <div className="flex flex-col gap-1 rounded-md bg-jaune/15 px-4 py-3 text-sm leading-snug">
+                    <p>
+                      <strong className="font-semibold">{t.carte.reparsAvec}</strong>
+                      {t.carte.deuxPoints}
+                      {m.reparsAvec}
+                    </p>
+                    <p>
+                      <strong className="font-semibold">{t.carte.degustation}</strong>
+                      {t.carte.deuxPoints}
+                      {m.degustation}
+                    </p>
                   </div>
 
-                  <p className="mt-auto border-t border-charbon/10 pt-5 text-sm text-fumee">
-                    <span className="mr-1 text-2xl font-bold text-charbon">{prix}</span>
-                    {t.carte.parPersonne}
+                  <p className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-charbon/10 pt-4 text-sm text-fumee">
+                    <span className="text-lg font-bold text-charbon">{prix}</span>
+                    <span>{t.carte.parPersonne}</span>
+                    <span aria-hidden>·</span>
+                    <span>{t.carte.duree}</span>
+                    <span aria-hidden>·</span>
+                    <span>{m.format}</span>
+                    <span aria-hidden>·</span>
+                    <span>{t.carte.tousNiveaux}</span>
                   </p>
                 </div>
               </article>
