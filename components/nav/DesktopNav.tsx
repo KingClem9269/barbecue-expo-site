@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import type { MenuItemBlok } from "@/types/storyblok";
 import { NavMenuItem } from "./NavMenuItem";
 import { NavMenuWithSubmenu } from "./NavMenuWithSubmenu";
@@ -83,11 +84,23 @@ export function DesktopNav({
             : "md:bg-black/20 md:backdrop-blur-xs"
         }`}
       >
-        <BurgerMenuButton
-          isOpen={isMobileMenuOpen}
-          onClick={toggleMobileMenu}
-        />
         <div className="flex items-center justify-between w-full">
+          {/* Téléphone : le monogramme « B » à gauche, dans la même pastille
+              que le burger (lisible sur une photo comme sur un fond clair). */}
+          <Link
+            href="/"
+            aria-label="Barbecue Expo 2027 — Homepage"
+            className="md:hidden flex items-center justify-center h-[42px] w-[42px] rounded-full backdrop-blur-md bg-ink-950/50 border border-white/20 hover:border-gold-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+          >
+            <Image
+              src="/b-mark-noir.png"
+              alt=""
+              width={32}
+              height={40}
+              loading="eager"
+              className="h-[26px] w-auto invert"
+            />
+          </Link>
           {/* Logo et billetterie dès 768 px ; le menu complet seulement à
               partir de 1280 px (en dessous, il passait sur deux lignes) :
               entre les deux, le menu reste dans le burger. */}
@@ -138,6 +151,11 @@ export function DesktopNav({
             )}
           </div>
         </div>
+        {/* Le burger à droite, là où le panneau du menu place sa croix. */}
+        <BurgerMenuButton
+          isOpen={isMobileMenuOpen}
+          onClick={toggleMobileMenu}
+        />
       </nav>
       {/* Billetterie (grand public et pro) : on y est déjà ; les pages de pass et Masterclasses ont leur bouton vers le module de vente. */}
       {!/^\/(billetterie(\/(individuel|groupes|food|pro-b2b))?|program\/masterclasses)$/.test(pathname ?? "") && (

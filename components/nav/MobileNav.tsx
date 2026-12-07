@@ -78,7 +78,9 @@ export const MobileNav = ({
     if (!touchStart) return;
     const touchEnd = e.changedTouches[0].clientX;
     const diff = touchStart - touchEnd;
-    if (diff > 60) onClose();
+    // Le panneau entre par la droite (côté du burger) : on le renvoie en
+    // glissant vers la droite.
+    if (diff < -60) onClose();
     setTouchStart(null);
   };
 
@@ -95,7 +97,7 @@ export const MobileNav = ({
       {/* Immersive full-screen panel */}
       <div
         className={`absolute inset-0 h-full w-full bg-ink-950 overflow-y-auto transition-transform duration-500 ease-out ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
+          isOpen ? "translate-x-0" : "translate-x-full"
         }`}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
