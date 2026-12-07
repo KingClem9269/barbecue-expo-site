@@ -124,7 +124,7 @@ const FR: TextesMasterclasses = {
     dates: "12 · 13 · 14 mars 2027 — Parc Floral de Paris",
   },
   chiffres: [
-    { valeur: "9", libelle: "masterclasses sur 3 jours" },
+    { valeur: "11", libelle: "masterclasses sur 3 jours" },
     { valeur: "20", libelle: "places maximum par session" },
     { valeur: "1h45", libelle: "de masterclass par session" },
     { valeur: "100 %", libelle: "pratique, dégustation incluse" },
@@ -273,7 +273,7 @@ const EN: TextesMasterclasses = {
     dates: "12 · 13 · 14 March 2027 — Parc Floral de Paris",
   },
   chiffres: [
-    { valeur: "9", libelle: "masterclasses over 3 days" },
+    { valeur: "11", libelle: "masterclasses over 3 days" },
     { valeur: "20", libelle: "seats max per session" },
     { valeur: "1h45", libelle: "per masterclass session" },
     { valeur: "100%", libelle: "hands-on, tasting included" },
