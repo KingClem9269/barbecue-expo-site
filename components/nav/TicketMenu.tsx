@@ -1,5 +1,5 @@
 "use client";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
@@ -7,8 +7,8 @@ import { Link, usePathname } from "@/i18n/navigation";
  * Bouton « Billetterie » de la navigation (ordinateur et tablette) avec son
  * menu déroulant au survol : Grand Public → /billetterie, Pro →
  * /billetterie/pro-b2b. Le clic sur le bouton lui-même garde sa destination
- * (`href`). Le menu s'ouvre aussi au clavier (focus dans le groupe) ; même
- * habillage que les sous-menus de la navigation (NavSubmenu).
+ * (`href`). Le menu s'ouvre aussi au clavier (focus dans le groupe). Il
+ * prolonge le bouton : même largeur, même jaune.
  */
 
 const LIBELLES: Record<string, { b2c: string; pro: string }> = {
@@ -39,7 +39,7 @@ export function TicketMenu({ href, label }: { href: string; label: string }) {
     <div className="relative hidden md:block group">
       <Link
         href={href}
-        className="inline-flex items-center justify-center gap-1.5 pl-4 pr-3 py-2 text-sm font-bold uppercase tracking-widest border-2 border-gold-500 bg-gold-500 text-ink-950 hover:bg-gold-300 hover:border-gold-300 group-hover:bg-gold-300 group-hover:border-gold-300 transition-colors rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950"
+        className="inline-flex items-center justify-center gap-1.5 pl-4 pr-3 py-2 text-sm font-bold uppercase tracking-widest border-2 border-gold-500 bg-gold-500 text-ink-950 hover:bg-gold-300 hover:border-gold-300 transition-colors rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950"
       >
         {label}
         <ChevronDown
@@ -48,29 +48,22 @@ export function TicketMenu({ href, label }: { href: string; label: string }) {
           strokeWidth={2.5}
         />
       </Link>
-      <div className="absolute top-full right-0 pt-3 w-56 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-300 ease-out z-50">
-        <div className="bg-ink-950/95 backdrop-blur-xl border border-white/10 rounded-lg shadow-2xl shadow-black/50 overflow-hidden">
-          <ul className="p-2 list-none m-0">
-            {entrees.map((e) => (
-              <li key={e.cle}>
-                <Link
-                  href={e.href}
-                  aria-current={e.actif ? "page" : undefined}
-                  className={`group/item flex items-center justify-between px-3 py-2.5 rounded-md text-sm hover:text-gold-500 hover:bg-white/5 transition-all duration-200 focus:outline-none focus-visible:text-gold-500 focus-visible:bg-white/5 ${
-                    e.actif ? "text-gold-500" : "text-cream-50/90"
-                  }`}
-                >
-                  <span className="font-medium tracking-wide">{e.libelle}</span>
-                  <ArrowUpRight
-                    aria-hidden
-                    className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all duration-200"
-                    strokeWidth={2.2}
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className="absolute top-full inset-x-0 pt-1 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-300 ease-out z-50">
+        <ul className="list-none m-0 p-0 bg-gold-500 rounded-sm shadow-xl shadow-black/40 overflow-hidden divide-y divide-ink-950/15">
+          {entrees.map((e) => (
+            <li key={e.cle}>
+              <Link
+                href={e.href}
+                aria-current={e.actif ? "page" : undefined}
+                className={`block px-4 py-2.5 text-sm font-bold leading-tight text-ink-950 hover:bg-gold-300 transition-colors duration-200 focus:outline-none focus-visible:bg-gold-300 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink-950 ${
+                  e.actif ? "underline decoration-2 underline-offset-4" : ""
+                }`}
+              >
+                {e.libelle}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
