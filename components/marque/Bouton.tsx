@@ -27,6 +27,7 @@ export default function Bouton({
   children,
   href,
   externe = false,
+  memeOnglet = false,
   variante = "jaune",
   className = "",
   type = "button",
@@ -36,6 +37,8 @@ export default function Bouton({
   /** lien interne (localisé), ancre de la page (#…) ou externe avec `externe` */
   href?: string;
   externe?: boolean;
+  /** lien externe ouvert dans le même onglet (connexion à un espace, par exemple) */
+  memeOnglet?: boolean;
   variante?: VarianteBouton;
   className?: string;
   type?: "button" | "submit";
@@ -44,6 +47,13 @@ export default function Bouton({
 }) {
   const classes = cn(BASE, VARIANTES[variante], className);
   if (href?.startsWith("#")) {
+    return (
+      <a href={href} className={classes}>
+        {children}
+      </a>
+    );
+  }
+  if (href && externe && memeOnglet) {
     return (
       <a href={href} className={classes}>
         {children}
