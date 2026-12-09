@@ -29,6 +29,11 @@ import {
  * Le module de billetterie intégré reçoit aussi le choix, à chaque changement
  * (components/billetterie/pass/ModuleBunnyHunter.tsx).
  *
+ * Pendant une fenêtre de paiement du module de billetterie (3-D Secure de la
+ * banque, Link), le bandeau s'efface (html[data-fenetre-paiement], posé par
+ * ModuleBunnyHunter.tsx) : il en cachait le bas. Aucun choix n'est enregistré,
+ * tout reste refusé, et il revient dès que la fenêtre se ferme.
+ *
  * Le bandeau ne dépend d'aucun autre élément : sur /presentation-exposants, il
  * passe au-dessus du mur d'e-mail, qui lui laisse sa place (--cookie-banner-h).
  */
@@ -247,7 +252,7 @@ export default function Consentement() {
           role="region"
           aria-label="Cookies"
           data-cookie-banner=""
-          className="fixed inset-x-0 bottom-0 z-[60] [html[data-porte-email]_&]:z-[310] bg-ink-950/95 backdrop-blur-sm border-t border-white/15 text-cream-50"
+          className="fixed inset-x-0 bottom-0 z-[60] [html[data-porte-email]_&]:z-[310] [html[data-fenetre-paiement]_&]:hidden bg-ink-950/95 backdrop-blur-sm border-t border-white/15 text-cream-50"
         >
           <div className="relative max-w-7xl mx-auto px-4 md:px-6 pt-8 pb-3">
             {/* Refuser aussi simple qu'accepter (CNIL) : lien lisible, en haut à droite. */}
