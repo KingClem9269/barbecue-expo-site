@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { identifiantUnique, pousser } from "@/lib/mesure";
 import { cn } from "@/lib/utils";
+import { BAS_AU_DESSUS_DU_BANDEAU, useHauteurBandeauCookies } from "@/components/consentement/hauteurBandeau";
 import { alignerCadreModule } from "./panierModule";
 
 /**
@@ -14,6 +15,10 @@ import { alignerCadreModule } from "./panierModule";
  *
  * Quand le module de vente Bunny Hunter a un panier, sa barre panier prend la
  * place de celle-ci (BarresBillets.tsx).
+ *
+ * Tant que le bandeau cookies est affiché, le bouton se pose au-dessus de lui
+ * (dessous, il ne pouvait pas être touché) et le module ne compte « à l'écran »
+ * qu'au-dessus du bandeau.
  */
 export default function BarreMobile({
   libelle,
@@ -27,6 +32,7 @@ export default function BarreMobile({
 }) {
   const [visible, setVisible] = useState(true);
   const [auDessus, setAuDessus] = useState(false);
+  const bandeau = useHauteurBandeauCookies();
 
   useEffect(() => {
     const cible = document.getElementById("billets");
@@ -36,18 +42,19 @@ export default function BarreMobile({
         setVisible(!e.isIntersecting);
         setAuDessus(!e.isIntersecting && e.boundingClientRect.top < 0);
       },
-      { threshold: 0.05 },
+      { threshold: 0.05, rootMargin: `0px 0px -${bandeau}px 0px` },
     );
     obs.observe(cible);
     return () => obs.disconnect();
-  }, []);
+  }, [bandeau]);
 
   const Fleche = auDessus ? ArrowUp : ArrowDown;
 
   return (
     <div
+      style={BAS_AU_DESSUS_DU_BANDEAU}
       className={cn(
-        "lg:hidden fixed inset-x-0 bottom-0 z-40 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-charbon/95 backdrop-blur-sm transition-transform duration-300 ease-sortie",
+        "lg:hidden fixed inset-x-0 z-40 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-charbon/95 backdrop-blur-sm transition-transform duration-300 ease-sortie",
         visible ? "translate-y-0" : "translate-y-full",
       )}
     >

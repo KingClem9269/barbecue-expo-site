@@ -8,6 +8,11 @@ import {
   type EtatPanier,
 } from "@/lib/module-billetterie";
 import { cn } from "@/lib/utils";
+import {
+  BAS_AU_DESSUS_DU_BANDEAU,
+  abonnerHauteurBandeau,
+  hauteurBandeauCookies,
+} from "@/components/consentement/hauteurBandeau";
 import BarreMobile from "./BarreMobile";
 import {
   abonnerModule,
@@ -25,6 +30,10 @@ import {
  * panier du module Bunny Hunter est vide, puis celle du panier (total,
  * « Continuer ») dès le premier billet. Sans module (vente pas ouverte, module
  * factice), toujours celle du site.
+ *
+ * Tant que le bandeau cookies est affiché, la barre se pose au-dessus de lui
+ * (il est devant : dessous, son bouton ne pouvait pas être touché), et l'écran
+ * utile s'arrête au haut du bandeau.
  */
 export default function BarresBillets({
   libelle,
@@ -56,16 +65,23 @@ function abonnerVue(f: () => void) {
   window.addEventListener("scroll", f, { passive: true });
   window.addEventListener("resize", f);
   const fin = abonnerModule(f);
+  const finBandeau = abonnerHauteurBandeau(f);
   return () => {
     window.removeEventListener("scroll", f);
     window.removeEventListener("resize", f);
     fin();
+    finBandeau();
   };
+}
+
+/** Hauteur d'écran utile : le bandeau cookies, tant qu'il est là, cache le bas. */
+function hauteurEcranUtile() {
+  return window.innerHeight - hauteurBandeauCookies();
 }
 
 function barreVisible() {
   const iframe = iframeModule();
-  return !!iframe && barrePanierVisible(panierModule(), iframe.getBoundingClientRect(), window.innerHeight);
+  return !!iframe && barrePanierVisible(panierModule(), iframe.getBoundingClientRect(), hauteurEcranUtile());
 }
 
 /**
@@ -80,7 +96,7 @@ function BarrePanier({ panier, libelle, continuer }: { panier: EtatPanier; libel
     // Module hors de l'écran : on y va (bandeau sous la navigation), pour voir
     // l'étape suivante ; le changement d'étape réaligne ensuite au même endroit.
     const iframe = iframeModule();
-    if (iframe && moduleHorsEcran(iframe.getBoundingClientRect(), window.innerHeight)) alignerCadreModule(true);
+    if (iframe && moduleHorsEcran(iframe.getBoundingClientRect(), hauteurEcranUtile())) alignerCadreModule(true);
   };
 
   return (
@@ -88,8 +104,9 @@ function BarrePanier({ panier, libelle, continuer }: { panier: EtatPanier; libel
       role="region"
       aria-label={libelle}
       inert={!visible}
+      style={BAS_AU_DESSUS_DU_BANDEAU}
       className={cn(
-        "lg:hidden fixed inset-x-0 bottom-0 z-40 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-charbon/95 backdrop-blur-sm transition-transform duration-300 ease-sortie",
+        "lg:hidden fixed inset-x-0 z-40 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-charbon/95 backdrop-blur-sm transition-transform duration-300 ease-sortie",
         visible ? "translate-y-0" : "translate-y-full",
       )}
     >
