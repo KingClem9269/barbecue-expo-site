@@ -29,7 +29,9 @@ import { alignerCadreModule, enregistrerModule, majPanier, signalerMiseEnPage } 
  *    affichage du module (la page ne saute pas quand il se charge) ;
  *  - paiement (resize avec fit: "viewport") : l'iframe est limitée à l'écran et
  *    le module défile dedans, pour que les fenêtres de Stripe (3-D Secure, Link)
- *    tiennent dans la partie visible ;
+ *    tiennent dans la partie visible ; le bandeau cookies, s'il est encore là,
+ *    s'efface le temps de cette fenêtre (il en cachait le bas, bouton « Valider »
+ *    de la banque compris) et revient ensuite : aucun choix n'est enregistré ;
  *  - intercalaires « Grand public » / « Professionnels » posés sur le cadre
  *    (`onglets`, facultatif) : ils mènent d'une billetterie à l'autre ;
  *  - cadre jaune et bandeau « Vos billets · Paiement sécurisé » pour attirer
@@ -59,6 +61,16 @@ const HAUTEUR_INITIALE = 640;
 const DELAI_REMONTEE = 1500;
 /** Paiement : hauteur minimale de l'iframe limitée à l'écran. */
 const HAUTEUR_MIN_PAIEMENT = 420;
+
+/**
+ * Fenêtre de paiement (3-D Secure, Link) ouverte dans le module : le bandeau
+ * cookies s'efface tant que <html> porte data-fenetre-paiement (Consentement.tsx).
+ */
+function signalerFenetrePaiement(ouverte: boolean) {
+  const html = document.documentElement;
+  if (ouverte) html.setAttribute("data-fenetre-paiement", "");
+  else html.removeAttribute("data-fenetre-paiement");
+}
 
 const sansAbonnement = () => () => {};
 
@@ -168,6 +180,7 @@ export default function ModuleBunnyHunter({
 
     // Chargement (ou rechargement, ex. retour 3-D Secure) du module.
     surChargement.current = () => {
+      signalerFenetrePaiement(false);
       attendPremierMessage = true;
       envoyerContexte(true);
       surveiller();
@@ -195,6 +208,7 @@ export default function ModuleBunnyHunter({
             const reserve = HAUT + 16 + intercalaires + (bandeau.current?.offsetHeight ?? 0) + 8;
             const ecran = Math.max(HAUTEUR_MIN_PAIEMENT, window.innerHeight - reserve);
             const h = d.fit === "viewport" ? Math.min(contenu, ecran) : contenu;
+            signalerFenetrePaiement(d.fit === "viewport");
             iframe.style.height = `${h}px`;
             setHauteur(h);
             signalerMiseEnPage();
@@ -229,6 +243,7 @@ export default function ModuleBunnyHunter({
       window.removeEventListener("storage", surConsentement);
       window.clearInterval(minuterie);
       surChargement.current = () => {};
+      signalerFenetrePaiement(false);
       enregistrerModule(null);
     };
   }, [src, config.origine]);
