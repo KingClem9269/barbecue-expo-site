@@ -69,6 +69,19 @@ export const PROGRAMME: Record<IdJour, readonly { heure: string; chef: IdChef; c
   ],
 };
 
+/**
+ * Quatrième session du vendredi et du samedi (11 sessions en tout) : chef et
+ * sujet annoncés plus tard, créneau « Chef à confirmer » de Bunny Hunter, pas
+ * encore en vente. Pas de 4e session le dimanche (le salon ferme à 18h00).
+ */
+export const A_CONFIRMER: Partial<Record<IdJour, string>> = {
+  vendredi: "16h30",
+  samedi: "16h30",
+};
+
+/** Durée d'une session, en minutes (heure de fin affichée dans le programme). */
+export const DUREE_SESSION_MIN = 90;
+
 export const ORDRE_JOURS: readonly IdJour[] = ["vendredi", "samedi", "dimanche"];
 
 type Masterclass = {
