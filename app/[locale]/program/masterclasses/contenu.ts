@@ -204,8 +204,8 @@ const FR: TextesMasterclasses = {
     stephane: {
       badge: "Fumoir · Grill · Plancha",
       presentation: "Pitmaster et formateur, au salon depuis la première édition",
-      titre: "Épices et rubs : le bon geste au bon moment",
-      court: "Épices et rubs : fumoir, grill, plancha",
+      titre: "Épices & rubs : les secrets des pitmasters",
+      court: "Épices & rubs : les secrets des pitmasters",
       accroche:
         "Un même mélange d'épices peut sublimer une pièce au fumoir et brûler en trente secondes sur une plancha. Stéphane te donne les règles pour assaisonner juste, quelle que soit la cuisson.",
       programme: [
@@ -220,8 +220,8 @@ const FR: TextesMasterclasses = {
     lorenzo: {
       badge: "Pizza napolitaine",
       presentation: "Pizzaïolo, créateur de Lafrenchpizza",
-      titre: "Réussir sa pâte à pizza napolitaine, comme un pro",
-      court: "Pâte à pizza napolitaine",
+      titre: "Les secrets des pizzaiolos : la pizza napolitaine",
+      court: "Les secrets des pizzaiolos : la pizza napolitaine",
       accroche:
         "Une pizza napolitaine se joue presque entièrement dans sa pâte. Lorenzo t'explique chaque ingrédient et la fermentation, puis tu réalises une pâte que tu sauras refaire chez toi.",
       programme: [
@@ -236,8 +236,8 @@ const FR: TextesMasterclasses = {
     raphael: {
       badge: "Viandes argentines",
       presentation: "Pitmaster, suivi par l'une des plus grandes communautés barbecue de France",
-      titre: "Les viandes argentines : choisir, assaisonner, cuire",
-      court: "Cuisson des viandes argentines",
+      titre: "Tout savoir sur l'asado argentin (cours-dégustation)",
+      court: "Tout savoir sur l'asado argentin (cours-dégustation)",
       accroche:
         "Des morceaux qu'on voit peu chez nous, un assaisonnement minimaliste et une cuisson patiente. Rafa t'apprend à les choisir et à les cuire : bien saisis dehors, fondants à cœur.",
       programme: [
@@ -326,8 +326,8 @@ const EN: TextesMasterclasses = {
     stephane: {
       badge: "Smoker · Grill · Plancha",
       presentation: "Pitmaster and trainer, at the show since the very first edition",
-      titre: "Spices and rubs: the right move at the right time",
-      court: "Spices and rubs: smoker, grill, plancha",
+      titre: "Spices & rubs: the pitmasters' secrets",
+      court: "Spices & rubs: the pitmasters' secrets",
       accroche:
         "The same spice blend can transform a cut in the smoker and burn in thirty seconds on a plancha. Stéphane gives you the rules to season right, whatever the cooking method.",
       programme: [
@@ -342,8 +342,8 @@ const EN: TextesMasterclasses = {
     lorenzo: {
       badge: "Neapolitan pizza",
       presentation: "Pizzaiolo, founder of Lafrenchpizza",
-      titre: "Master Neapolitan pizza dough, like a pro",
-      court: "Neapolitan pizza dough",
+      titre: "The pizzaiolos' secrets: Neapolitan pizza",
+      court: "The pizzaiolos' secrets: Neapolitan pizza",
       accroche:
         "A Neapolitan pizza is almost entirely about its dough. Lorenzo explains each ingredient and fermentation, then you make a dough you'll be able to make again at home.",
       programme: [
@@ -358,8 +358,8 @@ const EN: TextesMasterclasses = {
     raphael: {
       badge: "Argentine meats",
       presentation: "Pitmaster, followed by one of the largest barbecue communities in France",
-      titre: "Argentine meats: choose, season, cook",
-      court: "Cooking Argentine meats",
+      titre: "All about Argentinian asado (class and tasting)",
+      court: "All about Argentinian asado (class and tasting)",
       accroche:
         "Cuts you rarely see here, minimal seasoning and patient cooking. Rafa teaches you to choose and cook them: well seared outside, tender inside.",
       programme: [
@@ -448,8 +448,8 @@ const ES: TextesMasterclasses = {
     stephane: {
       badge: "Ahumador · Parrilla · Plancha",
       presentation: "Pitmaster y formador, en el salón desde la primera edición",
-      titre: "Especias y rubs: el gesto justo en el momento justo",
-      court: "Especias y rubs: ahumador, parrilla, plancha",
+      titre: "Especias y rubs: los secretos de los pitmasters",
+      court: "Especias y rubs: los secretos de los pitmasters",
       accroche:
         "Una misma mezcla de especias puede realzar una pieza en el ahumador y quemarse en treinta segundos en una plancha. Stéphane te da las reglas para sazonar bien, sea cual sea la cocción.",
       programme: [
@@ -464,8 +464,8 @@ const ES: TextesMasterclasses = {
     lorenzo: {
       badge: "Pizza napolitana",
       presentation: "Pizzaiolo, creador de Lafrenchpizza",
-      titre: "Domina la masa de pizza napolitana, como un profesional",
-      court: "Masa de pizza napolitana",
+      titre: "Los secretos de los pizzaiolos: la pizza napolitana",
+      court: "Los secretos de los pizzaiolos: la pizza napolitana",
       accroche:
         "Una pizza napolitana depende casi por completo de su masa. Lorenzo te explica cada ingrediente y la fermentación, y luego preparas una masa que sabrás repetir en casa.",
       programme: [
@@ -480,8 +480,8 @@ const ES: TextesMasterclasses = {
     raphael: {
       badge: "Carnes argentinas",
       presentation: "Pitmaster, seguido por una de las mayores comunidades de barbacoa de Francia",
-      titre: "Las carnes argentinas: elegir, sazonar, cocinar",
-      court: "Cocción de carnes argentinas",
+      titre: "Todo sobre el asado argentino (clase con degustación)",
+      court: "Todo sobre el asado argentino (clase con degustación)",
       accroche:
         "Cortes poco habituales aquí, un sazonado mínimo y una cocción paciente. Rafa te enseña a elegirlos y a cocinarlos: bien sellados por fuera, jugosos por dentro.",
       programme: [
@@ -570,8 +570,8 @@ const DE: TextesMasterclasses = {
     stephane: {
       badge: "Smoker · Grill · Plancha",
       presentation: "Pitmaster und Trainer, seit der ersten Ausgabe auf der Messe",
-      titre: "Gewürze und Rubs: der richtige Griff im richtigen Moment",
-      court: "Gewürze und Rubs: Smoker, Grill, Plancha",
+      titre: "Gewürze & Rubs: die Geheimnisse der Pitmaster",
+      court: "Gewürze & Rubs: die Geheimnisse der Pitmaster",
       accroche:
         "Dieselbe Gewürzmischung kann ein Stück im Smoker veredeln und auf der Plancha in dreißig Sekunden verbrennen. Stéphane gibt dir die Regeln, um richtig zu würzen, egal wie du garst.",
       programme: [
@@ -586,8 +586,8 @@ const DE: TextesMasterclasses = {
     lorenzo: {
       badge: "Neapolitanische Pizza",
       presentation: "Pizzaiolo, Gründer von Lafrenchpizza",
-      titre: "Neapolitanischen Pizzateig meistern, wie ein Profi",
-      court: "Neapolitanischer Pizzateig",
+      titre: "Die Geheimnisse der Pizzaioli: die neapolitanische Pizza",
+      court: "Die Geheimnisse der Pizzaioli: die neapolitanische Pizza",
       accroche:
         "Bei einer neapolitanischen Pizza kommt es fast nur auf den Teig an. Lorenzo erklärt dir jede Zutat und die Gärung, dann machst du einen Teig, den du zu Hause nachmachen kannst.",
       programme: [
@@ -602,8 +602,8 @@ const DE: TextesMasterclasses = {
     raphael: {
       badge: "Argentinisches Fleisch",
       presentation: "Pitmaster mit einer der größten Barbecue-Communitys Frankreichs",
-      titre: "Argentinisches Fleisch: auswählen, würzen, garen",
-      court: "Argentinisches Fleisch garen",
+      titre: "Alles über argentinisches Asado (Kurs mit Verkostung)",
+      court: "Alles über argentinisches Asado (Kurs mit Verkostung)",
       accroche:
         "Zuschnitte, die man bei uns selten sieht, sparsames Würzen und geduldiges Garen. Rafa zeigt dir, wie du sie auswählst und garst: außen kräftig angebraten, innen zart.",
       programme: [
@@ -695,8 +695,8 @@ const NL: TextesMasterclasses = {
     stephane: {
       badge: "Smoker · Grill · Plancha",
       presentation: "Pitmaster en trainer, sinds de eerste editie op de beurs",
-      titre: "Specerijen en rubs: de juiste handeling op het juiste moment",
-      court: "Specerijen en rubs: smoker, grill, plancha",
+      titre: "Specerijen & rubs: de geheimen van de pitmasters",
+      court: "Specerijen & rubs: de geheimen van de pitmasters",
       accroche:
         "Eenzelfde kruidenmix kan een stuk vlees in de smoker naar een hoger niveau tillen en op een plancha in dertig seconden verbranden. Stéphane geeft je de regels om goed te kruiden, welke bereiding je ook kiest.",
       programme: [
@@ -711,8 +711,8 @@ const NL: TextesMasterclasses = {
     lorenzo: {
       badge: "Napolitaanse pizza",
       presentation: "Pizzaiolo, oprichter van Lafrenchpizza",
-      titre: "Napolitaans pizzadeeg maken, als een pro",
-      court: "Napolitaans pizzadeeg",
+      titre: "De geheimen van de pizzaioli: de Napolitaanse pizza",
+      court: "De geheimen van de pizzaioli: de Napolitaanse pizza",
       accroche:
         "Bij een Napolitaanse pizza draait bijna alles om het deeg. Lorenzo legt je elk ingrediënt en de fermentatie uit, daarna maak je een deeg dat je thuis kunt namaken.",
       programme: [
@@ -727,8 +727,8 @@ const NL: TextesMasterclasses = {
     raphael: {
       badge: "Argentijns vlees",
       presentation: "Pitmaster, gevolgd door een van de grootste barbecuecommunity's van Frankrijk",
-      titre: "Argentijns vlees: kiezen, kruiden, garen",
-      court: "Argentijns vlees bereiden",
+      titre: "Alles over Argentijnse asado (les met proeverij)",
+      court: "Alles over Argentijnse asado (les met proeverij)",
       accroche:
         "Stukken die je hier zelden ziet, minimaal kruiden en geduldig garen. Rafa leert je ze te kiezen en te bereiden: buiten mooi dichtgeschroeid, binnen mals.",
       programme: [
@@ -817,8 +817,8 @@ const PT: TextesMasterclasses = {
     stephane: {
       badge: "Defumador · Grelha · Plancha",
       presentation: "Pitmaster e formador, no salão desde a primeira edição",
-      titre: "Especiarias e rubs: o gesto certo no momento certo",
-      court: "Especiarias e rubs: defumador, grelha, plancha",
+      titre: "Especiarias e rubs: os segredos dos pitmasters",
+      court: "Especiarias e rubs: os segredos dos pitmasters",
       accroche:
         "A mesma mistura de especiarias pode realçar uma peça no defumador e queimar em trinta segundos numa plancha. O Stéphane dá-te as regras para temperar bem, seja qual for a cozedura.",
       programme: [
@@ -833,8 +833,8 @@ const PT: TextesMasterclasses = {
     lorenzo: {
       badge: "Pizza napolitana",
       presentation: "Pizzaiolo, criador da Lafrenchpizza",
-      titre: "Dominar a massa de pizza napolitana, como um profissional",
-      court: "Massa de pizza napolitana",
+      titre: "Os segredos dos pizzaiolos: a pizza napolitana",
+      court: "Os segredos dos pizzaiolos: a pizza napolitana",
       accroche:
         "Uma pizza napolitana depende quase toda da massa. O Lorenzo explica-te cada ingrediente e a fermentação, e depois fazes uma massa que vais saber repetir em casa.",
       programme: [
@@ -849,8 +849,8 @@ const PT: TextesMasterclasses = {
     raphael: {
       badge: "Carnes argentinas",
       presentation: "Pitmaster, seguido por uma das maiores comunidades de barbecue de França",
-      titre: "As carnes argentinas: escolher, temperar, cozinhar",
-      court: "Cozedura de carnes argentinas",
+      titre: "Tudo sobre o asado argentino (aula com degustação)",
+      court: "Tudo sobre o asado argentino (aula com degustação)",
       accroche:
         "Cortes pouco vistos por cá, um tempero minimalista e uma cozedura paciente. O Rafa ensina-te a escolhê-los e a cozinhá-los: bem selados por fora, suculentos por dentro.",
       programme: [
@@ -939,8 +939,8 @@ const IT: TextesMasterclasses = {
     stephane: {
       badge: "Affumicatore · Griglia · Plancha",
       presentation: "Pitmaster e formatore, al salone dalla prima edizione",
-      titre: "Spezie e rub: il gesto giusto al momento giusto",
-      court: "Spezie e rub: affumicatore, griglia, plancha",
+      titre: "Spezie e rub: i segreti dei pitmaster",
+      court: "Spezie e rub: i segreti dei pitmaster",
       accroche:
         "Lo stesso mix di spezie può esaltare un taglio nell'affumicatore e bruciare in trenta secondi su una plancha. Stéphane ti dà le regole per condire nel modo giusto, qualunque sia la cottura.",
       programme: [
@@ -955,8 +955,8 @@ const IT: TextesMasterclasses = {
     lorenzo: {
       badge: "Pizza napoletana",
       presentation: "Pizzaiolo, fondatore di Lafrenchpizza",
-      titre: "L'impasto della pizza napoletana, come un professionista",
-      court: "Impasto per pizza napoletana",
+      titre: "I segreti dei pizzaioli: la pizza napoletana",
+      court: "I segreti dei pizzaioli: la pizza napoletana",
       accroche:
         "Una pizza napoletana si gioca quasi tutta sull'impasto. Lorenzo ti spiega ogni ingrediente e la fermentazione, poi prepari un impasto che saprai rifare a casa.",
       programme: [
@@ -971,8 +971,8 @@ const IT: TextesMasterclasses = {
     raphael: {
       badge: "Carni argentine",
       presentation: "Pitmaster, seguito da una delle più grandi community di barbecue in Francia",
-      titre: "Le carni argentine: scegliere, condire, cuocere",
-      court: "Cottura delle carni argentine",
+      titre: "Tutto sull'asado argentino (corso con degustazione)",
+      court: "Tutto sull'asado argentino (corso con degustazione)",
       accroche:
         "Tagli che da noi si vedono poco, un condimento essenziale e una cottura paziente. Rafa ti insegna a sceglierli e a cuocerli: ben rosolati fuori, teneri dentro.",
       programme: [
