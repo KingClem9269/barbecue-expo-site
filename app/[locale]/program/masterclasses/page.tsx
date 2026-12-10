@@ -230,11 +230,13 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
                     {t.carte.deuxPoints}
                     {m.reparsAvec}
                   </p>
-                  <p>
-                    <strong className="font-semibold">{t.carte.degustation}</strong>
-                    {t.carte.deuxPoints}
-                    {m.degustation}
-                  </p>
+                  {m.degustation && (
+                    <p>
+                      <strong className="font-semibold">{t.carte.degustation}</strong>
+                      {t.carte.deuxPoints}
+                      {m.degustation}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">

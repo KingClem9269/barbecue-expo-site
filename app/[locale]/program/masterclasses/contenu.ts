@@ -93,7 +93,8 @@ type Masterclass = {
   accroche: string;
   programme: { titre: string; texte: string }[];
   reparsAvec: string;
-  degustation: string;
+  /** absent quand la dégustation est déjà une étape de la liste (cours-dégustation de Rafa) */
+  degustation?: string;
   format: string;
 };
 
@@ -187,9 +188,9 @@ const FR: TextesMasterclasses = {
     titre: "Bon à savoir",
     cartes: [
       {
-        titre: "Une vraie session de pratique",
+        titre: "Pratique ou cours-dégustation",
         texte:
-          "Le chef montre chaque étape, puis tu la refais à ton poste avec ses conseils. Matériel et ingrédients sont fournis : tu viens les mains libres. Chaque session se termine par une dégustation.",
+          "Avec Stéphane et Lorenzo, le chef montre chaque étape, puis tu la refais à ton poste avec ses conseils. Avec Rafa, c'est un cours-dégustation : il cuisine devant toi, t'explique tout et tu goûtes chaque pièce. Matériel et ingrédients sont fournis : tu viens les mains libres, et la dégustation est toujours comprise.",
       },
       {
         titre: "Réservation et billet d'entrée",
@@ -243,14 +244,13 @@ const FR: TextesMasterclasses = {
       titre: "Tout savoir sur l'asado argentin (cours-dégustation)",
       court: "Tout savoir sur l'asado argentin (cours-dégustation)",
       accroche:
-        "Des morceaux qu'on voit peu chez nous, un assaisonnement minimaliste et une cuisson patiente. Rafa t'apprend à les choisir et à les cuire : bien saisis dehors, fondants à cœur.",
+        "Des morceaux qu'on voit peu chez nous, un assaisonnement minimaliste et une cuisson patiente. Rafa cuisine l'asado devant toi, t'explique chaque geste, et tu goûtes au fil du cours.",
       programme: [
-        { titre: "Morceaux", texte: "reconnaître les pièces argentines et les parer" },
-        { titre: "Assaisonnement", texte: "saler au bon moment et préparer un chimichurri" },
-        { titre: "Cuisson et service", texte: "gérer la chaleur, laisser reposer, trancher" },
+        { titre: "Les morceaux", texte: "reconnaître les pièces de l'asado et savoir les choisir" },
+        { titre: "Le feu et la cuisson", texte: "le sel, la braise et le repos, expliqués pendant que Rafa cuisine" },
+        { titre: "La dégustation", texte: "chaque pièce tranchée minute, avec son chimichurri" },
       ],
-      reparsAvec: "les bases pour cuisiner les viandes argentines chez toi.",
-      degustation: "des viandes tranchées minute et leur chimichurri.",
+      reparsAvec: "les bases pour réussir un asado chez toi.",
       format: "cours-dégustation",
     },
   },
@@ -309,9 +309,9 @@ const EN: TextesMasterclasses = {
     titre: "Good to know",
     cartes: [
       {
-        titre: "A real hands-on session",
+        titre: "Hands-on or class and tasting",
         texte:
-          "The chef shows each step, then you redo it at your own station with their advice. Equipment and ingredients are provided: just bring yourself. Every session ends with a tasting.",
+          "With Stéphane and Lorenzo, the chef shows each step, then you redo it at your own station with their advice. With Rafa, it's a class and tasting: he cooks in front of you, explains everything and you taste each cut. Equipment and ingredients are provided: just bring yourself, and the tasting is always included.",
       },
       {
         titre: "Booking and entry ticket",
@@ -365,14 +365,13 @@ const EN: TextesMasterclasses = {
       titre: "All about Argentinian asado (class and tasting)",
       court: "All about Argentinian asado (class and tasting)",
       accroche:
-        "Cuts you rarely see here, minimal seasoning and patient cooking. Rafa teaches you to choose and cook them: well seared outside, tender inside.",
+        "Cuts you rarely see here, minimal seasoning and patient cooking. Rafa cooks the asado in front of you, explains every move, and you taste as the class goes on.",
       programme: [
-        { titre: "Cuts", texte: "recognise the Argentine cuts and trim them" },
-        { titre: "Seasoning", texte: "salt at the right time and make a chimichurri" },
-        { titre: "Cooking and serving", texte: "manage the heat, rest, slice" },
+        { titre: "Cuts", texte: "recognise the asado cuts and know how to choose them" },
+        { titre: "Fire and cooking", texte: "salt, embers and resting, explained while Rafa cooks" },
+        { titre: "Tasting", texte: "each cut sliced to order, with its chimichurri" },
       ],
-      reparsAvec: "the basics to cook Argentine meats at home.",
-      degustation: "meats sliced to order with their chimichurri.",
+      reparsAvec: "the basics for a great asado at home.",
       format: "class and tasting",
     },
   },
@@ -431,9 +430,9 @@ const ES: TextesMasterclasses = {
     titre: "Información útil",
     cartes: [
       {
-        titre: "Una auténtica sesión práctica",
+        titre: "Práctica o clase con degustación",
         texte:
-          "El chef enseña cada paso y luego tú lo repites en tu puesto con sus consejos. El material y los ingredientes están incluidos: vienes con las manos libres. Cada sesión termina con una degustación.",
+          "Con Stéphane y Lorenzo, el chef enseña cada paso y luego tú lo repites en tu puesto con sus consejos. Con Rafa es una clase con degustación: cocina delante de ti, te lo explica todo y pruebas cada pieza. El material y los ingredientes los ponemos nosotros: vienes con las manos libres, y la degustación siempre está incluida.",
       },
       {
         titre: "Reserva y entrada al salón",
@@ -487,14 +486,13 @@ const ES: TextesMasterclasses = {
       titre: "Todo sobre el asado argentino (clase con degustación)",
       court: "Todo sobre el asado argentino (clase con degustación)",
       accroche:
-        "Cortes poco habituales aquí, un sazonado mínimo y una cocción paciente. Rafa te enseña a elegirlos y a cocinarlos: bien sellados por fuera, jugosos por dentro.",
+        "Cortes poco habituales aquí, un sazonado mínimo y una cocción paciente. Rafa cocina el asado delante de ti, te explica cada gesto y vas probando a lo largo de la clase.",
       programme: [
-        { titre: "Cortes", texte: "reconocer los cortes argentinos y limpiarlos" },
-        { titre: "Sazonado", texte: "salar en el momento justo y preparar un chimichurri" },
-        { titre: "Cocción y servicio", texte: "controlar el calor, dejar reposar, cortar" },
+        { titre: "Los cortes", texte: "reconocer los cortes del asado y saber elegirlos" },
+        { titre: "El fuego y la cocción", texte: "la sal, las brasas y el reposo, explicados mientras Rafa cocina" },
+        { titre: "La degustación", texte: "cada pieza cortada al momento, con su chimichurri" },
       ],
-      reparsAvec: "las bases para cocinar carnes argentinas en casa.",
-      degustation: "carnes cortadas al momento con su chimichurri.",
+      reparsAvec: "las bases para hacer un buen asado en casa.",
       format: "clase con degustación",
     },
   },
@@ -553,9 +551,9 @@ const DE: TextesMasterclasses = {
     titre: "Gut zu wissen",
     cartes: [
       {
-        titre: "Echte Praxis",
+        titre: "Praxis oder Kurs mit Verkostung",
         texte:
-          "Der Chef zeigt jeden Schritt, dann machst du ihn an deiner Station mit seinen Tipps nach. Ausrüstung und Zutaten werden gestellt: Du kommst mit leeren Händen. Jede Session endet mit einer Verkostung.",
+          "Bei Stéphane und Lorenzo zeigt der Chef jeden Schritt, dann machst du ihn an deiner Station mit seinen Tipps nach. Bei Rafa ist es ein Kurs mit Verkostung: Er grillt vor deinen Augen, erklärt alles, und du probierst jedes Stück. Ausrüstung und Zutaten werden gestellt: Du kommst mit leeren Händen, und die Verkostung ist immer inklusive.",
       },
       {
         titre: "Buchung und Eintrittskarte",
@@ -609,14 +607,13 @@ const DE: TextesMasterclasses = {
       titre: "Alles über argentinisches Asado (Kurs mit Verkostung)",
       court: "Alles über argentinisches Asado (Kurs mit Verkostung)",
       accroche:
-        "Zuschnitte, die man bei uns selten sieht, sparsames Würzen und geduldiges Garen. Rafa zeigt dir, wie du sie auswählst und garst: außen kräftig angebraten, innen zart.",
+        "Zuschnitte, die man bei uns selten sieht, sparsames Würzen und geduldiges Garen. Rafa grillt das Asado vor deinen Augen, erklärt jeden Handgriff, und du probierst im Laufe des Kurses.",
       programme: [
-        { titre: "Zuschnitte", texte: "die argentinischen Stücke erkennen und parieren" },
-        { titre: "Würzen", texte: "im richtigen Moment salzen und ein Chimichurri zubereiten" },
-        { titre: "Garen und Servieren", texte: "die Hitze steuern, ruhen lassen, aufschneiden" },
+        { titre: "Die Stücke", texte: "die Asado-Stücke erkennen und richtig auswählen" },
+        { titre: "Feuer und Garen", texte: "Salz, Glut und Ruhezeit, erklärt, während Rafa grillt" },
+        { titre: "Die Verkostung", texte: "jedes Stück frisch aufgeschnitten, mit Chimichurri" },
       ],
-      reparsAvec: "die Grundlagen, um argentinisches Fleisch zu Hause zuzubereiten.",
-      degustation: "frisch aufgeschnittenes Fleisch mit Chimichurri.",
+      reparsAvec: "die Grundlagen für ein gelungenes Asado zu Hause.",
       format: "Kurs mit Verkostung",
     },
   },
@@ -678,9 +675,9 @@ const NL: TextesMasterclasses = {
     titre: "Goed om te weten",
     cartes: [
       {
-        titre: "Echt zelf aan de slag",
+        titre: "Zelf aan de slag of les met proeverij",
         texte:
-          "De chef laat elke stap zien, daarna doe je het zelf op je werkplek met zijn tips. Materiaal en ingrediënten worden voorzien: je komt met lege handen. Elke sessie eindigt met een proeverij.",
+          "Bij Stéphane en Lorenzo laat de chef elke stap zien, daarna doe je het zelf op je werkplek met zijn tips. Bij Rafa is het een les met proeverij: hij grilt voor je ogen, legt alles uit en je proeft elk stuk. Materiaal en ingrediënten worden voorzien: je komt met lege handen, en de proeverij is altijd inbegrepen.",
       },
       {
         titre: "Reservering en toegangsticket",
@@ -734,14 +731,13 @@ const NL: TextesMasterclasses = {
       titre: "Alles over Argentijnse asado (les met proeverij)",
       court: "Alles over Argentijnse asado (les met proeverij)",
       accroche:
-        "Stukken die je hier zelden ziet, minimaal kruiden en geduldig garen. Rafa leert je ze te kiezen en te bereiden: buiten mooi dichtgeschroeid, binnen mals.",
+        "Stukken die je hier zelden ziet, minimaal kruiden en geduldig garen. Rafa bereidt de asado voor je ogen, legt elke handeling uit en je proeft gaandeweg mee.",
       programme: [
-        { titre: "Stukken", texte: "de Argentijnse stukken herkennen en schoonmaken" },
-        { titre: "Kruiden", texte: "op het juiste moment zouten en een chimichurri maken" },
-        { titre: "Garen en serveren", texte: "de hitte beheersen, laten rusten, aansnijden" },
+        { titre: "De stukken", texte: "de stukken van de asado herkennen en leren kiezen" },
+        { titre: "Vuur en garen", texte: "zout, houtskool en rusttijd, uitgelegd terwijl Rafa grilt" },
+        { titre: "De proeverij", texte: "elk stuk vers aangesneden, met chimichurri" },
       ],
-      reparsAvec: "de basis om Argentijns vlees thuis te bereiden.",
-      degustation: "vers aangesneden vlees met chimichurri.",
+      reparsAvec: "de basis voor een geslaagde asado thuis.",
       format: "les met proeverij",
     },
   },
@@ -800,9 +796,9 @@ const PT: TextesMasterclasses = {
     titre: "Bom saber",
     cartes: [
       {
-        titre: "Uma verdadeira sessão prática",
+        titre: "Prática ou aula com degustação",
         texte:
-          "O chef mostra cada etapa e depois repetes na tua bancada com os conselhos dele. Material e ingredientes incluídos: vens de mãos livres. Cada sessão termina com uma degustação.",
+          "Com o Stéphane e o Lorenzo, o chef mostra cada etapa e depois repetes na tua bancada com os conselhos dele. Com o Rafa, é uma aula com degustação: cozinha à tua frente, explica tudo e provas cada peça. Material e ingredientes fornecidos: vens de mãos livres, e a degustação está sempre incluída.",
       },
       {
         titre: "Reserva e bilhete de entrada",
@@ -856,14 +852,13 @@ const PT: TextesMasterclasses = {
       titre: "Tudo sobre o asado argentino (aula com degustação)",
       court: "Tudo sobre o asado argentino (aula com degustação)",
       accroche:
-        "Cortes pouco vistos por cá, um tempero minimalista e uma cozedura paciente. O Rafa ensina-te a escolhê-los e a cozinhá-los: bem selados por fora, suculentos por dentro.",
+        "Cortes pouco vistos por cá, um tempero minimalista e uma cozedura paciente. O Rafa cozinha o asado à tua frente, explica cada gesto e vais provando ao longo da aula.",
       programme: [
-        { titre: "Cortes", texte: "reconhecer os cortes argentinos e limpá-los" },
-        { titre: "Tempero", texte: "salgar no momento certo e preparar um chimichurri" },
-        { titre: "Cozedura e serviço", texte: "controlar o calor, deixar repousar, fatiar" },
+        { titre: "Os cortes", texte: "reconhecer os cortes do asado e saber escolhê-los" },
+        { titre: "O fogo e a cozedura", texte: "o sal, as brasas e o repouso, explicados enquanto o Rafa cozinha" },
+        { titre: "A degustação", texte: "cada peça fatiada na hora, com o seu chimichurri" },
       ],
-      reparsAvec: "as bases para cozinhar carnes argentinas em casa.",
-      degustation: "carnes fatiadas na hora com o seu chimichurri.",
+      reparsAvec: "as bases para fazer um bom asado em casa.",
       format: "aula com degustação",
     },
   },
@@ -922,9 +917,9 @@ const IT: TextesMasterclasses = {
     titre: "Buono a sapersi",
     cartes: [
       {
-        titre: "Una vera sessione pratica",
+        titre: "Pratica o corso con degustazione",
         texte:
-          "Lo chef mostra ogni passaggio, poi lo rifai alla tua postazione con i suoi consigli. Attrezzatura e ingredienti sono forniti: vieni a mani libere. Ogni sessione si chiude con una degustazione.",
+          "Con Stéphane e Lorenzo, lo chef mostra ogni passaggio, poi lo rifai alla tua postazione con i suoi consigli. Con Rafa è un corso con degustazione: cucina davanti a te, ti spiega tutto e assaggi ogni taglio. Attrezzatura e ingredienti sono forniti: vieni a mani libere, e la degustazione è sempre compresa.",
       },
       {
         titre: "Prenotazione e biglietto d'ingresso",
@@ -978,14 +973,13 @@ const IT: TextesMasterclasses = {
       titre: "Tutto sull'asado argentino (corso con degustazione)",
       court: "Tutto sull'asado argentino (corso con degustazione)",
       accroche:
-        "Tagli che da noi si vedono poco, un condimento essenziale e una cottura paziente. Rafa ti insegna a sceglierli e a cuocerli: ben rosolati fuori, teneri dentro.",
+        "Tagli che da noi si vedono poco, un condimento essenziale e una cottura paziente. Rafa cucina l'asado davanti a te, ti spiega ogni gesto e assaggi man mano durante il corso.",
       programme: [
-        { titre: "Tagli", texte: "riconoscere i tagli argentini e rifilarli" },
-        { titre: "Condimento", texte: "salare al momento giusto e preparare un chimichurri" },
-        { titre: "Cottura e servizio", texte: "gestire il calore, far riposare, tagliare" },
+        { titre: "I tagli", texte: "riconoscere i tagli dell'asado e saperli scegliere" },
+        { titre: "Fuoco e cottura", texte: "sale, brace e riposo, spiegati mentre Rafa cucina" },
+        { titre: "La degustazione", texte: "ogni taglio affettato al momento, con il suo chimichurri" },
       ],
-      reparsAvec: "le basi per cucinare le carni argentine a casa.",
-      degustation: "carni tagliate al momento con il loro chimichurri.",
+      reparsAvec: "le basi per un asado riuscito a casa.",
       format: "corso con degustazione",
     },
   },
