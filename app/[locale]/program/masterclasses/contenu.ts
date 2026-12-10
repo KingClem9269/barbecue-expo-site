@@ -46,7 +46,8 @@ export const CHEFS: Record<IdChef, { nom: string; compte: string; photo: string;
   },
 };
 
-export const ORDRE_CHEFS: readonly IdChef[] = ["stephane", "lorenzo", "raphael"];
+/** Ordre des cartes : celui de la journée (Stéphane 10h00, Raphaël 12h15, Lorenzo 14h30). */
+export const ORDRE_CHEFS: readonly IdChef[] = ["stephane", "raphael", "lorenzo"];
 
 /** Horaires des sessions (emploi du temps du 10/12/2026, sessions de 1h30), par jour, dans l'ordre de la journée. */
 /** `complet` : session complète dans Bunny Hunter (à tenir à jour à la main avec la billetterie). */
@@ -66,16 +67,6 @@ export const PROGRAMME: Record<IdJour, readonly { heure: string; chef: IdChef; c
     { heure: "12h15", chef: "raphael" },
     { heure: "14h30", chef: "lorenzo" },
   ],
-};
-
-/**
- * Quatrième session du vendredi et du samedi (11 sessions en tout) : chef et
- * sujet annoncés plus tard, créneau « Chef à confirmer » de Bunny Hunter, pas
- * encore en vente. Pas de 4e session le dimanche (le salon ferme à 18h00).
- */
-export const A_CONFIRMER: Partial<Record<IdJour, string>> = {
-  vendredi: "16h30",
-  samedi: "16h30",
 };
 
 export const ORDRE_JOURS: readonly IdJour[] = ["vendredi", "samedi", "dimanche"];
@@ -247,7 +238,7 @@ const FR: TextesMasterclasses = {
       ],
       reparsAvec: "les bases pour cuisiner les viandes argentines chez toi.",
       degustation: "des viandes tranchées minute et leur chimichurri.",
-      format: "démonstration puis pratique",
+      format: "cours-dégustation",
     },
   },
 };
@@ -369,7 +360,7 @@ const EN: TextesMasterclasses = {
       ],
       reparsAvec: "the basics to cook Argentine meats at home.",
       degustation: "meats sliced to order with their chimichurri.",
-      format: "demonstration then practice",
+      format: "class and tasting",
     },
   },
 };
@@ -491,7 +482,7 @@ const ES: TextesMasterclasses = {
       ],
       reparsAvec: "las bases para cocinar carnes argentinas en casa.",
       degustation: "carnes cortadas al momento con su chimichurri.",
-      format: "demostración y después práctica",
+      format: "clase con degustación",
     },
   },
 };
@@ -613,7 +604,7 @@ const DE: TextesMasterclasses = {
       ],
       reparsAvec: "die Grundlagen, um argentinisches Fleisch zu Hause zuzubereiten.",
       degustation: "frisch aufgeschnittenes Fleisch mit Chimichurri.",
-      format: "erst Vorführung, dann Praxis",
+      format: "Kurs mit Verkostung",
     },
   },
 };
@@ -738,7 +729,7 @@ const NL: TextesMasterclasses = {
       ],
       reparsAvec: "de basis om Argentijns vlees thuis te bereiden.",
       degustation: "vers aangesneden vlees met chimichurri.",
-      format: "eerst demonstratie, dan praktijk",
+      format: "les met proeverij",
     },
   },
 };
@@ -860,7 +851,7 @@ const PT: TextesMasterclasses = {
       ],
       reparsAvec: "as bases para cozinhar carnes argentinas em casa.",
       degustation: "carnes fatiadas na hora com o seu chimichurri.",
-      format: "demonstração e depois prática",
+      format: "aula com degustação",
     },
   },
 };
@@ -982,7 +973,7 @@ const IT: TextesMasterclasses = {
       ],
       reparsAvec: "le basi per cucinare le carni argentine a casa.",
       degustation: "carni tagliate al momento con il loro chimichurri.",
-      format: "dimostrazione e poi pratica",
+      format: "corso con degustazione",
     },
   },
 };

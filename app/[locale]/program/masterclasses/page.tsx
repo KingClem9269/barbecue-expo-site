@@ -5,7 +5,6 @@ import Etiquette from "@/components/marque/Etiquette";
 import { Link } from "@/i18n/navigation";
 import { MODULE_BILLETTERIE } from "@/lib/module-billetterie";
 import { buildMetadata } from "@/lib/seo";
-import ProgrammeJours from "./ProgrammeJours";
 import { cn } from "@/lib/utils";
 import {
   CHEFS,
@@ -24,8 +23,8 @@ import {
 
 /**
  * Page Masterclasses (maquette de décembre 2026, sans ses parties masquées) :
- * hero, chiffres, les trois masterclasses en cartes, le programme par jour et
- * « Bon à savoir ». Réservation : le module de vente de /billetterie, limité au
+ * hero, chiffres, les trois masterclasses en cartes (avec leurs créneaux) et
+ * « Bon à savoir ». Le programme par jour a été retiré le 2026-12-10. Réservation : le module de vente de /billetterie, limité au
  * lien de diffusion « Masterclass » (contenu.ts), à droite sur ordinateur.
  */
 
@@ -133,12 +132,6 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
             >
               {t.hero.choisir}
             </a>
-            <a
-              href="#programme"
-              className="inline-flex items-center justify-center border-2 border-papier/70 px-5 pt-2 pb-3.5 font-affiche text-lg md:text-xl uppercase leading-none text-papier transition-colors hover:bg-papier hover:text-charbon"
-            >
-              {t.hero.voirProgramme}
-            </a>
           </div>
           <p className="text-sm text-papier/75">{t.hero.dates}</p>
         </div>
@@ -157,7 +150,7 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
       </section>
 
       {/*
-        Masterclasses, programme et « Bon à savoir » à gauche, module de vente
+        Masterclasses et « Bon à savoir » à gauche, module de vente
         collant à droite (comme /billetterie). Mobile : le module vient après
         les cartes, et la barre collée en bas de l'écran y mène.
       */}
@@ -291,11 +284,6 @@ export default async function MasterclassesPage({ params }: { params: Promise<{ 
         </aside>
 
         <div className="flex min-w-0 flex-col gap-14 md:gap-16 lg:col-start-1">
-          <section id="programme" className="flex scroll-mt-24 flex-col gap-6 rounded-lg bg-jaune/10 px-4 py-8 sm:px-6 md:px-8 md:py-10">
-            <h2 className="font-affiche font-normal uppercase text-4xl md:text-5xl leading-[0.9]">{t.programme.titre}</h2>
-            <ProgrammeJours t={t} />
-          </section>
-
           <section className="flex flex-col gap-6">
             <h2 className="font-affiche font-normal uppercase text-4xl md:text-5xl leading-[0.9]">{t.bonASavoir.titre}</h2>
             <ul className="flex flex-col gap-4">
