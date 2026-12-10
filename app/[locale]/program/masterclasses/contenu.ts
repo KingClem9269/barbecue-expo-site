@@ -48,23 +48,23 @@ export const CHEFS: Record<IdChef, { nom: string; compte: string; photo: string;
 
 export const ORDRE_CHEFS: readonly IdChef[] = ["stephane", "lorenzo", "raphael"];
 
-/** Horaires des sessions, par jour, dans l'ordre de la journée. */
+/** Horaires des sessions (emploi du temps du 9/12/2026, sessions de 1h30), par jour, dans l'ordre de la journée. */
 /** `complet` : session complète dans Bunny Hunter (à tenir à jour à la main avec la billetterie). */
 export const PROGRAMME: Record<IdJour, readonly { heure: string; chef: IdChef; complet?: boolean }[]> = {
   vendredi: [
     { heure: "10h00", chef: "stephane", complet: true },
-    { heure: "12h15", chef: "lorenzo" },
-    { heure: "14h30", chef: "raphael" },
+    { heure: "12h15", chef: "raphael" },
+    { heure: "14h30", chef: "lorenzo" },
   ],
   samedi: [
-    { heure: "12h15", chef: "stephane" },
+    { heure: "10h00", chef: "stephane" },
+    { heure: "12h15", chef: "raphael" },
     { heure: "14h30", chef: "lorenzo" },
-    { heure: "16h45", chef: "raphael" },
   ],
   dimanche: [
     { heure: "10h00", chef: "stephane" },
-    { heure: "14h00", chef: "raphael" },
-    { heure: "16h00", chef: "lorenzo" },
+    { heure: "12h15", chef: "raphael" },
+    { heure: "14h30", chef: "lorenzo" },
   ],
 };
 
@@ -74,8 +74,9 @@ export const PROGRAMME: Record<IdJour, readonly { heure: string; chef: IdChef; c
  */
 export const A_CONFIRMER: Record<IdJour, string> = {
   vendredi: "16h45",
-  samedi: "10h00",
-  dimanche: "12h00",
+  samedi: "16h45",
+  // 16h30 et non 16h45 : le salon ferme à 18h00 le dimanche
+  dimanche: "16h30",
 };
 
 export const ORDRE_JOURS: readonly IdJour[] = ["vendredi", "samedi", "dimanche"];
@@ -148,7 +149,7 @@ const FR: TextesMasterclasses = {
   chiffres: [
     { valeur: "12", libelle: "masterclasses sur 3 jours" },
     { valeur: "20", libelle: "places maximum par session" },
-    { valeur: "1h45", libelle: "par session (1h30 le dimanche)" },
+    { valeur: "1h30", libelle: "par session" },
     { valeur: "100 %", libelle: "pratique, dégustation incluse" },
   ],
   liste: {
@@ -160,7 +161,7 @@ const FR: TextesMasterclasses = {
     reparsAvec: "Tu repars avec",
     degustation: "À la dégustation",
     deuxPoints: " : ",
-    duree: "1h45 (1h30 le dimanche)",
+    duree: "1h30",
     tousNiveaux: "tous niveaux",
     parPersonne: "par personne",
     reserverPlace: "Réserver ma place",
@@ -172,7 +173,7 @@ const FR: TextesMasterclasses = {
     samedi: { nom: "Samedi", court: "Sam.", date: "13 mars · 9h30 – 19h" },
     dimanche: { nom: "Dimanche", court: "Dim.", date: "14 mars · 9h30 – 18h" },
   },
-  heures: { separateur: "h", duree: { vendredi: "1h45", samedi: "1h45", dimanche: "1h30" } },
+  heures: { separateur: "h", duree: { vendredi: "1h30", samedi: "1h30", dimanche: "1h30" } },
   programme: {
     titre: "Le programme",
     complet: "Complet",
@@ -270,7 +271,7 @@ const EN: TextesMasterclasses = {
   chiffres: [
     { valeur: "12", libelle: "masterclasses over 3 days" },
     { valeur: "20", libelle: "seats max per session" },
-    { valeur: "1h45", libelle: "per session (1h30 on Sunday)" },
+    { valeur: "1h30", libelle: "per session" },
     { valeur: "100%", libelle: "hands-on, tasting included" },
   ],
   liste: {
@@ -282,7 +283,7 @@ const EN: TextesMasterclasses = {
     reparsAvec: "You leave with",
     degustation: "Tasting",
     deuxPoints: ": ",
-    duree: "1h45 (1h30 on Sunday)",
+    duree: "1h30",
     tousNiveaux: "all levels",
     parPersonne: "per person",
     reserverPlace: "Book my seat",
@@ -294,7 +295,7 @@ const EN: TextesMasterclasses = {
     samedi: { nom: "Saturday", court: "Sat.", date: "13 March · 9:30am – 7pm" },
     dimanche: { nom: "Sunday", court: "Sun.", date: "14 March · 9:30am – 6pm" },
   },
-  heures: { separateur: ":", duree: { vendredi: "1h45", samedi: "1h45", dimanche: "1h30" } },
+  heures: { separateur: ":", duree: { vendredi: "1h30", samedi: "1h30", dimanche: "1h30" } },
   programme: {
     titre: "The schedule",
     complet: "Sold out",
@@ -392,7 +393,7 @@ const ES: TextesMasterclasses = {
   chiffres: [
     { valeur: "12", libelle: "masterclasses en 3 días" },
     { valeur: "20", libelle: "plazas como máximo por sesión" },
-    { valeur: "1h45", libelle: "por sesión (1h30 el domingo)" },
+    { valeur: "1h30", libelle: "por sesión" },
     { valeur: "100 %", libelle: "práctica, degustación incluida" },
   ],
   liste: {
@@ -404,7 +405,7 @@ const ES: TextesMasterclasses = {
     reparsAvec: "Te llevas",
     degustation: "En la degustación",
     deuxPoints: ": ",
-    duree: "1 h 45 (1 h 30 el domingo)",
+    duree: "1 h 30",
     tousNiveaux: "todos los niveles",
     parPersonne: "por persona",
     reserverPlace: "Reservar mi plaza",
@@ -416,7 +417,7 @@ const ES: TextesMasterclasses = {
     samedi: { nom: "Sábado", court: "Sáb.", date: "13 de marzo · 9:30 – 19:00" },
     dimanche: { nom: "Domingo", court: "Dom.", date: "14 de marzo · 9:30 – 18:00" },
   },
-  heures: { separateur: ":", duree: { vendredi: "1 h 45", samedi: "1 h 45", dimanche: "1 h 30" } },
+  heures: { separateur: ":", duree: { vendredi: "1 h 30", samedi: "1 h 30", dimanche: "1 h 30" } },
   programme: {
     titre: "El programa",
     complet: "Completo",
@@ -514,7 +515,7 @@ const DE: TextesMasterclasses = {
   chiffres: [
     { valeur: "12", libelle: "Masterclasses an 3 Tagen" },
     { valeur: "20", libelle: "Plätze pro Session, höchstens" },
-    { valeur: "1:45", libelle: "Stunden pro Session (sonntags 1:30)" },
+    { valeur: "1:30", libelle: "Stunden pro Session" },
     { valeur: "100 %", libelle: "Praxis, Verkostung inklusive" },
   ],
   liste: {
@@ -526,7 +527,7 @@ const DE: TextesMasterclasses = {
     reparsAvec: "Du nimmst mit",
     degustation: "Zur Verkostung",
     deuxPoints: ": ",
-    duree: "1:45 Std. (sonntags 1:30 Std.)",
+    duree: "1:30 Std.",
     tousNiveaux: "alle Niveaus",
     parPersonne: "pro Person",
     reserverPlace: "Meinen Platz buchen",
@@ -538,7 +539,7 @@ const DE: TextesMasterclasses = {
     samedi: { nom: "Samstag", court: "Sa.", date: "13. März · 9:30 – 19:00 Uhr" },
     dimanche: { nom: "Sonntag", court: "So.", date: "14. März · 9:30 – 18:00 Uhr" },
   },
-  heures: { separateur: ":", duree: { vendredi: "1:45 Std.", samedi: "1:45 Std.", dimanche: "1:30 Std." } },
+  heures: { separateur: ":", duree: { vendredi: "1:30 Std.", samedi: "1:30 Std.", dimanche: "1:30 Std." } },
   programme: {
     titre: "Das Programm",
     complet: "Ausgebucht",
@@ -636,7 +637,7 @@ const NL: TextesMasterclasses = {
   chiffres: [
     { valeur: "12", libelle: "masterclasses in 3 dagen" },
     { valeur: "20", libelle: "plaatsen per sessie, maximaal" },
-    { valeur: "1u45", libelle: "per sessie (zondag 1u30)" },
+    { valeur: "1u30", libelle: "per sessie" },
     { valeur: "100 %", libelle: "praktijk, proeverij inbegrepen" },
   ],
   liste: {
@@ -648,7 +649,7 @@ const NL: TextesMasterclasses = {
     reparsAvec: "Je gaat naar huis met",
     degustation: "Op de proeverij",
     deuxPoints: ": ",
-    duree: "1u45 (zondag 1u30)",
+    duree: "1u30",
     tousNiveaux: "alle niveaus",
     parPersonne: "per persoon",
     reserverPlace: "Mijn plaats reserveren",
@@ -660,7 +661,7 @@ const NL: TextesMasterclasses = {
     samedi: { nom: "Zaterdag", court: "za", date: "13 maart · 9.30 – 19.00 uur" },
     dimanche: { nom: "Zondag", court: "zo", date: "14 maart · 9.30 – 18.00 uur" },
   },
-  heures: { separateur: ".", duree: { vendredi: "1u45", samedi: "1u45", dimanche: "1u30" } },
+  heures: { separateur: ".", duree: { vendredi: "1u30", samedi: "1u30", dimanche: "1u30" } },
   programme: {
     titre: "Het programma",
     complet: "Volgeboekt",
@@ -761,7 +762,7 @@ const PT: TextesMasterclasses = {
   chiffres: [
     { valeur: "12", libelle: "masterclasses em 3 dias" },
     { valeur: "20", libelle: "lugares no máximo por sessão" },
-    { valeur: "1h45", libelle: "por sessão (1h30 ao domingo)" },
+    { valeur: "1h30", libelle: "por sessão" },
     { valeur: "100 %", libelle: "prática, degustação incluída" },
   ],
   liste: {
@@ -773,7 +774,7 @@ const PT: TextesMasterclasses = {
     reparsAvec: "Levas contigo",
     degustation: "Na degustação",
     deuxPoints: ": ",
-    duree: "1h45 (1h30 ao domingo)",
+    duree: "1h30",
     tousNiveaux: "todos os níveis",
     parPersonne: "por pessoa",
     reserverPlace: "Reservar o meu lugar",
@@ -785,7 +786,7 @@ const PT: TextesMasterclasses = {
     samedi: { nom: "Sábado", court: "Sáb.", date: "13 de março · 9h30 – 19h" },
     dimanche: { nom: "Domingo", court: "Dom.", date: "14 de março · 9h30 – 18h" },
   },
-  heures: { separateur: "h", duree: { vendredi: "1h45", samedi: "1h45", dimanche: "1h30" } },
+  heures: { separateur: "h", duree: { vendredi: "1h30", samedi: "1h30", dimanche: "1h30" } },
   programme: {
     titre: "O programa",
     complet: "Esgotado",
@@ -883,7 +884,7 @@ const IT: TextesMasterclasses = {
   chiffres: [
     { valeur: "12", libelle: "masterclass in 3 giorni" },
     { valeur: "20", libelle: "posti al massimo per sessione" },
-    { valeur: "1h45", libelle: "per sessione (1h30 la domenica)" },
+    { valeur: "1h30", libelle: "per sessione" },
     { valeur: "100 %", libelle: "pratica, degustazione inclusa" },
   ],
   liste: {
@@ -895,7 +896,7 @@ const IT: TextesMasterclasses = {
     reparsAvec: "Porti a casa",
     degustation: "In degustazione",
     deuxPoints: ": ",
-    duree: "1h45 (1h30 la domenica)",
+    duree: "1h30",
     tousNiveaux: "tutti i livelli",
     parPersonne: "a persona",
     reserverPlace: "Prenota il mio posto",
@@ -907,7 +908,7 @@ const IT: TextesMasterclasses = {
     samedi: { nom: "Sabato", court: "Sab.", date: "13 marzo · 9:30 – 19:00" },
     dimanche: { nom: "Domenica", court: "Dom.", date: "14 marzo · 9:30 – 18:00" },
   },
-  heures: { separateur: ":", duree: { vendredi: "1h45", samedi: "1h45", dimanche: "1h30" } },
+  heures: { separateur: ":", duree: { vendredi: "1h30", samedi: "1h30", dimanche: "1h30" } },
   programme: {
     titre: "Il programma",
     complet: "Esaurito",
