@@ -5,7 +5,7 @@
  *
  * Réservation : module Bunny Hunter de la billetterie grand public intégré à
  * la page (comme sur /billetterie), limité au lien de diffusion « Masterclass »
- * (les sessions, à 80 € ou 120 € selon le chef, plus les pass d'entrée proposés
+ * (les sessions, de 80 € à 130 € selon le chef, plus les pass d'entrée proposés
  * sur tous les liens).
  */
 
@@ -25,7 +25,7 @@ export const PLACES_SESSION = 20;
 export type IdChef = "stephane" | "lorenzo" | "raphael";
 
 /** Prix d'une session de chaque chef (€ TTC), à tenir identique à Bunny Hunter. */
-export const PRIX_SESSION: Record<IdChef, number> = { stephane: 120, lorenzo: 80, raphael: 120 };
+export const PRIX_SESSION: Record<IdChef, number> = { stephane: 90, lorenzo: 80, raphael: 130 };
 /** Le prix le plus bas, pour « dès … » sur le bouton collé en bas de l'écran mobile. */
 export const PRIX_MINI = Math.min(...Object.values(PRIX_SESSION));
 export type IdJour = "vendredi" | "samedi" | "dimanche";
