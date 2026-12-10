@@ -4,10 +4,13 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { A_CONFIRMER, CHEFS, ORDRE_JOURS, PROGRAMME, type IdChef, type IdJour, type TextesMasterclasses } from "./contenu";
 
-/** Sessions d'un jour dans l'ordre de la journée, avec le créneau « chef à confirmer ». */
+/** Sessions d'un jour dans l'ordre de la journée, avec le créneau « chef à confirmer » s'il y en a un. */
 function sessionsDuJour(jour: IdJour): { heure: string; chef: IdChef | null; complet?: boolean }[] {
   const cle = (h: string) => h.padStart(5, "0");
-  return [...PROGRAMME[jour], { heure: A_CONFIRMER[jour], chef: null }].sort((a, b) => cle(a.heure).localeCompare(cle(b.heure)));
+  const aConfirmer = A_CONFIRMER[jour];
+  return [...PROGRAMME[jour], ...(aConfirmer ? [{ heure: aConfirmer, chef: null }] : [])].sort((a, b) =>
+    cle(a.heure).localeCompare(cle(b.heure)),
+  );
 }
 
 /**

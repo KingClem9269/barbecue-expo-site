@@ -48,7 +48,7 @@ export const CHEFS: Record<IdChef, { nom: string; compte: string; photo: string;
 
 export const ORDRE_CHEFS: readonly IdChef[] = ["stephane", "lorenzo", "raphael"];
 
-/** Horaires des sessions (emploi du temps du 9/12/2026, sessions de 1h30), par jour, dans l'ordre de la journée. */
+/** Horaires des sessions (emploi du temps du 10/12/2026, sessions de 1h30), par jour, dans l'ordre de la journée. */
 /** `complet` : session complète dans Bunny Hunter (à tenir à jour à la main avec la billetterie). */
 export const PROGRAMME: Record<IdJour, readonly { heure: string; chef: IdChef; complet?: boolean }[]> = {
   vendredi: [
@@ -69,14 +69,13 @@ export const PROGRAMME: Record<IdJour, readonly { heure: string; chef: IdChef; c
 };
 
 /**
- * Quatrième session de chaque jour (12 en tout) : chef et sujet annoncés plus
- * tard, créneau « Chef à confirmer » de Bunny Hunter, pas encore en vente.
+ * Quatrième session du vendredi et du samedi (11 sessions en tout) : chef et
+ * sujet annoncés plus tard, créneau « Chef à confirmer » de Bunny Hunter, pas
+ * encore en vente. Pas de 4e session le dimanche (le salon ferme à 18h00).
  */
-export const A_CONFIRMER: Record<IdJour, string> = {
-  vendredi: "16h45",
-  samedi: "16h45",
-  // 16h30 et non 16h45 : le salon ferme à 18h00 le dimanche
-  dimanche: "16h30",
+export const A_CONFIRMER: Partial<Record<IdJour, string>> = {
+  vendredi: "16h30",
+  samedi: "16h30",
 };
 
 export const ORDRE_JOURS: readonly IdJour[] = ["vendredi", "samedi", "dimanche"];
@@ -135,7 +134,7 @@ const FR: TextesMasterclasses = {
   meta: {
     titre: "Masterclasses · Barbecue Expo 2027",
     description:
-      "Épices et rubs, pizza napolitaine, viandes argentines : douze masterclasses sur trois jours au Barbecue Expo, 20 places par session, dégustation incluse.",
+      "Épices et rubs, pizza napolitaine, viandes argentines : onze masterclasses sur trois jours au Barbecue Expo, 20 places par session, dégustation incluse.",
   },
   hero: {
     surtitre: "Masterclasses",
@@ -147,7 +146,7 @@ const FR: TextesMasterclasses = {
     dates: "12 · 13 · 14 mars 2027 · Parc Floral de Paris",
   },
   chiffres: [
-    { valeur: "12", libelle: "masterclasses sur 3 jours" },
+    { valeur: "11", libelle: "masterclasses sur 3 jours" },
     { valeur: "20", libelle: "places maximum par session" },
     { valeur: "1h30", libelle: "par session" },
     { valeur: "100 %", libelle: "pratique, dégustation incluse" },
@@ -257,7 +256,7 @@ const EN: TextesMasterclasses = {
   meta: {
     titre: "Masterclasses · Barbecue Expo 2027",
     description:
-      "Spices and rubs, Neapolitan pizza, Argentine meats: twelve masterclasses over three days at Barbecue Expo, 20 seats per session, tasting included.",
+      "Spices and rubs, Neapolitan pizza, Argentine meats: eleven masterclasses over three days at Barbecue Expo, 20 seats per session, tasting included.",
   },
   hero: {
     surtitre: "Masterclasses",
@@ -269,7 +268,7 @@ const EN: TextesMasterclasses = {
     dates: "12 · 13 · 14 March 2027 · Parc Floral de Paris",
   },
   chiffres: [
-    { valeur: "12", libelle: "masterclasses over 3 days" },
+    { valeur: "11", libelle: "masterclasses over 3 days" },
     { valeur: "20", libelle: "seats max per session" },
     { valeur: "1h30", libelle: "per session" },
     { valeur: "100%", libelle: "hands-on, tasting included" },
@@ -379,7 +378,7 @@ const ES: TextesMasterclasses = {
   meta: {
     titre: "Masterclasses · Barbecue Expo 2027",
     description:
-      "Especias y rubs, pizza napolitana, carnes argentinas: doce masterclasses en tres días en Barbecue Expo, 20 plazas por sesión, degustación incluida.",
+      "Especias y rubs, pizza napolitana, carnes argentinas: once masterclasses en tres días en Barbecue Expo, 20 plazas por sesión, degustación incluida.",
   },
   hero: {
     surtitre: "Masterclasses",
@@ -391,7 +390,7 @@ const ES: TextesMasterclasses = {
     dates: "12 · 13 · 14 de marzo de 2027 · Parc Floral de París",
   },
   chiffres: [
-    { valeur: "12", libelle: "masterclasses en 3 días" },
+    { valeur: "11", libelle: "masterclasses en 3 días" },
     { valeur: "20", libelle: "plazas como máximo por sesión" },
     { valeur: "1h30", libelle: "por sesión" },
     { valeur: "100 %", libelle: "práctica, degustación incluida" },
@@ -501,7 +500,7 @@ const DE: TextesMasterclasses = {
   meta: {
     titre: "Masterclasses · Barbecue Expo 2027",
     description:
-      "Gewürze und Rubs, neapolitanische Pizza, argentinisches Fleisch: zwölf Masterclasses an drei Tagen auf der Barbecue Expo, 20 Plätze pro Session, Verkostung inklusive.",
+      "Gewürze und Rubs, neapolitanische Pizza, argentinisches Fleisch: elf Masterclasses an drei Tagen auf der Barbecue Expo, 20 Plätze pro Session, Verkostung inklusive.",
   },
   hero: {
     surtitre: "Masterclasses",
@@ -513,7 +512,7 @@ const DE: TextesMasterclasses = {
     dates: "12. · 13. · 14. März 2027 · Parc Floral de Paris",
   },
   chiffres: [
-    { valeur: "12", libelle: "Masterclasses an 3 Tagen" },
+    { valeur: "11", libelle: "Masterclasses an 3 Tagen" },
     { valeur: "20", libelle: "Plätze pro Session, höchstens" },
     { valeur: "1:30", libelle: "Stunden pro Session" },
     { valeur: "100 %", libelle: "Praxis, Verkostung inklusive" },
@@ -623,7 +622,7 @@ const NL: TextesMasterclasses = {
   meta: {
     titre: "Masterclasses · Barbecue Expo 2027",
     description:
-      "Specerijen en rubs, Napolitaanse pizza, Argentijns vlees: twaalf masterclasses in drie dagen op Barbecue Expo, 20 plaatsen per sessie, proeverij inbegrepen.",
+      "Specerijen en rubs, Napolitaanse pizza, Argentijns vlees: elf masterclasses in drie dagen op Barbecue Expo, 20 plaatsen per sessie, proeverij inbegrepen.",
   },
   hero: {
     surtitre: "Masterclasses",
@@ -635,7 +634,7 @@ const NL: TextesMasterclasses = {
     dates: "12 · 13 · 14 maart 2027 · Parc Floral de Paris",
   },
   chiffres: [
-    { valeur: "12", libelle: "masterclasses in 3 dagen" },
+    { valeur: "11", libelle: "masterclasses in 3 dagen" },
     { valeur: "20", libelle: "plaatsen per sessie, maximaal" },
     { valeur: "1u30", libelle: "per sessie" },
     { valeur: "100 %", libelle: "praktijk, proeverij inbegrepen" },
@@ -748,7 +747,7 @@ const PT: TextesMasterclasses = {
   meta: {
     titre: "Masterclasses · Barbecue Expo 2027",
     description:
-      "Especiarias e rubs, pizza napolitana, carnes argentinas: doze masterclasses em três dias na Barbecue Expo, 20 lugares por sessão, degustação incluída.",
+      "Especiarias e rubs, pizza napolitana, carnes argentinas: onze masterclasses em três dias na Barbecue Expo, 20 lugares por sessão, degustação incluída.",
   },
   hero: {
     surtitre: "Masterclasses",
@@ -760,7 +759,7 @@ const PT: TextesMasterclasses = {
     dates: "12 · 13 · 14 de março de 2027 · Parc Floral de Paris",
   },
   chiffres: [
-    { valeur: "12", libelle: "masterclasses em 3 dias" },
+    { valeur: "11", libelle: "masterclasses em 3 dias" },
     { valeur: "20", libelle: "lugares no máximo por sessão" },
     { valeur: "1h30", libelle: "por sessão" },
     { valeur: "100 %", libelle: "prática, degustação incluída" },
@@ -870,7 +869,7 @@ const IT: TextesMasterclasses = {
   meta: {
     titre: "Masterclass · Barbecue Expo 2027",
     description:
-      "Spezie e rub, pizza napoletana, carni argentine: dodici masterclass in tre giorni al Barbecue Expo, 20 posti per sessione, degustazione inclusa.",
+      "Spezie e rub, pizza napoletana, carni argentine: undici masterclass in tre giorni al Barbecue Expo, 20 posti per sessione, degustazione inclusa.",
   },
   hero: {
     surtitre: "Masterclass",
@@ -882,7 +881,7 @@ const IT: TextesMasterclasses = {
     dates: "12 · 13 · 14 marzo 2027 · Parc Floral de Paris",
   },
   chiffres: [
-    { valeur: "12", libelle: "masterclass in 3 giorni" },
+    { valeur: "11", libelle: "masterclass in 3 giorni" },
     { valeur: "20", libelle: "posti al massimo per sessione" },
     { valeur: "1h30", libelle: "per sessione" },
     { valeur: "100 %", libelle: "pratica, degustazione inclusa" },
