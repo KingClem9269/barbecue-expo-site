@@ -999,10 +999,10 @@ export function contenu(locale: string): TextesMasterclasses {
 
 /**
  * `false` : la page n'affiche que le message « arrivent bientôt » (ni
- * sessions, ni programme, ni module de vente). Masquée le 2026-12-07 à la
- * demande de l'utilisateur ; repasser à `true` pour la rouvrir telle quelle.
+ * sessions, ni programme, ni module de vente). Masquée le 2026-12-07, rouverte
+ * le 2026-12-10 à la demande de l'utilisateur.
  */
-export const MASTERCLASSES_VISIBLES = false;
+export const MASTERCLASSES_VISIBLES = true;
 
 export type TextesBientot = { titre: [string, string]; texte: string; bouton: string };
 
