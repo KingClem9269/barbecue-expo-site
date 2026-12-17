@@ -49,33 +49,6 @@
                 "component": "chef-card"
               },
               {
-                "_uid": "12b2288b-3678-427e-9b6c-14432e7f5a5d",
-                "link": {
-                  "id": "",
-                  "url": "https://www.instagram.com/the_barbecue_dude_official/",
-                  "linktype": "url",
-                  "fieldtype": "multilink",
-                  "cached_url": "https://www.instagram.com/the_barbecue_dude_official/"
-                },
-                "name": "The Barbecue Dude",
-                "media": {
-                  "id": 144623244978042,
-                  "alt": "",
-                  "name": "",
-                  "focus": "",
-                  "title": "",
-                  "source": "",
-                  "filename": "/content/images/93d4ba5137_tim-oliver-schnettler-the-barbecue-dude-allemagne.jpg",
-                  "copyright": "",
-                  "fieldtype": "asset",
-                  "meta_data": {},
-                  "is_external_url": false
-                },
-                "stand": "271k Followers",
-                "country": "de",
-                "component": "chef-card"
-              },
-              {
                 "_uid": "7b130969-aa45-4df1-83a5-5dcda7fdeb68",
                 "link": {
                   "id": "",

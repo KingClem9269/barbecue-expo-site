@@ -48,54 +48,6 @@
     "portrait": "/content/images/pm-david-w-olson.jpg"
   },
   {
-    "slug": "the-barbecue-dude",
-    "name": "The Barbecue Dude",
-    "country": "de",
-    "specialty": "Wood-fire cooking",
-    "specialtyKey": "wood_fire",
-    "stand": "B07",
-    "bio_fr": "Avec 271 000 abonnés et un style flamboyant, The Barbecue Dude est devenu l'un des visages les plus reconnaissables du BBQ allemand. Son terrain de jeu : le feu ouvert, les grosses pièces de viande et l'émotion directe.",
-    "bio_en": "With 271,000 followers and a flamboyant style, The Barbecue Dude has become one of the most recognizable faces of German BBQ. His playground: open fire, large cuts of meat, and raw emotion.",
-    "bio_es": "Con 271 000 seguidores y un estilo extravagante, The Barbecue Dude se ha convertido en uno de los rostros más reconocibles del BBQ alemán. Su terreno de juego: el fuego abierto, las grandes piezas de carne y la emoción directa.",
-    "bio_de": "Mit 271.000 Followern und einem schillernden Stil ist The Barbecue Dude zu einem der bekanntesten Gesichter des deutschen BBQ geworden. Sein Spielfeld: offenes Feuer, große Fleischstücke und pure Emotion.",
-    "bio_nl": "Met 271.000 volgers en een flamboyante stijl is The Barbecue Dude een van de bekendste gezichten van de Duitse BBQ geworden. Zijn speelveld: open vuur, grote stukken vlees en pure emotie.",
-    "bio_pt": "Com 271 000 seguidores e um estilo extravagante, The Barbecue Dude tornou-se um dos rostos mais reconhecíveis do BBQ alemão. O seu terreno de jogo: o fogo aberto, as grandes peças de carne e a emoção em estado puro.",
-    "bio_it": "Con 271.000 follower e uno stile travolgente, The Barbecue Dude è diventato uno dei volti più riconoscibili del BBQ tedesco. Il suo terreno di gioco: il fuoco aperto, i grandi tagli di carne e l'emozione diretta.",
-    "sessions": [
-      {
-        "day": "Samedi",
-        "time": "11:00",
-        "type": "Cooking Show",
-        "title": "Ribeye au feu ouvert",
-        "title_fr": "Ribeye au feu ouvert",
-        "title_en": "Open-fire ribeye",
-        "title_es": "Ribeye al fuego abierto",
-        "title_de": "Ribeye über offenem Feuer",
-        "title_nl": "Ribeye op open vuur",
-        "title_pt": "Ribeye em fogo aberto",
-        "title_it": "Ribeye al fuoco aperto"
-      },
-      {
-        "day": "Dimanche",
-        "time": "15:00",
-        "type": "Masterclass",
-        "title": "Wood selection & smoke control",
-        "title_fr": "Choix du bois & maîtrise de la fumée",
-        "title_en": "Wood selection & smoke control",
-        "title_es": "Elección de la madera y control del humo",
-        "title_de": "Holzauswahl & Rauchkontrolle",
-        "title_nl": "Houtkeuze & rookbeheersing",
-        "title_pt": "Escolha da madeira e controlo do fumo",
-        "title_it": "Scelta del legno e controllo del fumo"
-      }
-    ],
-    "social": {
-      "instagram": "https://www.instagram.com/the_barbecue_dude_official/",
-      "followers": 271000
-    },
-    "portrait": "/content/images/9c60fdfdd8_bbq_dude.jpeg"
-  },
-  {
     "slug": "danielle-bennett",
     "name": "Danielle \"Diva Q\" Bennett",
     "country": "us",

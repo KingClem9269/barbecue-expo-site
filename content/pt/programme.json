@@ -66,33 +66,6 @@
             "component": "chef-card"
           },
           {
-            "_uid": "c259caf8-77a8-4dfd-a385-146be81acb91",
-            "link": {
-              "id": "",
-              "url": "https://www.instagram.com/the_barbecue_dude_official/",
-              "linktype": "url",
-              "fieldtype": "multilink",
-              "cached_url": "https://www.instagram.com/the_barbecue_dude_official/"
-            },
-            "name": "The Barbecue Dude",
-            "media": {
-              "id": 131911147249174,
-              "alt": "",
-              "name": "",
-              "focus": "",
-              "title": "",
-              "source": "",
-              "filename": "/content/images/9c60fdfdd8_bbq_dude.jpeg",
-              "copyright": "",
-              "fieldtype": "asset",
-              "meta_data": {},
-              "is_external_url": false
-            },
-            "stand": "271k Followers",
-            "country": "de",
-            "component": "chef-card"
-          },
-          {
             "_uid": "e8981f27-97a3-4562-b2b3-f5e0096e96dd",
             "link": {
               "id": "",

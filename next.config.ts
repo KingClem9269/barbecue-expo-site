@@ -21,6 +21,14 @@ const nextConfig: NextConfig = {
         destination: "/:locale/presentation-exposants",
         permanent: false,
       },
+      // The Barbecue Dude retiré de l'affiche 2027 (2026-12-17) : son ancienne
+      // fiche mène à la liste des pitmasters.
+      { source: "/pitmasters/the-barbecue-dude", destination: "/pitmasters", permanent: false },
+      {
+        source: "/:locale(fr|en|es|de|nl|pt|it)/pitmasters/the-barbecue-dude",
+        destination: "/:locale/pitmasters",
+        permanent: false,
+      },
     ];
   },
   images: {

@@ -506,8 +506,8 @@ const C = {
 type Lang = keyof typeof C;
 
 const CHEFS = [
+  { name: "Camillo Tomanek", followers: "510K", img: "/content/images/03d1a93764_camillo-tomanek.jpeg" },
   { name: "David W. Olson", followers: "345K", img: "/content/images/pm-david-w-olson.jpg" },
-  { name: "The Barbecue Dude", followers: "271K", img: "/content/images/9c60fdfdd8_bbq_dude.jpeg" },
   { name: "Le Barbecue de Rafa", followers: "200K", img: "/content/images/pm-le-barbecue-de-rafa.jpg" },
   { name: "Diva Q", followers: "111K", img: "/content/images/pm-danielle-bennett.jpg" },
 ];

@@ -917,25 +917,6 @@
                     "customClass": ""
                   },
                   {
-                    "_uid": "6e295209-e1c2-413a-89f7-4b95b945818f",
-                    "media": {
-                      "id": 131911147249174,
-                      "alt": "",
-                      "name": "",
-                      "focus": "",
-                      "title": "",
-                      "source": "",
-                      "filename": "/content/images/9c60fdfdd8_bbq_dude.jpeg",
-                      "copyright": "",
-                      "fieldtype": "asset",
-                      "meta_data": {},
-                      "is_external_url": false
-                    },
-                    "component": "media",
-                    "objectFit": "cover",
-                    "customClass": ""
-                  },
-                  {
                     "_uid": "3bbbed2c-f2c4-4f9a-b2d3-6acd82bd4bfd",
                     "media": {
                       "id": 144647754332721,
