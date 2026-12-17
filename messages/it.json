@@ -1,7 +1,8 @@
 {
   "bbq_expo": "BBQ Expo",
   "cookingShowWidget": {
-    "title": "Programma Cooking Shows - Barbecue Expo 2027"
+    "title": "Programma Cooking Shows - Barbecue Expo 2027",
+    "finalisation": "Programma dell'edizione 2026 · la programmazione 2027 è in via di finalizzazione."
   },
   "contact": {
     "headline": "Contattaci",
@@ -58,5 +59,9 @@
     "error_unable_to_subscribe": "Impossibile iscriversi. Per favore, riprova più tardi.",
     "error_unexpected": "Si è verificato un errore imprevisto. Per favore, riprova.",
     "error_service_unconfigured": "Il servizio newsletter non è disponibile."
+  },
+  "chefsPitmasters": {
+    "badge": "Programmazione 2026",
+    "texte": "Gli chef presentati sono quelli dell'edizione 2026. La programmazione 2027 è in via di finalizzazione."
   }
 }
