@@ -14,6 +14,8 @@ const UI: Record<
     eyebrow: string;
     title: string;
     description: string;
+    badge: string; // pastille « Programmation 2026 »
+    mention: string; // les pitmasters affichés = édition 2026
     all: string;
     country: string;
     specialty: string;
@@ -29,6 +31,9 @@ const UI: Record<
     title: "Les pitmasters",
     description:
       "14 pitmasters internationaux. 11 masterclasses. 3 jours d'apprentissage intense autour du feu.",
+    badge: "Programmation 2026",
+    mention:
+      "Les pitmasters affichés sont ceux de l'édition 2026. La programmation 2027 est en cours de finalisation.",
     all: "Tous",
     country: "Pays",
     specialty: "Spécialité",
@@ -43,6 +48,9 @@ const UI: Record<
     title: "The pitmasters",
     description:
       "14 international pitmasters. 11 masterclasses. 3 days of intense fire-driven learning.",
+    badge: "2026 line-up",
+    mention:
+      "The pitmasters shown are from the 2026 edition. The 2027 line-up is being finalised.",
     all: "All",
     country: "Country",
     specialty: "Specialty",
@@ -57,6 +65,9 @@ const UI: Record<
     title: "Los pitmasters",
     description:
       "14 pitmasters internacionales. 11 masterclasses. 3 días de aprendizaje intenso alrededor del fuego.",
+    badge: "Programación 2026",
+    mention:
+      "Los pitmasters que aparecen son los de la edición 2026. La programación 2027 está en fase de finalización.",
     all: "Todos",
     country: "País",
     specialty: "Especialidad",
@@ -71,6 +82,9 @@ const UI: Record<
     title: "Die Pitmaster",
     description:
       "14 internationale Pitmaster. 11 Masterclasses. 3 Tage intensives Lernen rund ums Feuer.",
+    badge: "Programm 2026",
+    mention:
+      "Die gezeigten Pitmaster stammen aus der Ausgabe 2026. Das Programm 2027 wird gerade finalisiert.",
     all: "Alle",
     country: "Land",
     specialty: "Spezialität",
@@ -85,6 +99,9 @@ const UI: Record<
     title: "De pitmasters",
     description:
       "14 internationale pitmasters. 11 masterclasses. 3 dagen intensief leren rond het vuur.",
+    badge: "Programmering 2026",
+    mention:
+      "De getoonde pitmasters zijn die van de editie 2026. De programmering van 2027 wordt momenteel afgerond.",
     all: "Alle",
     country: "Land",
     specialty: "Specialiteit",
@@ -99,6 +116,9 @@ const UI: Record<
     title: "Os pitmasters",
     description:
       "14 pitmasters internacionais. 11 masterclasses. 3 dias de aprendizagem intensa à volta do fogo.",
+    badge: "Programação 2026",
+    mention:
+      "Os pitmasters apresentados são os da edição de 2026. A programação de 2027 está a ser finalizada.",
     all: "Todos",
     country: "País",
     specialty: "Especialidade",
@@ -113,6 +133,9 @@ const UI: Record<
     title: "I pitmaster",
     description:
       "14 pitmaster internazionali. 11 masterclass. 3 giorni di apprendimento intenso attorno al fuoco.",
+    badge: "Programmazione 2026",
+    mention:
+      "I pitmaster presentati sono quelli dell'edizione 2026. La programmazione 2027 è in via di finalizzazione.",
     all: "Tutti",
     country: "Paese",
     specialty: "Specialità",
@@ -300,6 +323,16 @@ export default async function PitmastersPage({
           </h1>
           <p className="mt-8 text-cream-50/85 text-lg md:text-xl max-w-3xl leading-relaxed">
             {ui.description}
+          </p>
+          {/* Les pitmasters listés sont ceux de l'édition 2026 : on le dit
+              ici plutôt que sur chaque carte (même pastille que sur
+              Chefs & Cooking Shows). */}
+          <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm md:text-base leading-snug">
+            <span className="inline-flex items-center gap-2 rounded-full bg-jaune px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-charbon">
+              <span aria-hidden className="size-1.5 rounded-full bg-braise" />
+              {ui.badge}
+            </span>
+            <span className="text-cream-50/80">{ui.mention}</span>
           </p>
         </div>
       </section>
